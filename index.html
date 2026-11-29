@@ -312,6 +312,8 @@
   .arm-affix.left{left:14px} .arm-affix.right{right:14px;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
   .arm-input.no-prefix input{padding-left:14px}
   .arm-err{color:var(--rose);font-size:12px;font-weight:500;margin-top:6px}
+  .arm-preview{margin-top:20px;border:1px solid var(--line);border-radius:14px;background:var(--inset);padding:15px 17px}
+  .arm-preview p{font-size:13px;line-height:1.6;color:var(--muted);margin-top:6px}
   .arm-summary{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--inset);padding:15px 17px}
   .arm-summary p{font-size:13.5px;line-height:1.6;color:var(--muted);margin-top:6px}
   .arm-summary p b{color:var(--text);font-weight:600}
@@ -591,8 +593,8 @@
   <section class="block" id="arm">
     <div class="sec-kicker">Hands on · the original demo flow</div>
     <div class="sec-head reveal">
-      <h2>Arm a <em>guardian</em></h2>
-      <p class="note">Connect a wallet, set the two prices that matter, and arm. Your guardian joins the list as a watching entry with its three loop steps pending, exactly as the first Reflex demo modelled it.</p>
+      <h2>Preview a <em>guardian</em></h2>
+      <p class="note">Connect a wallet, set the two prices that matter, and create a preview. The preview joins the list as a local entry with its three loop steps shown as pending, exactly as the first Reflex demo modelled it. Nothing is armed on chain.</p>
     </div>
 
     <div class="arm-shell reveal">
@@ -652,6 +654,11 @@
           </div>
           <p class="arm-form-sub">Set the two prices that matter. Reflex watches them from inside the contract — around the clock, with nobody's server in between.</p>
 
+          <div class="arm-preview">
+            <span class="ro-k">Preview only</span>
+            <p>Preview only. This creates a local entry so you can see the shape of a guardian; it does not send a transaction or configure the contracts.</p>
+          </div>
+
           <div class="arm-field">
             <div class="arm-field-top">
               <label for="armSl"><span class="arm-fdot rose"></span>Stop-loss price</label>
@@ -693,17 +700,17 @@
             <p id="armSummary" aria-live="polite"></p>
           </div>
 
-          <button class="arm-btn" id="armBtn" type="button">Connect wallet to arm</button>
-          <p class="arm-note">Testnet demo. Nothing here moves real funds.</p>
+          <button class="arm-btn" id="armBtn" type="button">Connect wallet to create a preview</button>
+          <p class="arm-note">Nothing in this preview is registered on chain.</p>
         </div>
 
         <div class="arm-yours">
           <div class="arm-yours-head">
-            <span class="ro-k">Your guardians</span>
+            <span class="ro-k">Your preview guardians</span>
             <span class="arm-yours-count" id="armYoursCount"></span>
           </div>
           <div id="armList"></div>
-          <p class="arm-empty" id="armEmpty">No demo guardians yet. Set your two prices and arm, and your guardian starts watching here, its three loop steps pending.</p>
+          <p class="arm-empty" id="armEmpty">No preview guardians yet. Set your two prices and create a preview, and it appears here as a local entry, its three loop steps shown as they would run.</p>
         </div>
       </div>
     </div>
@@ -1544,16 +1551,16 @@
     var errs = computeErrors();
     if(arming){
       armBtn.disabled = true;
-      armBtn.innerHTML = '<span class="arm-spinner"></span> Arming guardian…';
+      armBtn.innerHTML = '<span class="arm-spinner"></span> Creating preview…';
     } else if(armedFlash){
       armBtn.disabled = true;
-      armBtn.textContent = "✓ Guardian armed — now watching";
+      armBtn.textContent = "✓ Preview guardian created (local only)";
     } else if(!wallet.address){
       armBtn.disabled = false;
-      armBtn.textContent = "Connect wallet to arm";
+      armBtn.textContent = "Connect wallet to create a preview";
     } else {
       armBtn.disabled = touched && Object.keys(errs).length > 0;
-      armBtn.textContent = "Arm guardian";
+      armBtn.textContent = "Create preview guardian";
     }
   }
   function renderForm(){
@@ -1595,13 +1602,13 @@
       return '<li class="g-step"><span class="g-node"></span><div class="g-step-main">' +
         '<div class="g-step-top"><span class="g-step-title">' + s.title + '</span><span class="g-step-net">' + s.net + "</span></div>" +
         '<p class="g-step-detail">' + s.detail + "</p>" +
-        '<p class="g-step-pend">Pending — fires automatically</p></div></li>';
+        '<p class="g-step-pend">Preview — not executed</p></div></li>';
     }).join("");
     return '<div class="g-item' + (fresh ? " fresh" : "") + '">' +
       '<div class="g-head"><span class="g-pair">WETH / USDC</span><span class="g-id">' + g.id + "</span>" +
-      '<span class="g-pill watch"><span class="dot rec" style="width:6px;height:6px"></span>Watching</span>' +
+      '<span class="g-pill watch"><span class="dot rec" style="width:6px;height:6px"></span>Preview</span>' +
       '<span class="g-pill demo">Demo</span>' +
-      '<span class="g-armed-at">Armed ' + timeAgo(g.at) + "</span></div>" +
+      '<span class="g-armed-at">Created ' + timeAgo(g.at) + "</span></div>" +
       '<div class="g-stats">' +
         '<div class="g-stat"><label>Protected</label><b class="tnum">' + fmtNum(g.amt) + " WETH</b><span>≈ " + fmtUsd(g.amt * price, 0) + "</span></div>" +
         '<div class="g-stat"><label>Stop-loss</label><b class="tnum" style="color:var(--rose)">' + fmtUsd(g.sl) + "</b><span>" + dSl + "% away</span></div>" +
@@ -1609,13 +1616,13 @@
       "</div>" +
       '<div class="g-bar"><span class="g-marker" style="left:' + pos + '%"></span></div>' +
       '<div class="g-bar-labels"><span>' + fmtUsd(g.sl, 0) + '</span><span class="now">Now ' + fmtUsd(price) + '</span><span>' + fmtUsd(g.tp, 0) + "</span></div>" +
-      '<div class="g-steps"><div class="g-steps-head"><span class="ro-k">Automation loop</span><span style="font-size:11px;color:var(--faint)">Subscribed · Lasna</span></div><ol>' + steps + "</ol></div>" +
+      '<div class="g-steps"><div class="g-steps-head"><span class="ro-k">Automation loop</span><span style="font-size:11px;color:var(--faint)">Not subscribed · preview</span></div><ol>' + steps + "</ol></div>" +
     "</div>";
   }
   function renderList(freshFirst){
     listEl.innerHTML = demoGuardians.map(function(g, i){ return guardianHTML(g, freshFirst && i === 0); }).join("");
     emptyEl.hidden = demoGuardians.length > 0;
-    countEl.textContent = demoGuardians.length ? demoGuardians.length + " watching · demo" : "";
+    countEl.textContent = demoGuardians.length ? demoGuardians.length + " preview · local only" : "";
   }
   armBtn.addEventListener("click", function(){
     if(arming || armedFlash) return;
