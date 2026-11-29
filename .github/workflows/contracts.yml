@@ -28,15 +28,57 @@ jobs:
       - name: Show Forge version
         run: forge --version
 
-      # Advisory only: the contract sources predate CI and are frozen
-      # (Sourcify exact match against the deployed code), so formatting
-      # drift is reported here but does not gate the build/test result.
-      - name: Run Forge fmt
-        run: forge fmt --check
-        continue-on-error: true
-
       - name: Run Forge build
         run: forge build --sizes
 
       - name: Run Forge tests
         run: forge test -vvv
+
+  # Advisory only, reported separately from the gating build/test job:
+  # the contract sources predate CI and are frozen (Sourcify exact match
+  # against the deployed code), so formatting drift is surfaced here and
+  # in the run summary but never gates and never fails the workflow.
+  format-advisory:
+    name: Format check (advisory)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Run Forge fmt (advisory)
+        shell: bash
+        run: |
+          set +e
+          forge fmt --check > "$RUNNER_TEMP/fmt-output.txt" 2>&1
+          fmt_status=$?
+          {
+            echo "## Forge fmt — advisory result"
+            echo ""
+            if [ "$fmt_status" -eq 0 ]; then
+              echo "**Clean:** \`forge fmt --check\` reports no formatting differences."
+            else
+              echo "**Differences found (advisory only):** \`forge fmt --check\` exited $fmt_status."
+              echo "The deployed contract sources are frozen and are not reformatted; this job never gates the build/test result."
+              echo ""
+              echo "<details><summary>Formatting diff summary</summary>"
+              echo ""
+              echo '```diff'
+              grep -E '^(Diff|---|\+\+\+)' "$RUNNER_TEMP/fmt-output.txt" | head -n 200
+              echo '```'
+              echo ""
+              echo "</details>"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/fmt-output.txt"
+          exit "$fmt_status"
