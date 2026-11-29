@@ -15,14 +15,24 @@ Machine readable evidence for the Reflex evidence extension run of 27 Nov 2026
   USDC sold.
 - `verify-pack.py` — standalone verifier. Recomputes the headline totals from
   chain receipts (Base Sepolia + Reactive Lasna) and checks every row:
-  trigger receipt and pair Sync, guardian Triggered event naming the trigger
-  swap as origin, callback Executed event selling exactly 10 WETH for the
-  recorded USDC amount, and the recorded block latency. Run it with
-  `python3 verify-pack.py` from this directory; exit code 0 means every row
-  verified. Verified end to end on 2026-11-27 after the part 2 extension:
-  1,000/1,000 loops and 11/11 fleet positions, combined 10,110 WETH sold for
-  27,387,785.30 USDC. (The part 1 freeze verified 332/332 loops and 11/11
-  fleet positions, combined 3,430 WETH for 9,018,201.65 USDC.)
+  trigger receipt with the pair's Sync and Swap events, guardian Triggered
+  event naming the trigger swap as origin, callback Executed event selling
+  exactly 10 WETH for the recorded USDC amount, and the recorded block
+  latency. The fleet's shared event origin receipt is validated the same
+  way. Strengthened on 2026-11-29: every row's callback request must also
+  appear in the Reactive Network's own block record
+  (`rnk_getCallBackLogs`), the system contract's `getCallbacks` record is
+  queried for every reactive transaction and reported as coverage, and
+  origin to callback elapsed time is computed from block timestamps. Run
+  it with `python3 verify-pack.py` from this directory; exit code 0 means
+  every gated check passed. Verified end to end on 2026-11-27 after the
+  part 2 extension: 1,000/1,000 loops and 11/11 fleet positions, combined
+  10,110 WETH sold for 27,387,785.30 USDC. (The part 1 freeze verified
+  332/332 loops and 11/11 fleet positions, combined 3,430 WETH for
+  9,018,201.65 USDC.) Strengthened and rerun end to end on 2026-11-29
+  with the same result, plus callback requests confirmed in the Reactive
+  block records for 1,011 of 1,011 rows and a median elapsed time of 1 s
+  from block timestamps: see `VERIFY_RUN_2026-11-29.md`.
 - `abort-proofs.json` — both on chain recovery abort proof attempts
   (original, 2026-11-16, and the retry, 2026-11-27) with full transaction
   evidence. Neither attempt beat the callback; the abort path remains covered

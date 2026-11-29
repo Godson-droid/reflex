@@ -1,19 +1,40 @@
 #!/usr/bin/env python3
-"""Reflex evidence pack verifier (2026-11-27 run).
+"""Reflex evidence pack verifier (2026-11-27 run; strengthened 2026-11-29).
 
 Recomputes the headline totals of evidence-pack.json directly from chain
 receipts on Base Sepolia and Reactive Lasna. For every recorded loop it
-checks: the trigger swap receipt (status, block, pair Sync), the guardian
-Triggered receipt on Lasna (status, block, kind, and that it names the
-trigger swap as its origin), and the callback receipt (status, block, an
-Executed event selling exactly 10 WETH for the recorded USDC amount).
-Fleet rows are checked the same way against each position's own guardian
-and callback contracts, with the shared fleet event swap as origin.
+checks: the trigger receipt (status, block, and both the pair Sync and
+the pair Swap event), the guardian Triggered receipt on Lasna (status,
+block, kind, and that it names the trigger swap as its origin), and the
+callback receipt (status, block, an Executed event selling exactly
+10 WETH for the recorded USDC amount). Fleet rows are checked the same
+way against each position's own guardian and callback contracts, and
+the shared fleet event origin receipt is fetched and validated once
+(status, block, pair Sync and Swap) and applied to every fleet row.
+
+Two further Reactive Network side checks run for every row. The
+network's own block record (rnk_getCallBackLogs for the reactive
+block) must contain an entry for the row's reactive transaction whose
+callback log names Base Sepolia (chain 84532), the row's guardian as
+requester and the row's callback contract as destination. And the
+system contract's getCallbacks(reactiveTxHash) record is queried for
+every reactive transaction: any record returned must name the row's
+callback contract and destination transaction and carry no error data.
+Lasna currently retains no getCallbacks records for these November
+2026 transactions (every query returns an empty array, which
+Reactive's own documentation defines as "no callback has been
+recorded yet", not a failed delivery), so the getCallbacks result is
+reported as coverage rather than gated; delivery of every callback is
+proven by its destination receipt and by the block record check above.
+
+Finally, origin and callback block timestamps are fetched from Base
+Sepolia and the elapsed seconds between them are reported (medians)
+alongside the block counts.
 
 Usage: python3 verify-pack.py [evidence-pack.json]
-Exit code 0 means every row verified and the totals match the pack.
+Exit code 0 means every gated check passed and the totals match the pack.
 """
-import json, sys, time
+import json, statistics, sys, time
 import requests
 
 BASE = 'https://sepolia.base.org'
@@ -21,7 +42,11 @@ LASNA = 'https://lasna-rpc.rnk.dev/'
 PAIR = '0x1bC9aB7D74f12897A44717B9497478e2b01CE2D6'.lower()
 GUARD = '0x057A04Ad09c9A1fD83088F9863E81b181f8a4D9A'.lower()
 CB = '0x7858F9f40dBdB2Edfd32c781a98c69294cd009d0'.lower()
+SYSTEM = '0x8888888888888888888888888888888888888888'
+GET_CALLBACKS_SELECTOR = '9f3186d5'  # getCallbacks(uint256)
+BASE_CHAIN_ID = 84532
 SYNC = '0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1'
+SWAP = '0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822'
 TRIG = '0xe591eec20cfbb8fce2d26b7f7fd4673cc915a4bdbf07bf043fa67ebbe5c224f9'
 EXEC = '0xd85b04e957801b15659f520e902c6ca58689fded0098fcea0a864cf29dec361d'
 KIND = {'stop-loss': 1, 'take-profit': 2}
@@ -46,6 +71,63 @@ def receipt(url, tx):
 def words(data):
     return [int(data[i:i + 64], 16) for i in range(2, len(data), 64)]
 
+_ts_cache = {}
+def block_ts(block):
+    if block not in _ts_cache:
+        b = rpc(BASE, 'eth_getBlockByNumber', [hex(block), False])
+        _ts_cache[block] = int(b['timestamp'], 16) if b else None
+    return _ts_cache[block]
+
+_rnk_cache = {}
+def rnk_block(block):
+    if block not in _rnk_cache:
+        _rnk_cache[block] = rpc(LASNA, 'rnk_getCallBackLogs', [block])
+    return _rnk_cache[block]
+
+def check_rnk_callback(reactive_block, reactive_tx, guardian, callback):
+    """The Reactive block record must tie this reactive transaction to a
+    callback request naming Base Sepolia, the guardian and the callback
+    contract. Returns a list of errors (empty when the record checks out)."""
+    entries = rnk_block(reactive_block)
+    if entries is None:
+        return ['rnk query failed']
+    mine = [e for e in entries if (e.get('trx') or {}).get('hash', '').lower() == reactive_tx.lower()]
+    if not mine:
+        return ['no RNK callback entry']
+    for e in mine:
+        for g in e.get('logs') or []:
+            t = g.get('topics') or []
+            if (len(t) >= 4 and int(t[1], 16) == BASE_CHAIN_ID
+                    and t[2].lower().endswith(guardian.lower().replace('0x', ''))
+                    and t[3].lower().endswith(callback.lower().replace('0x', ''))):
+                return []
+    return ['RNK callback mismatch']
+
+def get_callbacks(reactive_tx):
+    """Query the system contract's record for one reactive transaction.
+    Returns a list of (uint, address, uint, uint, uint, err_bytes) tuples,
+    [] when no record is retained, or None when the query itself failed."""
+    data = '0x' + GET_CALLBACKS_SELECTOR + '%064x' % int(reactive_tx, 16)
+    raw = rpc(LASNA, 'eth_call', [{'to': SYSTEM, 'data': data}, 'latest'])
+    if raw is None:
+        return None
+    h = raw[2:] if raw.startswith('0x') else raw
+    if len(h) < 128:
+        return []
+    w = [h[i:i + 64] for i in range(0, len(h), 64)]
+    arr = int(w[0], 16) // 32  # word index of the array length
+    n = int(w[arr], 16)
+    out = []
+    for i in range(n):
+        base = arr + 1 + int(w[arr + 1 + i], 16) // 32
+        head = w[base:base + 6]
+        boff = base + int(head[5], 16) // 32
+        blen = int(w[boff], 16)
+        err = bytes.fromhex(''.join(w[boff + 1:])[:blen * 2]) if blen else b''
+        out.append((int(head[0], 16), '0x' + head[1][-40:].lower(),
+                    int(head[2], 16), int(head[3], 16), int(head[4], 16), err))
+    return out
+
 def check_execution(cb_receipt, cb_addr, expect_block, expect_out):
     errs = []
     if not cb_receipt or int(cb_receipt['status'], 16) != 1:
@@ -69,6 +151,10 @@ def main():
     bad = []
     total_usdc = 0.0
     total_weth = 0.0
+    elapsed_loops = []
+    rnk_ok = 0
+    cbrec_found = 0
+    cbrec_rows = 0
     for row in pack['loops']:
         errs = []
         ro = receipt(BASE, row['triggerTx'])
@@ -76,8 +162,11 @@ def main():
             errs.append('origin status')
         elif int(ro['blockNumber'], 16) != row['triggerBlock']:
             errs.append('origin block')
-        elif not any(g['address'].lower() == PAIR and g['topics'][0] == SYNC for g in ro['logs']):
-            errs.append('no Sync')
+        else:
+            if not any(g['address'].lower() == PAIR and g['topics'][0] == SYNC for g in ro['logs']):
+                errs.append('no Sync')
+            if not any(g['address'].lower() == PAIR and g['topics'][0] == SWAP for g in ro['logs']):
+                errs.append('no Swap')
         rr = receipt(LASNA, row['reactiveTx'])
         if not rr or int(rr['status'], 16) != 1:
             errs.append('reactive status')
@@ -97,15 +186,46 @@ def main():
         errs += check_execution(receipt(BASE, row['callbackTx']), CB, row['callbackBlock'], row['usdcSold'])
         if row['callbackBlock'] - row['triggerBlock'] != row['latencyBlocks']:
             errs.append('latency mismatch')
+        rnk_errs = check_rnk_callback(row['reactiveBlock'], row['reactiveTx'], GUARD, CB)
+        errs += rnk_errs
+        if not rnk_errs:
+            rnk_ok += 1
+        recs = get_callbacks(row['reactiveTx'])
+        cbrec_rows += 1
+        if recs is None:
+            errs.append('getCallbacks query failed')
+        elif recs:
+            cbrec_found += 1
+            if not any(r[1] == CB and int(row['callbackTx'], 16) in r[:1] + r[2:5] and r[5] == b''
+                       for r in recs):
+                errs.append('getCallbacks record mismatch')
         if errs:
             bad.append((row['n'], errs))
         else:
             total_usdc += row['usdcSold']
             total_weth += row['wethSold']
+            t0, t1 = block_ts(row['triggerBlock']), block_ts(row['callbackBlock'])
+            if t0 is not None and t1 is not None:
+                elapsed_loops.append(t1 - t0)
+    # The shared fleet event origin receipt, fetched and validated once.
+    fleet_origin_errs = []
+    if pack['fleet']:
+        f0 = pack['fleet'][0]
+        fo = receipt(BASE, f0['eventOriginTx'])
+        if not fo or int(fo['status'], 16) != 1:
+            fleet_origin_errs.append('fleet origin status')
+        elif int(fo['blockNumber'], 16) != f0['eventOriginBlock']:
+            fleet_origin_errs.append('fleet origin block')
+        else:
+            if not any(g['address'].lower() == PAIR and g['topics'][0] == SYNC for g in fo['logs']):
+                fleet_origin_errs.append('fleet origin no Sync')
+            if not any(g['address'].lower() == PAIR and g['topics'][0] == SWAP for g in fo['logs']):
+                fleet_origin_errs.append('fleet origin no Swap')
     fleet_usdc = 0.0
     fleet_weth = 0.0
+    elapsed_fleet = []
     for row in pack['fleet']:
-        errs = []
+        errs = list(fleet_origin_errs)
         rr = receipt(LASNA, row['reactiveTx'])
         if not rr or int(rr['status'], 16) != 1:
             errs.append('reactive status')
@@ -120,11 +240,27 @@ def main():
         errs += check_execution(receipt(BASE, row['callbackTx']), row['callback'].lower(), row['callbackBlock'], row['usdcSold'])
         if row['callbackBlock'] - row['eventOriginBlock'] != row['deltaBlocksFromEvent']:
             errs.append('delta mismatch')
+        rnk_errs = check_rnk_callback(row['reactiveBlock'], row['reactiveTx'], row['guardian'], row['callback'])
+        errs += rnk_errs
+        if not rnk_errs:
+            rnk_ok += 1
+        recs = get_callbacks(row['reactiveTx'])
+        cbrec_rows += 1
+        if recs is None:
+            errs.append('getCallbacks query failed')
+        elif recs:
+            cbrec_found += 1
+            if not any(r[1] == row['callback'].lower() and int(row['callbackTx'], 16) in r[:1] + r[2:5] and r[5] == b''
+                       for r in recs):
+                errs.append('getCallbacks record mismatch')
         if errs:
             bad.append((f"fleet-{row['position']}", errs))
         else:
             fleet_usdc += row['usdcSold']
             fleet_weth += row['wethSold']
+            t0, t1 = block_ts(row['eventOriginBlock']), block_ts(row['callbackBlock'])
+            if t0 is not None and t1 is not None:
+                elapsed_fleet.append(t1 - t0)
     n_loops = len(pack['loops'])
     n_fleet = len(pack['fleet'])
     print(f"loops verified: {n_loops - len([b for b in bad if isinstance(b[0], int)])}/{n_loops}")
@@ -132,6 +268,15 @@ def main():
     print(f"loop totals recomputed from receipts: {total_weth:.0f} WETH sold, {total_usdc:,.2f} USDC")
     print(f"fleet totals recomputed from receipts: {fleet_weth:.0f} WETH sold, {fleet_usdc:,.2f} USDC")
     print(f"combined: {total_weth + fleet_weth:.0f} WETH sold, {total_usdc + fleet_usdc:,.2f} USDC")
+    print(f"callback requests confirmed in Reactive block records (rnk_getCallBackLogs): {rnk_ok}/{n_loops + n_fleet}")
+    print(f"getCallbacks records found: {cbrec_found}/{cbrec_rows} reactive transactions "
+          f"(empty means Lasna retained no record; delivery is proven by the destination receipts above)")
+    if elapsed_loops:
+        med_b = statistics.median(r['latencyBlocks'] for r in pack['loops'])
+        print(f"median latency (loops): {med_b:g} Base blocks; median elapsed from block timestamps: "
+              f"{statistics.median(elapsed_loops):g} s (min {min(elapsed_loops)} s, max {max(elapsed_loops)} s, n={len(elapsed_loops)})")
+    if elapsed_fleet:
+        print(f"median elapsed from block timestamps (fleet): {statistics.median(elapsed_fleet):g} s (n={len(elapsed_fleet)})")
     if bad:
         print('FAILURES:', bad)
         sys.exit(1)
