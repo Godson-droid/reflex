@@ -46,10 +46,26 @@ fleet callbacks differ from the submitted callback only in the three
 
 ## Notes
 
-- Two loop records (309 and 322) carry `recoveredRecord: true`: the
-  executions are genuine and receipt verified, but the driver process had
-  exited before recording them, so they were reconstructed from chain
-  receipts. Each carries a full explanatory note in the pack.
+- Six loop records (3, 16, 62, 63, 309 and 322) carry
+  `recoveredRecord: true`: the executions are genuine and receipt
+  verified, but each record was assembled from chain data after the fact
+  rather than written by the driver at execution time. Loop 3
+  (upgrade-sl-1, original campaign) was already flagged recovered in the
+  original 64 loop evidence; why its original recording was lost
+  predates the surviving run notes. Loop 16 (runner-judge-test) was
+  fired with the published one command runner `script/run-loop.sh`
+  exactly as a judge would run it, then recovered into the pack from
+  chain records. Loop 62 (qa-runner-test) was fired the same way by the
+  independent QA agent and folded in from chain records (QA-REPORT.md
+  item 4). Loop 63 (runner-fix-test) was fired while retesting the
+  fixed runner (QA defect D3): the runner hit a Base RPC 403 before
+  printing the callback hash, which was recovered from the Executed
+  event. Loops 309 and 322 (CHAOS batch) were reconstructed entirely
+  from chain receipts: the driver process had failed during loop 309's
+  chaos attempt before recording it, and loop 322 executed
+  autonomously, with no driver running, when a noise swap Sync crossed
+  the still armed band. Loops 16, 62, 63, 309 and 322 each carry a full
+  explanatory note in the pack.
 - One further attempt (after loop 172) never executed: its callback
   delivery reverted because the owner's WETH allowance to the callback had
   reached exactly zero. It is not in the pack and is documented in the run
