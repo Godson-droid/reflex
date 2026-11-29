@@ -195,11 +195,15 @@ execution are both on-chain, verifiable, and always awake.
    guardian's address.
 4. **Execution.** The callback arrives through Base Sepolia's callback proxy.
    `ReflexCallback` authenticates it twice (proxy as caller, guardian as the
-   injected sender), **re-derives the price from live reserves** — if the market
-   already recovered, it aborts and stays armed — then pulls the owner's tokens
-   into the pair, swaps them at the constant-product price, and sends the
-   proceeds directly to the owner. The execution (kind, observed vs. executed
-   price, amounts) is stored on-chain and emitted as an event.
+   injected sender) and **re-derives the price from live reserves**. If the
+   condition still holds, it pulls the owner's tokens into the pair, swaps
+   them at the constant-product price, and sends the proceeds directly to the
+   owner. If the market has already recovered, it aborts instead: the callback
+   contract remains *Armed*, but the guardian on Lasna has already marked
+   itself *Triggered* and stays *Triggered*, so automatic monitoring does not
+   resume and the owner must re-arm both contracts before the position is
+   protected again. The execution (kind, observed vs. executed price,
+   amounts) is stored on-chain and emitted as an event.
 
 ## Design choices worth noting
 
@@ -215,8 +219,9 @@ execution are both on-chain, verifiable, and always awake.
   ceiling *is* the take-profit. A guardian exists to act at the boundary.
 - **Abort ≠ revert.** Aborted executions return cleanly with an
   `ExecutionAborted` event. A reverting callback is still billed by the proxy
-  and surfaces only as a `CallbackFailure`; an abort is recorded, explained,
-  and leaves the guard armed.
+  and surfaces only as a `CallbackFailure`; an abort is recorded and explained,
+  and leaves the callback armed — the guardian stays *Triggered* until the
+  owner re-arms it.
 - **No router dependency.** The callback swaps directly against the pair using
   the constant-product formula (0.3% fee), so the execution path has exactly
   one external dependency: the pair itself.
@@ -256,6 +261,11 @@ https://sepolia.basescan.org · Lasna — https://lasna.reactscan.net
 Note: the WETH token (Base Sepolia) and ReflexGuardian (Lasna) share an address
 because both were the deployer's nonce-0 transaction on their respective
 chains. They are different contracts on different networks.
+
+One documentation note on the deployed source: a header comment in
+`ReflexCallback.sol` was clarified on 2026-11-29, after deployment, to state
+precisely which contract stays armed after a recovery abort. The change is
+wording only, no code line changed, and the deployed bytecode is unaffected.
 
 **Configuration:** pair seeded with 100 WETH / 300,000 USDC → starting price
 **3,000 USDC/WETH**. Guard band: **stop-loss 2,700 · take-profit 3,300**,

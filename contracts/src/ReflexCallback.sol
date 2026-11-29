@@ -23,9 +23,11 @@ import { PriceMath } from "./PriceMath.sol";
 ///         together they are not.
 ///      2. The price is re-derived on-chain at execution time. A `Sync` observed on
 ///         Lasna is evidence, not proof: if the market has already recovered (or
-///         the trigger kind no longer matches), the execution aborts cleanly and
-///         the guard stays armed. Aborting returns instead of reverting so the
-///         outcome is recorded as an event rather than a CallbackFailure.
+///         the trigger kind no longer matches), the execution aborts cleanly.
+///         An abort leaves this callback contract armed; the guardian on Lasna
+///         remains Triggered and must be re-armed separately by the owner.
+///         Aborting returns instead of reverting so the outcome is recorded as
+///         an event rather than a CallbackFailure.
 ///      3. One-shot: a successful execution flips the status to Executed and the
 ///         contract will not swap again until the owner re-arms it here (the
 ///         guardian must be re-armed separately — see the README runbook).
