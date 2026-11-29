@@ -138,6 +138,10 @@ pair to watch.
 
 **Live demo: [godson-droid.github.io/reflex](https://godson-droid.github.io/reflex/)** — the web app, running live and reading the deployed contracts on-chain.
 
+**Demo video: [youtube.com/watch?v=lR8xMNWc41U](https://www.youtube.com/watch?v=lR8xMNWc41U)**
+
+**DoraHacks build: [dorahacks.io/build/51175](https://dorahacks.io/build/51175)**
+
 **Reflex** is an autonomous guardian for a Uniswap-V2-style liquidity position.
 You arm it once with a price band — a stop-loss floor and a take-profit ceiling —
 and then you can walk away. A reactive contract on **Reactive Lasna** watches the
