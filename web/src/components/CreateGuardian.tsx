@@ -85,6 +85,15 @@ export function CreateGuardian({
         clock, with nobody's server in between.
       </p>
 
+      {/* Honest scope note: this form is a local preview only (see lib/chain.ts). */}
+      <div className="mt-5 rounded-panel border border-line bg-ink-900 px-4 py-3.5">
+        <MicroLabel>Preview only</MicroLabel>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-mist-300">
+          Preview only. This creates a local entry so you can see the shape of a guardian; it does
+          not send a transaction or configure the contracts.
+        </p>
+      </div>
+
       <div className="mt-6 space-y-4">
         <Field
           label="Stop-loss price"
@@ -187,16 +196,16 @@ export function CreateGuardian({
       >
         {submit === 'arming' && (
           <>
-            <Spinner /> Arming guardian…
+            <Spinner /> Creating preview…
           </>
         )}
-        {submit === 'armed' && '✓ Guardian armed — now watching'}
-        {submit === 'idle' && 'Arm guardian'}
+        {submit === 'armed' && '✓ Preview guardian created (local only)'}
+        {submit === 'idle' && 'Create preview guardian'}
       </button>
       <p className="mt-3 text-center text-[12px] leading-relaxed text-mist-500">
-        Arming registers your thresholds with the Reflex contract on Lasna.
+        Nothing in this preview is registered on chain.
         <br />
-        It reacts on its own, in blocks, not bot polling cycles. It never sleeps, and neither do the markets.
+        A guardian armed through the deployment flow reacts on its own, in blocks, not bot polling cycles.
       </p>
     </Card>
   );
