@@ -143,8 +143,8 @@ pair to watch.
 **DoraHacks build: [dorahacks.io/build/51175](https://dorahacks.io/build/51175)**
 
 **Reflex** is an autonomous guardian for a Uniswap-V2-style liquidity position.
-You arm it once with a price band — a stop-loss floor and a take-profit ceiling —
-and then you can walk away. A reactive contract on **Reactive Lasna** watches the
+You arm it once with a price band — a stop-loss floor and a take-profit ceiling.
+A reactive contract on **Reactive Lasna** watches the
 pair's price around the clock; the moment the price touches your floor or your
 ceiling, Reflex executes the protective swap on the destination chain by itself.
 No keeper bot to babysit, no server to keep alive, no 3 a.m. price alerts: the
@@ -170,8 +170,10 @@ Retail DeFi users who hold a token on an AMM have no native way to say "sell if
 this drops 10%, sell if it rises 10%" — the pair contract only swaps when
 someone sends a transaction. Centralized exchanges offer conditional orders
 because a server watches prices for you; on-chain, you are the server. Reflex
-moves that watcher into a reactive smart contract: the condition and the
-execution are both on-chain, verifiable, and always awake.
+moves the watcher into a reactive smart contract, so the condition and the
+execution are on chain and verifiable. While armed and adequately funded, it
+responds to subscribed swap events without requiring a keeper, bot or server
+operated by the owner.
 
 ## How the loop works
 
