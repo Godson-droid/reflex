@@ -229,9 +229,10 @@ execution are both on-chain, verifiable, and always awake.
 - **No router dependency.** The callback swaps directly against the pair using
   the constant-product formula (0.3% fee), so the execution path has exactly
   one external dependency: the pair itself.
-- **Shared math.** `PriceMath` (spot price, band evaluation, swap output) is
-  used identically on both chains, so "triggered" means the same thing
-  everywhere.
+- **Shared math.** `PriceMath` provides spot price, band evaluation and swap
+  output. Both contracts use it for spot price calculation and band
+  evaluation, so "triggered" means the same thing on both chains; the
+  destination callback additionally uses the swap output calculation.
 
 ## Contracts
 
@@ -240,7 +241,7 @@ execution are both on-chain, verifiable, and always awake.
 | `ReflexPair` | Base Sepolia | Minimal V2-style pair; the price origin. Emits `Sync` on every reserve change. |
 | `ReflexGuardian` | Reactive Lasna (5318007) | Reactive contract. Subscribes to the pair's `Sync`, prices it, fires one callback per arming. |
 | `ReflexCallback` | Base Sepolia | Callback contract. Authenticates, re-verifies, swaps, records. |
-| `PriceMath` | both | Shared library: spot price, band evaluation, swap output. |
+| `PriceMath` | both | Shared library: spot price and band evaluation used on both chains; swap output used by the callback. |
 | `MockERC20` | Base Sepolia | Test asset for the testnet deployment. |
 
 One guardian protects one position (one pair, one sell direction, one amount).
