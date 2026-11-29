@@ -19,7 +19,9 @@ callback log names Base Sepolia (chain 84532), the row's guardian as
 requester and the row's callback contract as destination. And the
 system contract's getCallbacks(reactiveTxHash) record is queried for
 every reactive transaction: any record returned must name the row's
-callback contract and destination transaction and carry no error data.
+guardian as the requesting sender, Base Sepolia (chain 84532) as the
+destination chain and the row's callback transaction as the destination
+transaction, and carry no error data.
 Lasna currently retains no getCallbacks records for these November
 2026 transactions (every query returns an empty array, which
 Reactive's own documentation defines as "no callback has been
@@ -196,8 +198,8 @@ def main():
             errs.append('getCallbacks query failed')
         elif recs:
             cbrec_found += 1
-            if not any(r[1] == CB and int(row['callbackTx'], 16) in r[:1] + r[2:5] and r[5] == b''
-                       for r in recs):
+            if not any(r[1] == GUARD and r[3] == BASE_CHAIN_ID and r[4] == int(row['callbackTx'], 16)
+                       and r[5] == b'' for r in recs):
                 errs.append('getCallbacks record mismatch')
         if errs:
             bad.append((row['n'], errs))
@@ -229,11 +231,19 @@ def main():
         rr = receipt(LASNA, row['reactiveTx'])
         if not rr or int(rr['status'], 16) != 1:
             errs.append('reactive status')
+        elif int(rr['blockNumber'], 16) != row['reactiveBlock']:
+            errs.append('reactive block')
         else:
             tg = [g for g in rr['logs'] if g['address'].lower() == row['guardian'].lower() and g['topics'][0] == TRIG]
             if not tg:
                 errs.append('no Triggered')
             else:
+                # Fleet rows record no per-row type: the shared fleet event
+                # was a downward crash to the stop target (pack fleetEvent:
+                # 2,008.72 -> 1,800.00), so every fleet trigger must be a
+                # stop-loss trigger.
+                if int(tg[0]['topics'][1], 16) != KIND['stop-loss']:
+                    errs.append('trigger kind')
                 w = words(tg[0]['data'])
                 if len(w) >= 2 and w[1] != int(row['eventOriginTx'], 16):
                     errs.append('trigger originTxHash')
@@ -250,8 +260,8 @@ def main():
             errs.append('getCallbacks query failed')
         elif recs:
             cbrec_found += 1
-            if not any(r[1] == row['callback'].lower() and int(row['callbackTx'], 16) in r[:1] + r[2:5] and r[5] == b''
-                       for r in recs):
+            if not any(r[1] == row['guardian'].lower() and r[3] == BASE_CHAIN_ID
+                       and r[4] == int(row['callbackTx'], 16) and r[5] == b'' for r in recs):
                 errs.append('getCallbacks record mismatch')
         if errs:
             bad.append((f"fleet-{row['position']}", errs))
