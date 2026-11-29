@@ -1,5 +1,14 @@
 # Reflex loop evidence
 
+Note: this file documents the earlier 64 loop set from the first run in
+November 2026. That set is superseded by the 1,000 loop evidence pack in
+[../evidence-2026-11-27/](../evidence-2026-11-27/) (pack:
+[../evidence-2026-11-27/evidence-pack.json](../evidence-2026-11-27/evidence-pack.json),
+verifier:
+[../evidence-2026-11-27/verify-pack.py](../evidence-2026-11-27/verify-pack.py)),
+which is the primary evidence for the project. This file is kept unchanged
+below as the record of the first run.
+
 Totals: 64 executed loops (32 stop loss, 32 take profit), every loop
 10 WETH in, 1,698,003.97 USDC of protective sales in total, latencies
 5 to 17 Base blocks. Band: stop loss 2700, take profit

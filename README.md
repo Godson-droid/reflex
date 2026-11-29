@@ -1,6 +1,43 @@
 # Reflex — a stop-loss & take-profit guardian that reacts so you don't have to
 
-## Loop evidence — 64 executed loops on testnet, both directions
+## Loop evidence — 1,000 executed loops on testnet, both directions
+
+Reflex has executed its full reactive loop 1,000 times on Base Sepolia and
+Reactive Lasna: 501 stop-loss and 499 take-profit executions, every one a
+10 WETH protective sale. The campaign ran in two stages: a first run covering
+loops 1 to 332 (the original 64 loop set from November, extended by sequential
+and chaos batches), and a second run of 668 loops (loops 333 to 1000) that
+completed the 1,000 on 27 November 2026. Across the 1,000 loops the guardian
+sold a cumulative 10,000 WETH for 27,271,144.94 USDC. Both figures are
+cumulative testnet volume in mock tokens (the pair's MockERC20 WETH and USDC
+on Base Sepolia), not real assets. Latency from the origin swap to the
+callback execution: median 6 Base blocks, 997 of the 1,000 loops within
+10 blocks, range 3 to 17 blocks.
+
+The same campaign also fired one guardian per position across an 11 position
+fleet from a single shared price event: 11 further executions, 110 WETH sold
+for 116,640.36 USDC. Counting the fleet, the campaign totals 1,011 executions
+and 27,387,785.30 USDC of protective sales (again cumulative testnet volume
+in mock tokens).
+
+Primary evidence:
+[evidence-2026-11-27/evidence-pack.json](evidence-2026-11-27/evidence-pack.json)
+— one row per loop and per fleet position, with the origin, reactive and
+callback transaction hashes, block numbers, latency and amounts. The pack is
+checked by
+[evidence-2026-11-27/verify-pack.py](evidence-2026-11-27/verify-pack.py),
+which recomputes every row from the chain receipts on Base Sepolia and
+Reactive Lasna and exits non-zero if any row or total disagrees. See
+[evidence-2026-11-27/README.md](evidence-2026-11-27/README.md) for the pack
+contents, including the abort proofs and the chaos batch record.
+
+### Earlier run: the 64 loop set (superseded)
+
+The first loop campaign, from November 2026, executed 64 loops. It is kept in
+full below as history; the 1,000 loop campaign above supersedes it as the
+headline evidence. Its full data remains in
+[evidence/LOOPS.md](evidence/LOOPS.md) and
+[evidence/evidence.json](evidence/evidence.json).
 
 Reflex has executed its full reactive loop **64 times** on Base Sepolia +
 Reactive Lasna: **32 stop-loss** and **32 take-profit** executions, every one a
@@ -112,8 +149,8 @@ reaction is a property of the network, not of your infrastructure.
 > Built for the **Reactive Omni Buildathon** (DoraHacks), track
 > **Every Second Counts**.
 >
-> **Live on testnet, loop proven on-chain 64 times** (see the evidence table
-> above): stop-loss and take-profit both fire end to end, and the deployment
+> **Live on testnet, loop proven on-chain 1,000 times** (see the evidence
+> section above): stop-loss and take-profit both fire end to end, and the deployment
 > is currently re-armed and **watching**.
 
 ![Reflex UI, wired live to the deployment](web/docs/screenshots/wired-live.png)
@@ -266,9 +303,19 @@ reflex/
 ├── web/                Vite + React + TypeScript UI, wired live to the deployment
 │   ├── src/lib/chain.ts  CONTRACTS config + live reads
 │   └── docs/screenshots/
+├── evidence/           The 64 loop set from the first run (superseded)
+├── evidence-2026-11-27/  The 1,000 loop evidence pack and its verifier
 ├── LICENSE             MIT
 └── README.md
 ```
+
+Note on the web app in this repo: the interface under `web/` is the earlier
+interface build. Its bundled evidence data (`web/src/data/evidence.ts`,
+generated 2026-11-16) carries the 64 loop prototype evidence set, and its
+create guardian form is a local preview only: it records an entry in the
+browser and does not send a transaction or configure the contracts. The live
+demo linked at the top of this README and the evidence pack in
+`evidence-2026-11-27/` carry the full 1,000 loop record.
 
 ## Run it
 
