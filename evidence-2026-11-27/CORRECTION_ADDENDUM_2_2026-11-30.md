@@ -74,8 +74,7 @@ Receipt derived totals and exact differences:
 
 The nonzero USDC differences are rendering residue from how the pack's
 decimal values were originally produced from the integer receipt
-amounts; the largest is under half a millionth of a cent in total
-across 1,000 executions. The headline totals now stand on both
+amounts; the largest is under half a millionth of a USDC in total. The headline totals now stand on both
 computations: the sums of the validated pack values, and the sums of
 the amounts decoded from the receipts themselves.
 
