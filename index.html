@@ -508,7 +508,7 @@
     <div class="chaos-in">
       <div class="chaos-k">Loops 301 to 332 · the chaos batch</div>
       <p class="chaos-big">Thirty two loops ran <em>under fire</em>: 58 random noise trades hit the pool while they executed.</p>
-      <p class="chaos-note">Twice, the guardian fired entirely on its own, with no driver running, when a noise trade crossed the band: <b>loop 309</b> and <b>loop 322</b>. Both sales were reconstructed from chain receipts afterwards and verified like every other loop.</p>
+      <p class="chaos-note">Loop 322 is the clean case: with no driver running, a noise swap produced a Sync while the pool was still below the stop floor after loop 321, and the rearmed guardian fired and sold entirely on its own. Loop 309 fired with the driver already gone, but its price move involved 15.9076 WETH the driver had transferred into the pair moments earlier, when its own trigger swap failed at gas estimation and was never broadcast. Both sales were reconstructed from chain receipts afterwards and verified like every other loop.</p>
       <div class="chaos-chips">
         <span class="evchip"><i>batch</i> 32 loops</span>
         <span class="evchip"><i>noise</i> 58 random swaps</span>
