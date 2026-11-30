@@ -156,8 +156,13 @@ reaction is a property of the network, not of your infrastructure.
 > **Every Second Counts**.
 >
 > **Live on testnet, loop proven on-chain 1,000 times** (see the evidence
-> section above): stop-loss and take-profit both fire end to end, and the deployment
-> is currently re-armed and **watching**.
+> section above): stop-loss and take-profit both fire end to end. As of
+> 30 November 2026, following the live recovery abort demonstration recorded
+> in the evidence pack
+> ([evidence-2026-11-27/abort-attempt-2026-11-30](evidence-2026-11-27/abort-attempt-2026-11-30)),
+> the guardian is **Triggered** and has not been rearmed, the callback
+> remains **Armed**, and the deployment is not currently monitoring.
+> Rearming both contracts would be required to resume protection.
 
 ![Reflex UI, wired live to the deployment](web/docs/screenshots/wired-live.png)
 
@@ -311,6 +316,13 @@ On-chain `Execution` record: kind = 2 (take-profit), observed = executed price
 After run 2 both contracts were re-armed, so the live deployment is back in
 **Watching** state (guardian `Armed`, callback `Armed`, price inside the band).
 Full deployment record, funding path and balances: [contracts/DEPLOYMENT.md](contracts/DEPLOYMENT.md).
+
+Current state, 30 November 2026: the state above describes the end of run 2.
+Following the live recovery abort demonstration recorded in the evidence pack
+([evidence-2026-11-27/abort-attempt-2026-11-30](evidence-2026-11-27/abort-attempt-2026-11-30)),
+the guardian is Triggered and has not been rearmed and the callback remains
+Armed, so the deployment is not currently monitoring. Rearming both contracts
+would be required to resume protection.
 
 ## Repository layout
 
