@@ -26,8 +26,12 @@ Primary evidence:
 callback transaction hashes, block numbers, latency and amounts. The pack is
 checked by
 [evidence-2026-11-27/verify-pack.py](evidence-2026-11-27/verify-pack.py),
-which recomputes every row from the chain receipts on Base Sepolia and
-Reactive Lasna and exits non-zero if any row or total disagrees. See
+which checks every row against the chain receipts on Base Sepolia and
+Reactive Lasna and exits with code 1 if any row disagrees. Each row's
+Executed amount in must equal exactly 10 WETH and its amount out must
+sit within 0.01 USDC of the recorded value; the headline totals the
+verifier prints are the sums of the pack values that passed those
+checks. See
 [evidence-2026-11-27/README.md](evidence-2026-11-27/README.md) for the pack
 contents, including the abort proofs and the chaos batch record.
 
@@ -136,6 +140,16 @@ configuring it for that pair; ReflexPair is the reference
 pair shipped here because the target testnets have no canonical liquid V2
 pair to watch.
 
+That compatibility carries the implementation's assumptions, stated
+plainly. The price derivation reads the raw reserves and scales by 1e18,
+with no decimal adjustment: it is correct as deployed here because both
+tokens on the reference pair use 18 decimals, and a pair whose tokens use
+different decimals from each other needs the scaling adapted before the
+derived price reads in the quote token's units. The swap output math
+assumes the 0.3 percent fee model of the reference pair. And the
+callback's token pull assumes standard transfer behaviour, so fee on
+transfer and rebasing tokens are outside the design.
+
 
 **Live demo: [godson-droid.github.io/reflex](https://godson-droid.github.io/reflex/)** — the web app, running live and reading the deployed contracts on-chain.
 
@@ -228,8 +242,9 @@ operated by the owner.
   `rearm()` with a matching band).
 - **Execution re-verification.** The Lasna-side observation is evidence, not
   proof. The callback re-prices from live reserves and aborts if the condition
-  no longer holds or the trigger kind changed — protection against stale or
-  manipulated triggers, and it means a recovered market is not sold into at
+  no longer holds or the trigger kind changed — protection against stale
+  triggers and against triggers whose classification has changed by
+  execution time, and it means a recovered market is not sold into at
   callback execution.
 - **Inclusive boundaries.** Touching the floor *is* the stop-loss; touching the
   ceiling *is* the take-profit. A guardian exists to act at the boundary.

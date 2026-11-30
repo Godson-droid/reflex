@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """Reflex evidence pack verifier (2026-11-27 run; strengthened 2026-11-29).
 
-Recomputes the headline totals of evidence-pack.json directly from chain
-receipts on Base Sepolia and Reactive Lasna. For every recorded loop it
-checks: the trigger receipt (status, block, and both the pair Sync and
-the pair Swap event), the guardian Triggered receipt on Lasna (status,
-block, kind, and that it names the trigger swap as its origin), and the
-callback receipt (status, block, an Executed event selling exactly
-10 WETH for the recorded USDC amount). Fleet rows are checked the same
-way against each position's own guardian and callback contracts, and
-the shared fleet event origin receipt is fetched and validated once
-(status, block, pair Sync and Swap) and applied to every fleet row.
+Checks every row of evidence-pack.json against the chain receipts on
+Base Sepolia and Reactive Lasna, and reports the headline totals as
+the sums of the pack values that passed those checks. For every
+recorded loop it checks: the trigger receipt (status, block, and both
+the pair Sync and the pair Swap event), the guardian Triggered
+receipt on Lasna (status, block, kind, and that it names the trigger
+swap as its origin), and the callback receipt (status, block, and an
+Executed event whose amount in is exactly 10 WETH and whose amount
+out sits within 0.01 USDC of the recorded USDC amount). Fleet rows
+are checked the same way against each position's own guardian and
+callback contracts, and the shared fleet event origin receipt is
+fetched and validated once (status, block, pair Sync and Swap) and
+applied to every fleet row.
 
 Two further Reactive Network side checks run for every row. The
 network's own block record (rnk_getCallBackLogs for the reactive
@@ -275,10 +278,10 @@ def main():
     n_fleet = len(pack['fleet'])
     print(f"loops verified: {n_loops - len([b for b in bad if isinstance(b[0], int)])}/{n_loops}")
     print(f"fleet positions verified: {n_fleet - len([b for b in bad if isinstance(b[0], str)])}/{n_fleet}")
-    print(f"loop totals recomputed from receipts: {total_weth:.0f} WETH sold, {total_usdc:,.2f} USDC")
-    print(f"fleet totals recomputed from receipts: {fleet_weth:.0f} WETH sold, {fleet_usdc:,.2f} USDC")
+    print(f"loop totals, summed from the pack values validated above: {total_weth:.0f} WETH sold, {total_usdc:,.2f} USDC")
+    print(f"fleet totals, summed from the pack values validated above: {fleet_weth:.0f} WETH sold, {fleet_usdc:,.2f} USDC")
     print(f"combined: {total_weth + fleet_weth:.0f} WETH sold, {total_usdc + fleet_usdc:,.2f} USDC")
-    print(f"callback requests confirmed in Reactive block records (rnk_getCallBackLogs): {rnk_ok}/{n_loops + n_fleet}")
+    print(f"recorded callback requests confirmed row by row in Reactive block records (rnk_getCallBackLogs): {rnk_ok}/{n_loops + n_fleet}")
     print(f"getCallbacks records found: {cbrec_found}/{cbrec_rows} reactive transactions "
           f"(empty means Lasna retained no record; delivery is proven by the destination receipts above)")
     if elapsed_loops:

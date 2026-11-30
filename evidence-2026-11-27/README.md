@@ -13,12 +13,14 @@ Machine readable evidence for the Reflex evidence extension run of 27 Nov 2026
   type, trigger (origin) transaction, Reactive (Lasna) trigger transaction,
   callback transaction, block numbers, latency in Base blocks, WETH sold and
   USDC sold.
-- `verify-pack.py` — standalone verifier. Recomputes the headline totals from
-  chain receipts (Base Sepolia + Reactive Lasna) and checks every row:
-  trigger receipt with the pair's Sync and Swap events, guardian Triggered
-  event naming the trigger swap as origin, callback Executed event selling
-  exactly 10 WETH for the recorded USDC amount, and the recorded block
-  latency. The fleet's shared event origin receipt is validated the same
+- `verify-pack.py` — standalone verifier. Checks every row against the
+  chain receipts (Base Sepolia + Reactive Lasna): trigger receipt with
+  the pair's Sync and Swap events, guardian Triggered event naming the
+  trigger swap as origin, callback Executed event whose amount in is
+  exactly 10 WETH and whose amount out sits within 0.01 USDC of the
+  recorded USDC amount, and the recorded block latency. The headline
+  totals it reports are the sums of the pack values that passed those
+  checks, not a second decoding of the receipt amounts. The fleet's shared event origin receipt is validated the same
   way. Strengthened on 2026-11-29: every row's callback request must also
   appear in the Reactive Network's own block record
   (`rnk_getCallBackLogs`), the system contract's `getCallbacks` record is
@@ -30,8 +32,9 @@ Machine readable evidence for the Reflex evidence extension run of 27 Nov 2026
   10,110 WETH sold for 27,387,785.30 USDC. (The part 1 freeze verified
   332/332 loops and 11/11 fleet positions, combined 3,430 WETH for
   9,018,201.65 USDC.) Strengthened and rerun end to end on 2026-11-29
-  with the same result, plus callback requests confirmed in the Reactive
-  block records for 1,011 of 1,011 rows and a median elapsed time of 1 s
+  with the same result, plus the recorded callback requests confirmed
+  row by row in the Reactive block records for 1,011 of 1,011 rows and
+  a median elapsed time of 1 s
   from block timestamps: see `VERIFY_RUN_2026-11-29.md`.
 - `abort-proofs.json` — both on chain recovery abort proof attempts
   (original, 2026-11-16, and the retry, 2026-11-27) with full transaction
@@ -140,3 +143,27 @@ cost measured during the campaign. Closing state: the guardian is left
 Triggered and has not been rearmed; the callback remains Armed, as an
 abort leaves it. The full record is in `abort-attempt-2026-11-30/` in
 this directory: `record.json` and `ABORT_ATTEMPT.md`.
+
+## Independent completeness scans (2026-11-30)
+
+The verifier's 1,011 of 1,011 figure is per row confirmation: each
+recorded row's callback request is found in the Reactive block records.
+It does not by itself enumerate what the contracts actually emitted.
+That enumeration now exists for the whole campaign, as read only event
+scans run from the deployed callback contracts rather than from pack
+rows. Part 2 (loops 333 to 1000) was enumerated during the run itself:
+668 Executed events over Base blocks 64,273,186 to 64,348,615, with an
+allowance conservation cross check, recorded in the run report. On
+30 November 2026 the remaining two windows were scanned the same way:
+Part 1 (loops 1 to 332), over Base blocks 59,019,451 to 64,267,276,
+produced exactly 332 Executed events and no ExecutionAborted or
+ExecutionSkipped events, and the fleet window, over Base blocks
+64,265,083 to 64,269,102, produced exactly 11 Executed events, one per
+fleet guardian. Every discovered event reconciled to its pack row by
+transaction hash, block, kind and amounts, with none missing, none
+unexpected and no duplicates, and the amounts summed from the decoded
+events alone agree with the pack subtotals. The full method, the
+endpoint limitations and the dual enumeration cross check are in
+`COMPLETENESS_SCAN_2026-11-30.md` in this directory, and the claim
+corrections these scans support are recorded in
+`CORRECTION_ADDENDUM_2026-11-30.md`.
