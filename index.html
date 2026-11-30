@@ -407,7 +407,7 @@
   <div class="wrap hero-in">
     <div class="overline">Reactive Network · Base Sepolia × Lasna</div>
     <h1>Reflex<span class="it">.</span></h1>
-    <p class="lede">Reflex is a <b>stop loss and take profit guardian that lives inside a Reactive smart contract</b>. Set a price band and arm the guardian. Each arming authorises one protective execution. While armed and adequately funded, Reactive infrastructure monitors subscribed swap events and initiates the callback without a keeper, bot or server of your own.</p>
+    <p class="lede">Reflex is a <b>stop loss and take profit guardian that lives inside a Reactive smart contract</b>. Set a price band and arm the guardian. Each arming authorises one protective execution. While armed, adequately funded and supplied with sufficient callback token allowance, Reactive infrastructure monitors subscribed swap events and initiates the callback without a keeper, bot or server of your own.</p>
     <p class="lede" style="margin-top:14px">Then it was made to prove it: <b>1,000 complete executions on chain</b>, each one a real origin swap, a real reaction on Lasna, and a real protective sale settled back on Base Sepolia.</p>
     <p class="note" style="margin-top:10px">Testnet deployment: Base Sepolia and Reactive Lasna, mock tokens, no real funds at any point.</p>
     <div class="hero-status">
@@ -535,7 +535,7 @@
     <div class="sec-kicker">The mechanism</div>
     <div class="sec-head reveal">
       <h2>Three chains of events, <em>zero humans</em></h2>
-      <p class="note">A normal stop loss needs a keeper watching prices around the clock. Reflex moves the watching into the contract itself, across two networks, for as long as the guardian stays armed and adequately funded.</p>
+      <p class="note">A normal stop loss needs a keeper watching prices around the clock. Reflex moves the watching into the contract itself, across two networks, for as long as the guardian stays armed, adequately funded and supplied with sufficient callback token allowance.</p>
     </div>
     <div class="mech reveal" id="mech">
       <div class="mech-fill"></div>
@@ -563,7 +563,7 @@
           <h3>The sale<span class="chain">Base Sepolia · ReflexCallback</span></h3>
           <p>The callback contract receives the reaction back on Base Sepolia and <b>sells the protected 10 WETH</b> into the pair, settling USDC to the owner and recording the execution on chain. Median time from cross to settled sale across 1,000 loops: <b>6 blocks</b>.</p>
           <span class="evchip"><i>record</i> Execution(kind, observed, executed, amountIn, amountOut)</span>
-          <span class="evchip"><i>then</i> both contracts re-arm and keep watching</span>
+          <span class="evchip"><i>then</i> the owner rearms both contracts before protection resumes</span>
         </div>
       </div>
     </div>
@@ -654,7 +654,7 @@
             <h3>Create a guardian</h3>
             <span class="arm-chip">Reactive Lasna</span>
           </div>
-          <p class="arm-form-sub">Set the two prices that matter. Each arming authorises one protective execution, and while the guardian stays armed and adequately funded, Reflex watches from inside the contract, with nobody's server in between.</p>
+          <p class="arm-form-sub">Set the two prices that matter. Each arming authorises one protective execution, and while the guardian stays armed, adequately funded and supplied with sufficient callback token allowance, Reflex watches from inside the contract, with nobody's server in between.</p>
 
           <div class="arm-preview">
             <span class="ro-k">Preview only</span>
