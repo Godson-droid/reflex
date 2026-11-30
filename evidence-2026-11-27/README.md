@@ -35,8 +35,11 @@ Machine readable evidence for the Reflex evidence extension run of 27 Nov 2026
   from block timestamps: see `VERIFY_RUN_2026-11-29.md`.
 - `abort-proofs.json` — both on chain recovery abort proof attempts
   (original, 2026-11-16, and the retry, 2026-11-27) with full transaction
-  evidence. Neither attempt beat the callback; the abort path remains covered
-  by the unit test `test_executeGuard_abortsWhenPriceBackInsideBand`.
+  evidence. Neither of those attempts beat the callback, and at that time the
+  abort path was covered only by the unit test
+  `test_executeGuard_abortsWhenPriceBackInsideBand`; it has since been
+  demonstrated live in the 30 November 2026 recovery abort recorded in this
+  pack under `abort-attempt-2026-11-30`.
 - `chaos-noise.jsonl` — every noise swap made during the CHAOS batch, one
   JSON line per swap, tagged pre/mid per loop.
 - `fleet-raw.json` — the raw fleet run record: deployed guardian/callback

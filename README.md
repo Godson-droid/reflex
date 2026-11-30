@@ -145,8 +145,9 @@ pair to watch.
 
 **Reflex** is an autonomous guardian for a Uniswap-V2-style liquidity position.
 You arm it with a price band, a stop floor and a take profit ceiling. Each
-arming authorises one protective execution. While the guardian is armed and
-adequately funded, a reactive contract on **Reactive Lasna** watches the
+arming authorises one protective execution. While the guardian is armed,
+adequately funded and supplied with sufficient callback token allowance, a
+reactive contract on **Reactive Lasna** watches the
 pair's price; the moment the price touches your floor or your
 ceiling, Reflex executes the protective swap on the destination chain by itself.
 No keeper bot to babysit, no server to keep alive, no 3 a.m. price alerts: the
@@ -178,8 +179,9 @@ this drops 10%, sell if it rises 10%" — the pair contract only swaps when
 someone sends a transaction. Centralized exchanges offer conditional orders
 because a server watches prices for you; on-chain, you are the server. Reflex
 moves the watcher into a reactive smart contract, so the condition and the
-execution are on chain and verifiable. While armed and adequately funded, it
-responds to subscribed swap events without requiring a keeper, bot or server
+execution are on chain and verifiable. While armed, adequately funded and
+supplied with sufficient callback token allowance, it responds to subscribed
+swap events without requiring a keeper, bot or server
 operated by the owner.
 
 ## How the loop works

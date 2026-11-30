@@ -61,6 +61,12 @@ All four owner receipts have status 1. The recovery swap was mined at origin+3; 
 callback arrived at origin+6 — the campaign's median latency, and never below 3 blocks
 in 1,000 campaign firings — so the recheck necessarily read already recovered reserves.
 
+One precision on the trigger: the pair was already resting below the stop floor
+before the burst, at an implied price of 1988.5632 against the 2700 floor, so the
+trigger swap did not carry the price across the floor from above; it produced the
+Sync, at 1969.1142, that the guardian observed while the price was already below
+the floor.
+
 ## Reserves and price timeline
 
 | Point | Reserves (WETH / USDC) | Implied price |
