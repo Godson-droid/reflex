@@ -130,8 +130,9 @@ logic. It subscribes to the standard Uniswap V2 `Sync(uint112,uint112)` event
 (topic `0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1`)
 on the origin chain and derives the spot price from the reserves that event
 carries, using the same PriceMath library the callback uses to re-verify the
-price before swapping. Any pair that emits the standard Sync signal can be
-watched by deploying a guardian pointed at it; ReflexPair is the reference
+price before swapping. A compatible V2 style pair that emits the standard
+Sync signal can be watched by deploying a guardian pointed at it and
+configuring it for that pair; ReflexPair is the reference
 pair shipped here because the target testnets have no canonical liquid V2
 pair to watch.
 
@@ -143,9 +144,10 @@ pair to watch.
 **DoraHacks build: [dorahacks.io/build/51175](https://dorahacks.io/build/51175)**
 
 **Reflex** is an autonomous guardian for a Uniswap-V2-style liquidity position.
-You arm it once with a price band — a stop-loss floor and a take-profit ceiling.
-A reactive contract on **Reactive Lasna** watches the
-pair's price around the clock; the moment the price touches your floor or your
+You arm it with a price band, a stop floor and a take profit ceiling. Each
+arming authorises one protective execution. While the guardian is armed and
+adequately funded, a reactive contract on **Reactive Lasna** watches the
+pair's price; the moment the price touches your floor or your
 ceiling, Reflex executes the protective swap on the destination chain by itself.
 No keeper bot to babysit, no server to keep alive, no 3 a.m. price alerts: the
 reaction is a property of the network, not of your infrastructure.
@@ -220,7 +222,8 @@ operated by the owner.
 - **Execution re-verification.** The Lasna-side observation is evidence, not
   proof. The callback re-prices from live reserves and aborts if the condition
   no longer holds or the trigger kind changed — protection against stale or
-  manipulated triggers, and it means a recovered market never gets sold into.
+  manipulated triggers, and it means a recovered market is not sold into at
+  callback execution.
 - **Inclusive boundaries.** Touching the floor *is* the stop-loss; touching the
   ceiling *is* the take-profit. A guardian exists to act at the boundary.
 - **Abort ≠ revert.** Aborted executions return cleanly with an
@@ -229,8 +232,8 @@ operated by the owner.
   and leaves the callback armed — the guardian stays *Triggered* until the
   owner re-arms it.
 - **No router dependency.** The callback swaps directly against the pair using
-  the constant-product formula (0.3% fee), so the execution path has exactly
-  one external dependency: the pair itself.
+  the constant-product formula (0.3% fee), so the execution does not depend
+  on a router, an aggregator or an offchain price feed.
 - **Shared math.** `PriceMath` provides spot price, band evaluation and swap
   output. Both contracts use it for spot price calculation and band
   evaluation, so "triggered" means the same thing on both chains; the
