@@ -1,0 +1,17 @@
+{
+  "attempt": "loop 173 (label scaleC-sl-10, stop-loss, target 2200)",
+  "outcome": "FAILED - not counted as an executed loop",
+  "triggerTransferTx": "0x754ebea74c598cda7b52220e261aef459a0a41bfd3d34665a1e821bc76d52094",
+  "triggerOriginTx": "0x0eb4399bbce5ea07369cdadff6ed3c339cb985b5539f7d7b0607932a8f66a4c2",
+  "triggerOriginBlock": 64240013,
+  "triggerPrice": 2200.00000195322,
+  "reactiveTx": "0x08e5a076e06dc07ea3bf49625bdd823329f6e526f88b74433e4bae8544293d84",
+  "reactiveBlock": 9364648,
+  "callbackDeliveryTx": "0xfea329733323d58a2a334966ca48729a8704f19e2b850c283a662657c4441f39",
+  "callbackDeliveryBlock": 64240020,
+  "callbackDeliveryResult": "Delivery reached the Base Sepolia callback proxy 7 blocks after the trigger swap, but the call into ReflexCallback reverted and the proxy emitted CallbackFailure(address,bytes) (topic 0xc8313f695443128e273f1edfcec40b94b7deea8dfbeafd0043290d6601d999db). No Executed or ExecutionAborted event, no state change in the callback (status stayed Armed, lastExecution unchanged).",
+  "rootCause": "The owner's WETH allowance to the callback contract hit exactly zero. The allowance had been set to 1000 WETH before chunk A; loops 73-172 consumed exactly 100 x 10 WETH. executeGuard's transferFrom(owner, pair, 10 WETH) therefore reverted. Verified on chain after the fact: allowanceWETH = 0.",
+  "driverBehavior": "driver.cjs waited 180 s for a callback outcome, reported 'callback outcome timeout', chunk C stopped at iteration 19 by design. No loop record was written for the failed attempt.",
+  "guardianTopUpDuringWait": "Guardian topped up +1.0 lREACT (tx 0x828ddd74ac9f88adf3c24a60700220fbe6c09647b7e955586d7b5e0d55460d69) while diagnosing; it was not the cause (guardian held 2.149 lREACT at trigger time).",
+  "fix": "Allowance re-approved before resuming, and from here on the allowance is checked and re-approved before every chunk."
+}
