@@ -110,8 +110,10 @@ observing anything. The sequence:
   Base Sepolia block 65,509,319.
 - Trigger swap (the origin):
   `0x80ea0d2c483781549cc6d6fa843c9c8c6d8d9ffc2dbc632874ab4df0532ba307`,
-  Base Sepolia block 65,509,321. It printed a price of 1969.1142, below
-  the 2700 stop floor.
+  Base Sepolia block 65,509,321. The pair was already resting below
+  the stop floor before this swap, at an implied price of 1988.5632;
+  the swap produced the Sync at 1969.1142 while the price was already
+  below the floor.
 - Recovery transfer, 94,118.723200 USDC to the pair:
   `0xfb4db165f84fb2c24a7178ba6eeb9bdf96bc25ef7c4987051120e3dce136a8a3`,
   Base Sepolia block 65,509,322.
