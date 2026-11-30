@@ -1,0 +1,218 @@
+{
+  "experiment": "Reflex live recovery abort attempt (gated, pre-staged)",
+  "date": "2026-11-30",
+  "contracts": {
+    "pair": "0x1bC9aB7D74f12897A44717B9497478e2b01CE2D6",
+    "guardian": "0x057A04Ad09c9A1fD83088F9863E81b181f8a4D9A",
+    "callback": "0x7858F9f40dBdB2Edfd32c781a98c69294cd009d0",
+    "owner": "0xfe332e01162D5408211DAAC305254E2456e5e437"
+  },
+  "stages": [
+    "reread @ 2026-11-30T07:28:51.118Z",
+    "gates @ 2026-11-30T07:28:51.118Z",
+    "planned @ 2026-11-30T07:28:51.119Z",
+    "burst-sent @ 2026-11-30T07:28:52.536Z",
+    "burst-mined @ 2026-11-30T07:28:56.770Z",
+    "reserves-timeline @ 2026-11-30T07:28:56.919Z",
+    "reactive @ 2026-11-30T07:28:58.179Z",
+    "callback-outcome @ 2026-11-30T07:28:58.332Z",
+    "done @ 2026-11-30T07:28:59.071Z"
+  ],
+  "preflightReread": {
+    "baseBlock": 65509315,
+    "lasnaBlock": 9598802,
+    "reserves": {
+      "wethWei": "202684213878313191653",
+      "usdcWei": "403050361489779866016286",
+      "weth": 202.6842138783132,
+      "usdc": 403050.36148977984
+    },
+    "price": 1988.56316324547,
+    "guardianState": 1,
+    "callbackStatus": 0,
+    "guardianLREACTWei": "599522100000000000",
+    "guardianLREACT": 0.5995221,
+    "owner": {
+      "weth": 797.3157861216868,
+      "usdc": 596949.6385102201,
+      "baseETH": 0.018566758278238428
+    },
+    "allowanceWETH": 320,
+    "callbackLastExecution": {
+      "kind": 1,
+      "observedPrice": 2200.000009418794,
+      "executedPrice": 2200.000009418794,
+      "amountIn": 10,
+      "amountOut": 20854.91085736205,
+      "ts": "1795791591"
+    }
+  },
+  "gates": {
+    "guardianArmed": true,
+    "callbackArmed": true,
+    "reservesUnchanged": true,
+    "guardianBalanceUnchanged": true
+  },
+  "plan": {
+    "trigger": {
+      "wethInWei": "1000000000000000000",
+      "wethIn": 1,
+      "usdcOutWei": "1972892849339485773415",
+      "usdcOut": 1972.8928493394858,
+      "postTriggerReserves": {
+        "weth": 203.6842138783132,
+        "usdc": 401077.4686404404
+      },
+      "postTriggerPrice": 1969.1141547182228
+    },
+    "recovery": {
+      "targetPrice": 3000,
+      "usdcInWei": "94118723199647056517574",
+      "usdcIn": 94118.72319964705,
+      "wethOutWei": "38618816598284718598",
+      "wethOut": 38.61881659828472,
+      "predictedPostRecoveryPrice": 3000.0000000000123
+    }
+  },
+  "burst": {
+    "firstNonce": 3166,
+    "sentAt": "2026-11-30T07:28:51.194Z",
+    "txs": {
+      "triggerTransfer": {
+        "hash": "0xaa6f5f9dc04a0b490140b2b1b3022462374a115ffe7daa24a480ca0d5fcb964a",
+        "nonce": 3166
+      },
+      "triggerSwap": {
+        "hash": "0x80ea0d2c483781549cc6d6fa843c9c8c6d8d9ffc2dbc632874ab4df0532ba307",
+        "nonce": 3167
+      },
+      "recoveryTransfer": {
+        "hash": "0xfb4db165f84fb2c24a7178ba6eeb9bdf96bc25ef7c4987051120e3dce136a8a3",
+        "nonce": 3168
+      },
+      "recoverySwap": {
+        "hash": "0x561ebd492a3678214ed1ead2a1aac0a40bd7c77a6c8df3f76689e4f6cc1c1668",
+        "nonce": 3169
+      }
+    },
+    "receipts": {
+      "triggerTransfer": {
+        "block": 65509319,
+        "status": 1,
+        "gasUsed": "34589"
+      },
+      "triggerSwap": {
+        "block": 65509321,
+        "status": 1,
+        "gasUsed": "55251"
+      },
+      "recoveryTransfer": {
+        "block": 65509322,
+        "status": 1,
+        "gasUsed": "34637"
+      },
+      "recoverySwap": {
+        "block": 65509324,
+        "status": 1,
+        "gasUsed": "55251"
+      }
+    },
+    "originBlock": 65509321,
+    "recoveryBlock": 65509324
+  },
+  "reservesTimeline": {
+    "before": {
+      "weth": 202.6842138783132,
+      "usdc": 403050.36148977984,
+      "price": 1988.56316324547
+    },
+    "afterTriggerBlock": {
+      "block": 65509321,
+      "weth": 203.6842138783132,
+      "usdc": 401077.4686404404,
+      "price": 1969.1141547182228
+    },
+    "afterRecoveryBlock": {
+      "block": 65509324,
+      "weth": 165.06539728002846,
+      "usdc": 495196.1918400874,
+      "price": 3000.0000000000123
+    }
+  },
+  "reactive": {
+    "tx": "0xa766648e07634aabb6e9fefc372ca7bbbf08b0e3d3e23e05111056076a990f1e",
+    "block": 9598805,
+    "kind": 1,
+    "price": 1969.1141547182228
+  },
+  "callbackOutcome": {
+    "executed": null,
+    "aborted": {
+      "tx": "0x2d8f03b4d66f165fe1524c95fa620e16c9f96db4ff359a93a34c2b75555d8674",
+      "block": 65509327,
+      "kind": 1,
+      "currentPrice": 3000.0000000000123,
+      "reason": "price back inside the band"
+    }
+  },
+  "callbackDelivery": {
+    "tx": "0x2d8f03b4d66f165fe1524c95fa620e16c9f96db4ff359a93a34c2b75555d8674",
+    "block": 65509327,
+    "status": 1,
+    "gasUsed": "86483",
+    "latencyBlocksFromOrigin": 6,
+    "reservesAtBlockBefore": {
+      "block": 65509326,
+      "weth": 165.06539728002846,
+      "usdc": 495196.1918400874,
+      "price": 3000.0000000000123
+    },
+    "reservesAtCallbackBlock": {
+      "block": 65509327,
+      "weth": 165.06539728002846,
+      "usdc": 495196.1918400874,
+      "price": 3000.0000000000123
+    },
+    "logsFromCallback": [
+      "0xf5a32a42107676563e65f0098b21c6bf9958c688ec90e1ffca56c0578516fca6"
+    ]
+  },
+  "postSnapshot": {
+    "baseBlock": 65509355,
+    "lasnaBlock": 9598810,
+    "reserves": {
+      "wethWei": "165065397280028473055",
+      "usdcWei": "495196191840087436760445",
+      "weth": 165.06539728002846,
+      "usdc": 495196.1918400874
+    },
+    "price": 3000.0000000000123,
+    "guardianState": 2,
+    "callbackStatus": 0,
+    "guardianLREACTWei": "573374500000000000",
+    "guardianLREACT": 0.5733745,
+    "owner": {
+      "weth": 834.9346027199715,
+      "usdc": 504803.8081599126,
+      "baseETH": 0.018564476535647384
+    },
+    "allowanceWETH": 320,
+    "callbackLastExecution": {
+      "kind": 1,
+      "observedPrice": 2200.000009418794,
+      "executedPrice": 2200.000009418794,
+      "amountIn": 10,
+      "amountOut": 20854.91085736205,
+      "ts": "1795791591"
+    }
+  },
+  "deltas": {
+    "guardianLREACTSpent": 0.026147599999999938,
+    "ownerWethDelta": 37.61881659828475,
+    "ownerUsdcDelta": -92145.83035030751,
+    "ownerBaseEthDelta": -0.0000022817425910440226,
+    "allowanceWETHBefore": 320,
+    "allowanceWETHAfter": 320
+  },
+  "outcome": "SUCCESS_CLEAN_ABORT"
+}

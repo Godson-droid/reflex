@@ -84,3 +84,56 @@ fleet callbacks differ from the submitted callback only in the three
   no Uniswap V2 factory (the canonical address holds no code), and the V3
   pool interface is incompatible with the frozen V2 shaped design. See the
   run report.
+
+## Live recovery abort demonstration (2026-11-30)
+
+Added after the campaign, as a separate demonstration. It does not change
+the campaign evidence above: the pack still holds the same 1,000 loop rows
+and 11 fleet rows, and every campaign total is unchanged.
+
+The two attempts recorded in `abort-proofs.json` recovered too late: each
+recovery swap was sent only after the trigger had been observed, and the
+callback arrived first. On 30 Nov 2026 one further gated experiment was run
+on the same deployed contracts and the same test pool, with the recovery
+pre staged. The trigger and recovery transactions were computed in advance
+and sent as one nonce ordered burst, so the recovery did not depend on
+observing anything. The sequence:
+
+- Trigger transfer, 1 WETH to the pair:
+  `0xaa6f5f9dc04a0b490140b2b1b3022462374a115ffe7daa24a480ca0d5fcb964a`,
+  Base Sepolia block 65,509,319.
+- Trigger swap (the origin):
+  `0x80ea0d2c483781549cc6d6fa843c9c8c6d8d9ffc2dbc632874ab4df0532ba307`,
+  Base Sepolia block 65,509,321. It printed a price of 1969.1142, below
+  the 2700 stop floor.
+- Recovery transfer, 94,118.723200 USDC to the pair:
+  `0xfb4db165f84fb2c24a7178ba6eeb9bdf96bc25ef7c4987051120e3dce136a8a3`,
+  Base Sepolia block 65,509,322.
+- Recovery swap:
+  `0x561ebd492a3678214ed1ead2a1aac0a40bd7c77a6c8df3f76689e4f6cc1c1668`,
+  Base Sepolia block 65,509,324. It restored the price to exactly 3000,
+  inside the band.
+- Reactive transaction:
+  `0xa766648e07634aabb6e9fefc372ca7bbbf08b0e3d3e23e05111056076a990f1e`,
+  Lasna block 9,598,805, guardian Triggered, kind 1 at 1969.114155.
+- Callback delivery:
+  `0x2d8f03b4d66f165fe1524c95fa620e16c9f96db4ff359a93a34c2b75555d8674`,
+  Base Sepolia block 65,509,327, six blocks after the origin, the campaign
+  median latency.
+
+The callback rechecked the live reserves, found the price back inside the
+band, and emitted `ExecutionAborted` with the reason "price back inside
+the band". That event is the only log the callback contract emitted in
+the delivery receipt, and no `Executed` event was emitted.
+
+The protected 10 WETH was not sold. The callback's `lastExecution` still
+records loop 1,000 from the campaign, and the owner's WETH allowance to
+the callback was 320 before the experiment and 320 after: the callback
+pulled nothing. The pair reserves are identical in the block before the
+callback and in the callback block itself.
+
+The experiment cost 0.0261476 lREACT, in line with the per firing delivery
+cost measured during the campaign. Closing state: the guardian is left
+Triggered and has not been rearmed; the callback remains Armed, as an
+abort leaves it. The full record is in `abort-attempt-2026-11-30/` in
+this directory: `record.json` and `ABORT_ATTEMPT.md`.
