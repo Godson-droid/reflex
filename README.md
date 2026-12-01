@@ -35,6 +35,15 @@ checks. See
 [evidence-2026-11-27/README.md](evidence-2026-11-27/README.md) for the pack
 contents, including the abort proofs and the chaos batch record.
 
+On 1 December 2026 an unaffiliated party ran both verifier scripts,
+[evidence-2026-11-27/verify-pack.py](evidence-2026-11-27/verify-pack.py) and
+[evidence-2026-11-27/verify-receipt-totals.py](evidence-2026-11-27/verify-receipt-totals.py),
+against this repo and the chain record, independently of the project. Both
+exited with code 0: 1,000 of 1,000 loops and 11 of 11 fleet positions
+verified, the WETH totals confirmed exactly in integer units, and the
+combined USDC total reconciled to the published 27,387,785.30, with a
+receipt derived difference of 0.000000435 USDC.
+
 ### Earlier run: the 64 loop set (superseded)
 
 The first loop campaign, from November 2026, executed 64 loops. It is kept in
@@ -358,6 +367,7 @@ reflex/
 │   └── docs/screenshots/
 ├── evidence/           The 64 loop set from the first run (superseded)
 ├── evidence-2026-11-27/  The 1,000 loop evidence pack and its verifier
+├── security-analysis-2026-12-01/  Static analysis and coverage report, 1 December 2026
 ├── LICENSE             MIT
 └── README.md
 ```
@@ -383,6 +393,14 @@ Unit tests etch a mock system contract onto the real system-contract address
 (`0x8888888888888888888888888888888888888888`), so the guardian's constructor
 subscription and callback requests are exercised end-to-end locally, and a mock
 callback proxy exercises the callback's two-layer authentication.
+
+**Security review (1 December 2026).** Slither 0.11.6 and Aderyn 0.6.8 were
+run over the deployed contracts, and every finding from both tools was
+triaged in the open. No finding gives a third party a way to move funds or
+force an execution in the deployed system. Forge coverage across the
+project contracts is 88.48 percent of lines and 90.78 percent of
+statements. Full report:
+[security-analysis-2026-12-01/SECURITY_ANALYSIS_2026-12-01.md](security-analysis-2026-12-01/SECURITY_ANALYSIS_2026-12-01.md).
 
 **Web UI:**
 
