@@ -803,6 +803,63 @@
     </div>
   </section>
 
+  <!-- ================= LIVE DEPLOYMENT ================= -->
+  <style>
+    .live-shell{margin-top:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+    .live-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+    .live-title{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    .live-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+    .live-cell{padding:16px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:5px;justify-content:center;min-height:88px}
+    .live-cell:last-child{border-right:none}
+    .live-cell b{font-family:var(--mono);font-size:16.5px;font-weight:600;white-space:nowrap}
+    .live-cell b small{font-size:.62em;color:var(--muted);font-weight:500}
+    .live-pill{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+    .live-verdict{font-size:12.5px;font-weight:600;line-height:1.45}
+    .live-verdict.in{color:var(--volt)}
+    .live-verdict.out{color:var(--rose)}
+    @media (max-width:1020px){
+      .live-grid{grid-template-columns:1fr 1fr}
+      .live-cell:nth-child(2){border-right:none}
+      .live-cell:nth-child(1),.live-cell:nth-child(2){border-bottom:1px solid var(--line)}
+    }
+    @media (max-width:640px){
+      .live-cell b{font-size:14.5px}
+      .live-cell{padding:14px 16px}
+    }
+  </style>
+  <section class="block" id="live">
+    <div class="sec-kicker">On chain · right now</div>
+    <div class="sec-head reveal">
+      <h2>Live <em>deployment</em></h2>
+      <p class="note">The values below are read from Reactive Lasna and Base Sepolia by your own browser when this page loads, and again whenever you press refresh. They are the live state of the deployment on the record above, not a snapshot taken for this page.</p>
+    </div>
+    <div class="live-shell reveal">
+      <div class="live-top">
+        <div class="live-title"><span class="dot" id="liveDot"></span><span id="liveStatus">Not read yet</span></div>
+        <button class="rbtn" id="liveRefresh" type="button">↻ Refresh</button>
+      </div>
+      <div class="live-grid">
+        <div class="live-cell">
+          <span class="ro-k">Guardian state · Reactive Lasna</span>
+          <span class="live-pill" id="liveGuardianState">—</span>
+        </div>
+        <div class="live-cell">
+          <span class="ro-k">Guardian balance</span>
+          <b class="tnum" id="liveGuardianBal">—</b>
+        </div>
+        <div class="live-cell">
+          <span class="ro-k">Pair price · Base Sepolia</span>
+          <b class="tnum" id="livePairPrice">—</b>
+          <span class="live-verdict" id="liveBandVerdict"></span>
+        </div>
+        <div class="live-cell">
+          <span class="ro-k">Callback status · Base Sepolia</span>
+          <span class="live-pill" id="liveCallbackStatus">—</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -1754,6 +1811,120 @@
     drawFleet(0.02);
   } else { drawFleet(1); lightTiles(); }
   window.addEventListener("resize", function(){ if(fleetDone) drawFleet(1); });
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* ================= Live deployment panel =================
+     Reads the deployed contracts straight from chain in the visitor's
+     browser: guardian state and balance on Reactive Lasna, pair reserves
+     and callback status on Base Sepolia. Plain fetch JSON-RPC, no
+     libraries. A failed read clears its own values rather than leaving
+     stale numbers standing as if they were live. */
+  var GUARDIAN = "0x057A04Ad09c9A1fD83088F9863E81b181f8a4D9A";   // Reactive Lasna 5318007
+  var PAIR     = "0x1bC9aB7D74f12897A44717B9497478e2b01CE2D6";   // Base Sepolia 84532
+  var CALLBACK = "0x7858F9f40dBdB2Edfd32c781a98c69294cd009d0";   // Base Sepolia 84532
+  var LASNA_RPC = "https://lasna-rpc.rnk.dev/";
+  var BASE_RPC  = "https://sepolia.base.org";
+  var SEL = { reserves: "0x0902f1ac", state: "0xc19d93fb", status: "0x200d2ed2" };
+  var FLOOR = 2700, CEILING = 3300;
+  var STATE_TEXT = { 0: "Unconfigured", 1: "Armed", 2: "Triggered" };
+
+  var dotEl = document.getElementById("liveDot"),
+      statusEl = document.getElementById("liveStatus"),
+      btnEl = document.getElementById("liveRefresh"),
+      gStateEl = document.getElementById("liveGuardianState"),
+      gBalEl = document.getElementById("liveGuardianBal"),
+      priceEl = document.getElementById("livePairPrice"),
+      verdictEl = document.getElementById("liveBandVerdict"),
+      cStatusEl = document.getElementById("liveCallbackStatus");
+  if(!statusEl || !btnEl) return;
+
+  function fmtUsd(v, dec){ if(dec === undefined) dec = 2; return v.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:dec,maximumFractionDigits:dec}); }
+  function wordAt(hex, i){ return BigInt("0x" + hex.slice(2 + i * 64, 2 + (i + 1) * 64)); }
+
+  function rpc(url, method, params){
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 12000) : null;
+    return fetch(url, { method: "POST", headers: { "content-type": "application/json" },
+      signal: ctl ? ctl.signal : undefined,
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params })
+    }).then(function(r){ if(timer) clearTimeout(timer); if(!r.ok) throw new Error("RPC " + r.status); return r.json(); })
+      .then(function(j){ if(j.error || j.result === undefined) throw new Error("RPC error"); return j.result; });
+  }
+  function ethCall(url, to, data){ return rpc(url, "eth_call", [{ to: to, data: data }, "latest"]); }
+
+  function pill(el, text, kind){
+    var dot = kind === "on" ? '<span class="dot rec"></span>'
+      : kind === "rose" ? '<span class="dot" style="background:var(--rose)"></span>'
+      : '<span class="dot"></span>';
+    el.innerHTML = dot + text;
+  }
+
+  var reading = false;
+  function read(){
+    if(reading) return;
+    reading = true;
+    btnEl.disabled = true;
+    dotEl.className = "dot";
+    statusEl.textContent = "Reading from chain…";
+    var failed = [];
+
+    var lasna = Promise.all([
+      ethCall(LASNA_RPC, GUARDIAN, SEL.state),
+      rpc(LASNA_RPC, "eth_getBalance", [GUARDIAN, "latest"])
+    ]).then(function(res){
+      var s = Number(wordAt(res[0], 0));
+      pill(gStateEl, STATE_TEXT[s] || ("State " + s), s === 1 ? "on" : s === 2 ? "rose" : "");
+      var bal = Number(BigInt(res[1])) / 1e18;
+      gBalEl.innerHTML = bal.toLocaleString("en-US",{minimumFractionDigits:4,maximumFractionDigits:4}) + " <small>lREACT</small>";
+    }).catch(function(){
+      failed.push("Lasna");
+      gStateEl.textContent = "—";
+      gBalEl.textContent = "—";
+    });
+
+    var base = Promise.all([
+      ethCall(BASE_RPC, PAIR, SEL.reserves),
+      ethCall(BASE_RPC, CALLBACK, SEL.status)
+    ]).then(function(res){
+      var r0 = Number(wordAt(res[0], 0)) / 1e18;
+      var r1 = Number(wordAt(res[0], 1)) / 1e18;
+      if(!(r0 > 0) || !(r1 > 0)) throw new Error("empty reserves");
+      var price = r1 / r0;
+      priceEl.textContent = fmtUsd(price);
+      var inside = price >= FLOOR && price <= CEILING;
+      verdictEl.textContent = (inside ? "Inside the band" : "Outside the band") +
+        " · floor " + fmtUsd(FLOOR, 0) + " · ceiling " + fmtUsd(CEILING, 0);
+      verdictEl.className = "live-verdict " + (inside ? "in" : "out");
+      var cs = Number(wordAt(res[1], 0));
+      pill(cStatusEl, cs === 0 ? "Armed" : ("Status " + cs), cs === 0 ? "on" : "");
+    }).catch(function(){
+      failed.push("Base Sepolia");
+      priceEl.textContent = "—";
+      verdictEl.textContent = "";
+      verdictEl.className = "live-verdict";
+      cStatusEl.textContent = "—";
+    });
+
+    Promise.all([lasna, base]).then(function(){
+      reading = false;
+      btnEl.disabled = false;
+      if(failed.length === 2){
+        dotEl.className = "dot";
+        statusEl.textContent = "Live read unavailable";
+        return;
+      }
+      var d = new Date();
+      var stamp = d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + " · " + d.toLocaleTimeString("en-GB");
+      dotEl.className = "dot" + (failed.length ? "" : " rec");
+      statusEl.textContent = "Read at " + stamp + (failed.length ? " · " + failed[0] + " read unavailable" : "");
+    });
+  }
+
+  btnEl.addEventListener("click", read);
+  read();
 })();
 </script>
 </body>
