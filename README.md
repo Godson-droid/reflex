@@ -172,12 +172,15 @@ reaction is a property of the network, not of your infrastructure.
 >
 > **Live on testnet, loop proven on-chain 1,000 times** (see the evidence
 > section above): stop-loss and take-profit both fire end to end. As of
-> 30 November 2026, following the live recovery abort demonstration recorded
-> in the evidence pack
-> ([evidence-2026-11-27/abort-attempt-2026-11-30](evidence-2026-11-27/abort-attempt-2026-11-30)),
-> the guardian is **Triggered** and has not been rearmed, the callback
-> remains **Armed**, and the deployment is not currently monitoring.
-> Rearming both contracts would be required to resume protection.
+> 1 December 2026 the deployment is live and watching again. The guardian
+> was re armed on Reactive Lasna in transaction
+> 0xecc42f0cb60e88dd97231318fe2af220ea17e78029f9e51e24f667100765d3b9,
+> following the live recovery abort demonstration recorded in the evidence
+> pack
+> ([evidence-2026-11-27/abort-attempt-2026-11-30](evidence-2026-11-27/abort-attempt-2026-11-30)).
+> The callback remained **Armed** throughout, because an abort leaves the
+> callback Armed, so only the guardian needed re arming. The pair rests at
+> 3000, inside the 2700 to 3300 band.
 
 ![Reflex UI, wired live to the deployment](web/docs/screenshots/wired-live.png)
 
@@ -238,8 +241,8 @@ operated by the owner.
 
 - **One-shot by default.** A stop-loss that re-fires on every `Sync` after the
   breach would keep selling into a falling market. Reflex fires once, then
-  waits for the owner to deliberately re-arm (guardian `rearm()` + callback
-  `rearm()` with a matching band).
+  waits for the owner to deliberately re-arm it (guardian `rearm()` with a
+  matching band, and callback `rearm()` as well after an execution).
 - **Execution re-verification.** The Lasna-side observation is evidence, not
   proof. The callback re-prices from live reserves and aborts if the condition
   no longer holds or the trigger kind changed — protection against stale
@@ -334,12 +337,13 @@ After run 2 both contracts were re-armed, so the live deployment is back in
 **Watching** state (guardian `Armed`, callback `Armed`, price inside the band).
 Full deployment record, funding path and balances: [contracts/DEPLOYMENT.md](contracts/DEPLOYMENT.md).
 
-Current state, 30 November 2026: the state above describes the end of run 2.
+Current state, 1 December 2026: the state above describes the end of run 2.
 Following the live recovery abort demonstration recorded in the evidence pack
 ([evidence-2026-11-27/abort-attempt-2026-11-30](evidence-2026-11-27/abort-attempt-2026-11-30)),
-the guardian is Triggered and has not been rearmed and the callback remains
-Armed, so the deployment is not currently monitoring. Rearming both contracts
-would be required to resume protection.
+the guardian was re armed on Reactive Lasna in transaction
+0xecc42f0cb60e88dd97231318fe2af220ea17e78029f9e51e24f667100765d3b9, and the
+deployment is live and watching again. The callback remained Armed
+throughout, so no callback re arm was needed.
 
 ## Repository layout
 
