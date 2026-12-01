@@ -191,11 +191,11 @@ reaction is a property of the network, not of your infrastructure.
 > callback Armed, so only the guardian needed re arming. The pair rests at
 > 3000, inside the 2700 to 3300 band.
 
-![Reflex UI, wired live to the deployment](web/docs/screenshots/wired-live.png)
+![Reflex live demo: 1,000 loops executed on chain](web/docs/screenshots/wired-live.png)
 
-![Reflex replay: all 64 loops, replayed](web/docs/screenshots/replay-desktop.png)
+![Reflex replay: all 1,000 loops, replayed](web/docs/screenshots/replay-desktop.png)
 
-![Reflex reaction speed: latency across all 64 loops](web/docs/screenshots/latency-desktop.png)
+![Reflex reaction speed: latency across all 1,000 loops](web/docs/screenshots/latency-desktop.png)
 
 ## The problem
 
