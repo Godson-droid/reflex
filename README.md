@@ -360,7 +360,7 @@ throughout, so no callback re arm was needed.
 reflex/
 ├── contracts/          Foundry project (Solidity 0.8.29)
 │   ├── src/            ReflexPair, ReflexGuardian, ReflexCallback, PriceMath, MockERC20
-│   ├── test/           31 unit tests + mock system contract / callback proxy
+│   ├── test/           87 unit tests + mock system contract / callback proxy
 │   └── DEPLOYMENT.md   Full testnet deployment record
 ├── web/                Vite + React + TypeScript UI, wired live to the deployment
 │   ├── src/lib/chain.ts  CONTRACTS config + live reads
@@ -382,7 +382,7 @@ demo linked at the top of this README and the evidence pack in
 
 ## Run it
 
-**Contract tests** (31 tests, all passing):
+**Contract tests** (87 tests, all passing):
 
 ```bash
 cd contracts
@@ -394,12 +394,20 @@ Unit tests etch a mock system contract onto the real system-contract address
 subscription and callback requests are exercised end-to-end locally, and a mock
 callback proxy exercises the callback's two-layer authentication.
 
+Two later additions live in this repo outside the submitted contracts
+tree. Under [extensions/third-party-guard/](extensions/third-party-guard/)
+an adapter lets the unmodified submitted callback guard a canonical
+Uniswap V2 pair, with its own mock pair and end to end tests of both a
+stop loss and a take profit execution, and a self serve deployment test
+performs the exact five step sequence the demo site offers to visitors
+arming their own guardian.
+
 **Security review (1 December 2026).** Slither 0.11.6 and Aderyn 0.6.8 were
 run over the deployed contracts, and every finding from both tools was
 triaged in the open. No finding gives a third party a way to move funds or
 force an execution in the deployed system. Forge coverage across the
-project contracts is 88.48 percent of lines and 90.78 percent of
-statements. Full report:
+project contracts is 100 percent of lines, 100 percent of statements,
+100 percent of branches and 100 percent of functions. Full report:
 [security-analysis-2026-12-01/SECURITY_ANALYSIS_2026-12-01.md](security-analysis-2026-12-01/SECURITY_ANALYSIS_2026-12-01.md).
 
 **Web UI:**
