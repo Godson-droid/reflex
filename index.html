@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reflex — the guardian that sells before you wake up</title>
-<meta name="description" content="Reflex is a stop loss and take profit guardian that lives inside a Reactive smart contract. 1,000 executed loops on chain, 27,271,144.94 USDC of protective sales, median reaction 6 Base blocks, plus an 11 position fleet fired by a single crash. Every loop replayed from the evidence pack.">
+<meta name="description" content="Reflex is a stop loss and take profit guardian that lives inside a Reactive smart contract. 2,211 protective executions on chain across two campaigns and an 11 position fleet, 61,071,977.09 USDC of protective sales, median reaction 6 Base blocks, plus a guarded public pool it does not own and a second destination chain. Every execution backed by its chain receipts.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -397,7 +397,7 @@
     <div class="topmeta">
       <span class="pill"><span class="dot rec"></span> Execution record</span>
       <span class="pill">Reactive Omni · <b>Every Second Counts</b></span>
-      <span class="pill"><b>1,000</b> loops · <b>3,000</b> receipts</span>
+      <span class="pill"><b>2,211</b> executions · <b>61,071,977.09</b> USDC</span>
     </div>
   </div>
 </header>
@@ -405,32 +405,32 @@
 <section class="hero">
   <canvas class="hero-fx" id="heroFx" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
-    <div class="overline">Reactive Network · Base Sepolia × Lasna</div>
+    <div class="overline">Reactive Network · Base Sepolia × Lasna · Unichain Sepolia</div>
     <h1>Reflex<span class="it">.</span></h1>
     <p class="lede">Reflex is a <b>stop loss and take profit guardian that lives inside a Reactive smart contract</b>. Set a price band and arm the guardian. Each arming authorises one protective execution. While armed, adequately funded and supplied with sufficient callback token allowance, Reactive infrastructure monitors subscribed swap events and initiates the callback without a keeper, bot or server of your own.</p>
-    <p class="lede" style="margin-top:14px">Then it was made to prove it: <b>1,000 complete executions on chain</b>, each one a real origin swap, a real reaction on Lasna, and a real protective sale settled back on Base Sepolia.</p>
-    <p class="note" style="margin-top:10px">Testnet deployment: Base Sepolia and Reactive Lasna, mock tokens, no real funds at any point.</p>
+    <p class="lede" style="margin-top:14px">Then it was made to prove it, at full scale: <b>2,211 protective executions on chain</b> across two campaigns and an 11 position fleet, 61,071,977.09 USDC of protective sales, each one a real origin swap, a real reaction on Lasna, and a real protective sale settled on chain. The same contracts then stood guard over a public pool this project does not own, and settled a sale on a second destination chain.</p>
+    <p class="note" style="margin-top:10px">Testnet deployment: Base Sepolia, Unichain Sepolia and Reactive Lasna. Both campaigns ran on the project's own pool with mock tokens; the public pool run is named in full in its section below. No real funds at any point.</p>
     <div class="hero-status">
       <span class="dot rec"></span>
       <span>RECORDED ON CHAIN</span><span class="sep">/</span>
-      <span>NOVEMBER 2026</span><span class="sep">/</span>
-      <span>REPLAY BELOW, FROM THE EVIDENCE PACK</span>
+      <span>NOVEMBER TO DECEMBER 2026</span><span class="sep">/</span>
+      <span>MAIN CAMPAIGN REPLAY BELOW, FROM THE EVIDENCE PACK</span>
     </div>
     <div class="counters">
       <div class="counter">
-        <div class="k">Loops executed</div>
-        <div class="v tnum"><span data-count="1000">0</span></div>
-        <div class="s"><b>501</b> stop loss · <b>499</b> take profit</div>
+        <div class="k">Protective executions</div>
+        <div class="v tnum"><span data-count="2211">0</span></div>
+        <div class="s"><b>1,000</b> main campaign · <b>1,200</b> second · <b>11</b> fleet</div>
       </div>
       <div class="counter">
         <div class="k">Protective sales</div>
-        <div class="v tnum"><span data-count="27271144.94" data-dec="2">0</span></div>
-        <div class="s"><b>USDC</b> · settled to the owner, on chain</div>
+        <div class="v tnum"><span data-count="61071977.09" data-dec="2">0</span></div>
+        <div class="s"><b>USDC</b> · protective sales settled on chain</div>
       </div>
       <div class="counter">
         <div class="k">Median reaction</div>
         <div class="v tnum"><span data-count="6">0</span><small> blocks</small></div>
-        <div class="s"><b>997 of 1,000</b> inside 10 Base blocks</div>
+        <div class="s">Inside 10 blocks · <b>997 of 1,000</b> and <b>1,193 of 1,200</b></div>
       </div>
       <div class="counter">
         <div class="k">Protected per loop</div>
@@ -447,10 +447,10 @@
 
   <!-- ================= REPLAY ================= -->
   <section class="block" id="replay">
-    <div class="sec-kicker">The evidence, in motion</div>
+    <div class="sec-kicker">The main campaign explorer · the evidence, in motion</div>
     <div class="sec-head reveal">
-      <h2>All 1,000 loops, <em>replayed</em></h2>
-      <p class="note">This is a replay of recorded executions, not a live feed. Every point is one loop from the evidence pack: the price it fired at, what it sold, and how many Base blocks the reaction took.</p>
+      <h2>The main campaign: all 1,000 loops, <em>replayed</em></h2>
+      <p class="note">This explorer covers the main campaign only. It is a replay of recorded executions, not a live feed. Every point is one loop from the main campaign evidence pack: the price it fired at, what it sold, and how many Base blocks the reaction took. The second campaign keeps its own record, linked in its section below.</p>
     </div>
 
     <div class="replay-shell reveal">
@@ -522,7 +522,7 @@
     <div class="sec-kicker">Reaction speed</div>
     <div class="sec-head reveal">
       <h2>How fast is a <em>reflex</em>?</h2>
-      <p class="note">Blocks between the origin swap on Base Sepolia and the protective sale landing in the callback, for all 1,000 loops. Three loops took longer than ten blocks: number 17 at 17 blocks, 877 at 14 and 407 at 12. They are in the chart, not edited out.</p>
+      <p class="note">Blocks between the origin swap on Base Sepolia and the protective sale landing in the callback, for all 1,000 loops of the main campaign. Three loops took longer than ten blocks: number 17 at 17 blocks, 877 at 14 and 407 at 12. They are in the chart, not edited out.</p>
     </div>
     <div class="hist-shell reveal">
       <div class="hist" id="hist"></div>
@@ -561,7 +561,7 @@
         <div class="ghost">03</div>
         <div>
           <h3>The sale<span class="chain">Base Sepolia · ReflexCallback</span></h3>
-          <p>The callback contract receives the reaction back on Base Sepolia and <b>sells the protected 10 WETH</b> into the pair, settling USDC to the owner and recording the execution on chain. Median time from cross to settled sale across 1,000 loops: <b>6 blocks</b>.</p>
+          <p>The callback contract receives the reaction back on Base Sepolia and <b>sells the protected 10 WETH</b> into the pair, settling USDC to the owner and recording the execution on chain. Median time from cross to settled sale across the main campaign's 1,000 loops: <b>6 blocks</b>, matched by the second campaign across its 1,200.</p>
           <span class="evchip"><i>record</i> Execution(kind, observed, executed, amountIn, amountOut)</span>
           <span class="evchip"><i>then</i> the owner rearms both contracts before protection resumes</span>
         </div>
@@ -587,6 +587,33 @@
       </div>
       <div class="fleet-grid" id="fleetGrid"></div>
       <p class="fleet-note">Each sale landed in the same small pool, so the sales settled at different prices as the pool moved under them. That is the pool's price impact, recorded as it happened. The guardian code behind all 11 positions is byte identical to the submitted ReflexGuardian, checked on chain.</p>
+    </div>
+  </section>
+
+  <!-- ================= BEYOND THE MAIN CAMPAIGN ================= -->
+  <section class="block" id="beyond">
+    <div class="sec-kicker">Beyond the first thousand · December 2026</div>
+    <div class="sec-head reveal">
+      <h2>The same contracts, <em>pushed further</em></h2>
+      <p class="note">Everything above is the main campaign and its fleet, run on the project's own test pool. The work did not stop at 1,000. The identical contracts, unmodified, ran a second full campaign on the same pool, stood guard over a public pool this project does not own, and settled a protective sale on a second destination chain.</p>
+    </div>
+    <div class="verify reveal">
+      <div class="vcell">
+        <div class="vv tnum"><em>1,200</em> more executions</div>
+        <div class="vk">The second campaign, on the same contracts and the same pool: 600 stop loss and 600 take profit, 12,000 WETH sold for 33,684,191.79 USDC, median reaction 6 Base blocks, 1,193 of 1,200 inside 10 blocks, and a receipt audit at 1,200 of 1,200 clean. <a class="extlink" href="https://github.com/Godson-droid/reflex/tree/main/evidence-campaign2-2026-12-01" target="_blank" rel="noopener">Campaign two evidence pack ↗</a></div>
+      </div>
+      <div class="vcell">
+        <div class="vv tnum"><em>4,000,000</em> NAPE sold</div>
+        <div class="vk">A guard kept on a public pool the project does not own: the community WETH and NAPE pair on Base Sepolia, pair 0xB450E2eb164cBAEA5BE52Ec2fE8cdCe8280Efa89, watched through the ReflexV2Adapter. The unmodified callback sold 4,000,000 NAPE for 0.000968 WETH, delivered 6 Base blocks after the trigger. <a class="extlink" href="https://github.com/Godson-droid/reflex/tree/main/extensions/third-party-guard/live-run-2026-12-02" target="_blank" rel="noopener">Live run record ↗</a></div>
+      </div>
+      <div class="vcell">
+        <div class="vv tnum"><em>10</em> WETH on Unichain</div>
+        <div class="vk">A second destination chain: a guardian on Lasna fired a callback on Unichain Sepolia, which sold 10 WETH for 22,407.876 USDC in a stop loss. The guardian was rearmed after the run and left Armed. <a class="extlink" href="https://github.com/Godson-droid/reflex/tree/main/evidence-unichain-2026-12-01" target="_blank" rel="noopener">Unichain leg record ↗</a></div>
+      </div>
+      <div class="vcell">
+        <div class="vv tnum"><em>2,211</em> in total</div>
+        <div class="vk">Protective executions across both campaigns and the fleet: 22,110 WETH sold and 61,071,977.09 USDC of protective sales, every execution backed by its chain receipts in the open evidence packs.</div>
+      </div>
     </div>
   </section>
 
@@ -770,30 +797,30 @@
 
     <div class="verify reveal">
       <div class="vcell">
-        <div class="vv tnum"><em>31 / 31</em></div>
-        <div class="vk">Forge test suite passing, covering the abort path, re-arming and the guard logic</div>
+        <div class="vv tnum"><em>87 / 87</em></div>
+        <div class="vk">Forge test suite passing, with 100 percent coverage of lines, statements, branches and functions across the contracts</div>
       </div>
       <div class="vcell">
-        <div class="vv tnum"><em>1,000</em> loops · <em>3,000</em> receipts</div>
-        <div class="vk">Every loop re-verified from chain receipts by the evidence pack verifier, totals matching to the cent</div>
+        <div class="vv tnum"><em>2,200</em> loops · <em>6,600</em> receipts</div>
+        <div class="vk">Every loop of both campaigns verified from chain receipts, totals matching to the cent; the second campaign receipt audit closed at 1,200 of 1,200 clean</div>
       </div>
       <div class="vcell">
         <div class="vv tnum">Negative proof · <em>PASS</em></div>
         <div class="vk">An in band swap moved the price and the guardian priced it, then correctly did nothing</div>
       </div>
       <div class="vcell">
-        <div class="vv tnum"><em>3,000</em> hashes</div>
-        <div class="vk">Three per loop, origin, reactive and callback, all published in the open evidence pack, alongside the fleet record</div>
+        <div class="vv tnum"><em>6,600</em> hashes</div>
+        <div class="vk">Three per loop across both campaigns, origin, reactive and callback, all published in the open evidence packs, alongside the fleet record</div>
       </div>
     </div>
   </section>
 
   <!-- ================= LEDGER ================= -->
   <section class="block" id="ledger">
-    <div class="sec-kicker">Full record</div>
+    <div class="sec-kicker">Full record · main campaign</div>
     <div class="sec-head reveal">
       <h2>Every loop, <em>line by line</em></h2>
-      <p class="note">The complete ledger from the evidence pack. Select any row to load that loop into the replay above, with its three transaction hashes.</p>
+      <p class="note">The complete main campaign ledger from the evidence pack. Select any row to load that loop into the replay above, with its three transaction hashes. The second campaign's ledger sits in its own evidence pack, linked from its section above.</p>
     </div>
     <div class="ledger-wrap reveal">
       <table class="ledger">
@@ -922,6 +949,7 @@
       <h2>Arm your <em>own guardian</em></h2>
       <p class="note">Everything above is the project's own deployment. This is yours. Connect a wallet and the five transactions below deploy a guardian and a callback from your own address, owned by you alone, watching a pair you choose. This page holds no keys and cannot move your tokens. The only standing permission created anywhere in the flow is the final approval, for exactly the amount you enter.</p>
       <p class="note" style="margin-top:10px"><b>Scope, stated plainly:</b> this flow works with ReflexPair pools, the pair contract this project ships, because the callback speaks the ReflexPair interface. Bring an existing ReflexPair address, or deploy a fresh one for two token addresses you supply. It does not watch arbitrary exchange pairs. One arming authorises one protective execution; after it fires, you re arm.</p>
+      <p class="note" style="margin-top:10px"><b>This flow has a proof run behind it:</b> a fresh wallet armed a guardian and a callback using the same contracts and the same five steps, recorded in full in the <a class="extlink" href="https://github.com/Godson-droid/reflex/tree/main/extensions/third-party-guard/self-serve-proof-2026-12-01" target="_blank" rel="noopener">self serve proof pack ↗</a>. That proof guardian went on to fire for real when the price crossed its band, and its callback sold 1 WETH for 2,184.725 USDC.</p>
     </div>
     <div class="ss-shell reveal">
       <div class="ss-needs">
@@ -1052,9 +1080,9 @@
 <footer>
   <div class="wrap foot-in">
     <div class="fl">
-      <b>Reflex</b> — a stop loss and take profit guardian inside a Reactive smart contract. Built for the Reactive Omni Buildathon, Every Second Counts track. Testnet deployment: Base Sepolia and Reactive Lasna, mock tokens, no real funds at any point.<br>
+      <b>Reflex</b> — a stop loss and take profit guardian inside a Reactive smart contract. Built for the Reactive Omni Buildathon, Every Second Counts track. Testnet deployment: Base Sepolia, Unichain Sepolia and Reactive Lasna. The campaigns ran on the project's own pool with mock tokens; one further run guarded a real public pool on Base Sepolia. No real funds at any point.<br>
       Built by Godson · Telegram @smigle22<br>
-      All 1,000 loops executed on testnet against the project's own pool, as the brief requires: detection, reaction and settlement proven end to end, 1,000 times over, plus an 11 position fleet that fired together on a single crash.
+      2,211 protective executions on testnet: 1,000 loops in the main campaign and 1,200 in a second campaign, every one against the project's own pool, plus an 11 position fleet that fired together on a single crash, a guard kept on a public WETH and NAPE pool the project does not own, and a stop loss settled on Unichain Sepolia.
     </div>
     <div class="foot-links">
       <a href="https://github.com/Godson-droid/reflex" target="_blank" rel="noopener">GitHub repo ↗</a>
