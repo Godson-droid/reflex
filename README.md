@@ -390,7 +390,7 @@ reflex/
 │   ├── src/            ReflexPair, ReflexGuardian, ReflexCallback, PriceMath, MockERC20
 │   ├── test/           87 unit tests + mock system contract / callback proxy
 │   └── DEPLOYMENT.md   Full testnet deployment record
-├── web/                Vite + React + TypeScript UI, wired live to the deployment
+├── web/                Vite + React + TypeScript UI, the earlier prototype (see the note below)
 │   ├── src/lib/chain.ts  CONTRACTS config + live reads
 │   └── docs/screenshots/
 ├── evidence/           The 64 loop set from the first run (superseded)
@@ -446,8 +446,8 @@ npm install
 npm run dev      # or: npm run build && npm run preview
 ```
 
-The UI reads the live deployment: `CONTRACTS` in `web/src/lib/chain.ts` carries
-the addresses above, and price plus guardian/callback state are read directly
+The prototype was built against the live deployment: `CONTRACTS` in `web/src/lib/chain.ts` carries
+the addresses above, and its chain module can read price plus guardian and callback state directly
 from the contracts. Every recorded loop run is presented in the Loop Ledger
 with its real transaction hashes.
 
