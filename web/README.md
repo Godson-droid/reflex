@@ -1,3 +1,5 @@
+> **Status note, 2 December 2026.** This folder holds an earlier interface prototype, kept for reference. Its create guardian panel is a local preview by design, and its data layer runs on a mock implementation, exactly as described below. The published demo is the live site at https://godson-droid.github.io/reflex/, whose self serve section deploys the real contracts from the visitor's wallet. That flow was proven on chain from a fresh wallet in the self serve proof record linked from the root README, at extensions/third-party-guard/self-serve-proof-2026-12-01/.
+
 # Reflex — Frontend
 
 **Your portfolio's reflexes — positions that protect themselves.**
