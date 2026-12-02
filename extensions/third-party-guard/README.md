@@ -83,3 +83,5 @@ production deployment of this pattern should restrict `swap` to the paired
 callback contract; the demonstration adapter keeps the submitted callback
 byte identical and instead holds nothing, and this note is the disclosure
 of that trade off.
+
+That behaviour is now covered by an explicit test, testPublicSwapDrainsStrandedTokens_documentedBehaviour in test/ReflexV2AdapterDust.t.sol in this folder. The test strands tokens on the adapter outside the callback flow, has an unrelated third party call swap, and asserts the full drain and the caller chosen destination end to end. Measured as part of the full stopguard suite on 2 December 2026: 40 tests passed, 0 failed, 0 skipped.
