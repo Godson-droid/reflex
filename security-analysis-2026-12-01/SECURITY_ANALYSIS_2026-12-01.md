@@ -134,3 +134,11 @@ Raw outputs in `security-analysis-2026-12-01/`:
 - `aderyn-build.log`, `aderyn-source.tar.gz`, `aderyn-binary` — Aderyn provenance
 - `forge-test.txt` — full `forge test` output (31 passed)
 - `forge-coverage.txt` — `forge coverage` summary output; `lcov.info` — per-function detail
+
+## Addendum, 2 December 2026: test suite and coverage update
+
+The figures in the body of this report were measured on 1 December 2026 against the 31 test suite then current. Later the same day the suite was expanded to 87 tests with the addition of contracts/test/ReflexCoverage.t.sol (commit 5bd8a087c336599dadcfd8dceca31d2aa1f3bcb2), covering the administrative paths, the constructor guards and the abort paths the first suite did not reach.
+
+A fresh forge test and forge coverage run on 2 December 2026 against the current tree reports 87 tests passed and none failed, with coverage across the src contracts of 100 percent of lines (191 of 191), 100 percent of statements (206 of 206), 100 percent of branches (91 of 91) and 100 percent of functions (31 of 31). The raw outputs of both runs are preserved in this folder as forge-test-87.txt and forge-coverage-87.txt.
+
+One disclosure stands against the clean figures. The implicit zero case in ReflexPair._sqrt, where the product y_ == 0, is unreachable by construction, because mint requires both amounts to be above zero. Forge does not count that case as a branch, so the measured 100 percent stands as reported. Strictly, though, that one defensive path is untested rather than tested.

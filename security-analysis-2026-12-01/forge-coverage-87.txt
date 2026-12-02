@@ -1,0 +1,146 @@
+Warning: optimizer settings and `viaIR` have been disabled for accurate coverage reports.
+If you encounter "stack too deep" errors, consider using `--ir-minimum` which enables `viaIR` with minimum optimization resolving most of the errors.
+See more: https://book.getfoundry.sh/guides/best-practices/stack-too-deep
+No files changed, compilation skipped
+Analysing contracts...
+Running tests...
+
+Ran 9 tests for test/PriceMath.t.sol:PriceMathTest
+[PASS] test_evaluate_insideBand() (gas: 752)
+[PASS] test_evaluate_stopLoss_inclusiveBoundary() (gas: 542)
+[PASS] test_evaluate_takeProfit_inclusiveBoundary() (gas: 610)
+[PASS] test_spotPrice_revertsOnEmptySellReserve() (gas: 5325)
+[PASS] test_spotPrice_sellingToken0() (gas: 2008)
+[PASS] test_spotPrice_sellingToken1() (gas: 2012)
+[PASS] test_swapAmountOut_feeAndPriceImpact() (gas: 1570)
+[PASS] test_swapAmountOut_knownVector() (gas: 1578)
+[PASS] test_swapAmountOut_revertsOnZeroInput() (gas: 5403)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 853.34µs (371.90µs CPU time)
+
+Ran 4 tests for test/ReflexCoverage.t.sol:MockERC20CoverageTest
+[PASS] test_transferFrom_allowanceOkButBalanceShort_reverts() (gas: 93278)
+[PASS] test_transferFrom_insufficientAllowance_reverts() (gas: 39097)
+[PASS] test_transferFrom_maxAllowance_isNotDecremented() (gas: 130202)
+[PASS] test_transfer_insufficientBalance_reverts() (gas: 36127)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 2.18ms (797.80µs CPU time)
+
+Ran 7 tests for test/ReflexCoverage.t.sol:PriceMathBoundaryTest
+[PASS] test_evaluate_priceExactlyAtStopLoss_isStopLoss() (gas: 7220)
+[PASS] test_evaluate_priceExactlyAtTakeProfit_isTakeProfit() (gas: 7287)
+[PASS] test_evaluate_priceInsideBand_isNone() (gas: 7209)
+[PASS] test_spotPrice_emptySellReserve_reverts() (gas: 20531)
+[PASS] test_spotPrice_sellingToken1_invertsReserves() (gas: 7525)
+[PASS] test_swapAmountOut_noLiquidity_reverts() (gas: 20887)
+[PASS] test_swapAmountOut_zeroInput_reverts() (gas: 10003)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 802.49µs (477.04µs CPU time)
+
+Ran 7 tests for test/Reflex.t.sol:ReflexCallbackTest
+[PASS] test_executeGuard_abortsWhenPriceBackInsideBand() (gas: 77068)
+[PASS] test_executeGuard_notThroughProxy_reverts() (gas: 149018)
+[PASS] test_executeGuard_skipsWhenDisarmed() (gas: 226095)
+[PASS] test_executeGuard_stopLoss_swapsAndRecords() (gas: 426269)
+[PASS] test_executeGuard_takeProfit_swapsAndRecords() (gas: 413867)
+[PASS] test_executeGuard_wrongGuardian_reverts() (gas: 149060)
+[PASS] test_rearm_afterExecution_restoresArmed() (gas: 451387)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 7.96ms (5.14ms CPU time)
+
+Ran 10 tests for test/ReflexCoverage.t.sol:ReflexGuardianCoverageTest
+[PASS] test_coverDebt_isPermissionlessAndSettles() (gas: 34376)
+[PASS] test_disarm_onlyOwner_reverts() (gas: 32272)
+[PASS] test_disarm_standsGuardDown_andConfigureRearms() (gas: 450533)
+[PASS] test_react_ignoresZeroReserveLogs() (gas: 97205)
+[PASS] test_react_noCallbackSet_ignoresBreaches() (gas: 1875093)
+[PASS] test_react_unconfiguredGuardian_ignoresBreaches() (gas: 1808194)
+[PASS] test_rearm_onlyOwner_reverts() (gas: 337192)
+[PASS] test_rearm_whenNotTriggered_reverts() (gas: 31792)
+[PASS] test_setCallback_onlyOwner_reverts() (gas: 35385)
+[PASS] test_setCallback_zeroAddress_reverts() (gas: 30336)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 7.70ms (3.55ms CPU time)
+
+Ran 10 tests for test/Reflex.t.sol:ReflexGuardianTest
+[PASS] test_configure_onlyOwner() (gas: 33935)
+[PASS] test_configure_validatesBand() (gas: 55466)
+[PASS] test_constructor_subscribesToPairSync() (gas: 33302)
+[PASS] test_react_ignoresForeignContract() (gas: 56495)
+[PASS] test_react_insideBand_noCallback() (gas: 90907)
+[PASS] test_react_isOneShot_untilRearmed() (gas: 469249)
+[PASS] test_react_onlySystem() (gas: 41328)
+[PASS] test_react_sellingToken1_usesInversePrice() (gas: 2160540)
+[PASS] test_react_stopLoss_requestsCallback() (gas: 377788)
+[PASS] test_react_takeProfit_requestsCallback() (gas: 336754)
+Suite result: ok. 10 passed; 0 failed; 0 skipped; finished in 13.35ms (7.80ms CPU time)
+
+Ran 5 tests for test/Reflex.t.sol:ReflexPairTest
+[PASS] test_mint_emitsSync() (gas: 3531465)
+[PASS] test_mint_setsReserves_andMintsLiquidity() (gas: 3611858)
+[PASS] test_swap_movesReservesAndPrice() (gas: 3705520)
+[PASS] test_swap_revertsWithoutInput() (gas: 3655432)
+[PASS] test_syncTopic0_matchesEventSignature() (gas: 250)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 5.62ms (5.28ms CPU time)
+
+Ran 18 tests for test/ReflexCoverage.t.sol:ReflexPairCoverageTest
+[PASS] test_constructor_ordersToken0AsSmallerAddress() (gas: 3124263)
+[PASS] test_constructor_revertsOnBadTokens() (gas: 1186977)
+[PASS] test_mint_revertsWhenNothingTransferred() (gas: 3157768)
+[PASS] test_mint_revertsWhenOnlyOneSideTransferred() (gas: 3284409)
+[PASS] test_mint_secondDeposit_mintsMinRatio_token0Scarce() (gas: 3734139)
+[PASS] test_mint_secondDeposit_mintsMinRatio_token1Scarce() (gas: 3731023)
+[PASS] test_mint_secondDeposit_revertsWhenShareRoundsToZero() (gas: 3608370)
+[PASS] test_mint_tinyFirstDeposit_usesSqrtFloorBranch() (gas: 3475080)
+[PASS] test_swap_bothOutputs() (gas: 3716116)
+[PASS] test_swap_revertsOnZeroOutput() (gas: 3627876)
+[PASS] test_swap_revertsWhenKViolated() (gas: 3694481)
+[PASS] test_swap_revertsWhenOutputReachesReserve() (gas: 3657238)
+[PASS] test_swap_revertsWhenToken0TransferReturnsFalse() (gas: 3673740)
+[PASS] test_swap_revertsWhenTokenTransferReturnsFalse() (gas: 3673751)
+[PASS] test_swap_token1InAndOut_leavesAmount0InZero() (gas: 3703546)
+[PASS] test_sync_afterDonation_updatesReservesAndEmits() (gas: 3695988)
+[PASS] test_sync_revertsWhenBalance0OverflowsUint112() (gas: 3232124)
+[PASS] test_sync_revertsWhenBalance1OverflowsUint112() (gas: 3232186)
+Suite result: ok. 18 passed; 0 failed; 0 skipped; finished in 12.46ms (20.58ms CPU time)
+
+Ran 17 tests for test/ReflexCoverage.t.sol:ReflexCallbackCoverageTest
+[PASS] test_constructor_revertsOnBadBand() (gas: 451302)
+[PASS] test_constructor_revertsOnZeroAmount() (gas: 451324)
+[PASS] test_constructor_revertsOnZeroOwner() (gas: 450906)
+[PASS] test_constructor_revertsOnZeroPair() (gas: 448749)
+[PASS] test_coverDebt_isPermissionlessAndSettles() (gas: 34243)
+[PASS] test_disarm_onlyOwner_reverts() (gas: 32206)
+[PASS] test_executeGuard_abortsWhenTriggerKindChanged() (gas: 173650)
+[PASS] test_executeGuard_revertsWhenTokenPullReturnsFalse() (gas: 324720)
+[PASS] test_executeGuard_sellingToken1_swapsToken1ForToken0() (gas: 2595113)
+[PASS] test_executeGuard_skipsWhenAlreadyExecuted() (gas: 422634)
+[PASS] test_rearm_afterDisarm_restoresArmed() (gas: 99541)
+[PASS] test_rearm_onlyOwner_reverts() (gas: 34215)
+[PASS] test_rearm_validatesInputs() (gas: 80087)
+[PASS] test_rescueToken_movesTokensToOwner() (gas: 122069)
+[PASS] test_rescueToken_onlyOwner_reverts() (gas: 35870)
+[PASS] test_rescueToken_revertsWhenTransferReturnsFalse() (gas: 39057)
+[PASS] test_rescueToken_zeroToken_reverts() (gas: 30844)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 24.66ms (23.37ms CPU time)
+
+Ran 9 test suites in 25.53ms (75.59ms CPU time): 87 tests passed, 0 failed, 0 skipped (87 total tests)
+
+╭-----------------------------------+------------------+------------------+-----------------+----------------╮
+| File                              | % Lines          | % Statements     | % Branches      | % Funcs        |
++============================================================================================================+
+| src/MockERC20.sol                 | 100.00% (26/26)  | 100.00% (20/20)  | 100.00% (5/5)   | 100.00% (6/6)  |
+|-----------------------------------+------------------+------------------+-----------------+----------------|
+| src/PriceMath.sol                 | 100.00% (13/13)  | 100.00% (16/16)  | 100.00% (10/10) | 100.00% (3/3)  |
+|-----------------------------------+------------------+------------------+-----------------+----------------|
+| src/ReflexCallback.sol            | 100.00% (53/53)  | 100.00% (50/50)  | 100.00% (27/27) | 100.00% (7/7)  |
+|-----------------------------------+------------------+------------------+-----------------+----------------|
+| src/ReflexGuardian.sol            | 100.00% (45/45)  | 100.00% (51/51)  | 100.00% (14/14) | 100.00% (8/8)  |
+|-----------------------------------+------------------+------------------+-----------------+----------------|
+| src/ReflexPair.sol                | 100.00% (54/54)  | 100.00% (69/69)  | 100.00% (35/35) | 100.00% (7/7)  |
+|-----------------------------------+------------------+------------------+-----------------+----------------|
+| test/Reflex.t.sol                 | 58.82% (10/17)   | 55.56% (10/18)   | N/A (0/0)       | 100.00% (3/3)  |
+|-----------------------------------+------------------+------------------+-----------------+----------------|
+| test/ReflexCoverage.t.sol         | 100.00% (6/6)    | 100.00% (6/6)    | N/A (0/0)       | 100.00% (3/3)  |
+|-----------------------------------+------------------+------------------+-----------------+----------------|
+| test/mocks/MockCallbackProxy.sol  | 66.67% (2/3)     | 100.00% (1/1)    | N/A (0/0)       | 50.00% (1/2)   |
+|-----------------------------------+------------------+------------------+-----------------+----------------|
+| test/mocks/MockSystemContract.sol | 72.22% (13/18)   | 83.33% (10/12)   | N/A (0/0)       | 50.00% (3/6)   |
+|-----------------------------------+------------------+------------------+-----------------+----------------|
+| Total                             | 94.47% (222/235) | 95.88% (233/243) | 100.00% (91/91) | 91.11% (41/45) |
+╰-----------------------------------+------------------+------------------+-----------------+----------------╯
