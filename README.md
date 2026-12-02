@@ -43,6 +43,34 @@ exited with code 0: 1,000 of 1,000 loops and 11 of 11 fleet positions
 verified, the WETH totals confirmed exactly in integer units, and the
 combined USDC total reconciled to the published 27,387,785.30, with a
 receipt derived difference of 0.000000435 USDC.
+## Since the main campaign
+
+Four extensions followed the main campaign, each with its own evidence in
+this repository:
+
+- **Second campaign.** The same deployed contracts ran a second campaign
+  of 1,200 further executions, 600 stop loss and 600 take profit, selling
+  another 12,000 WETH for 33,684,191.79 USDC. Evidence:
+  [evidence-campaign2-2026-12-01/](evidence-campaign2-2026-12-01/)
+- **Guarding a pool we do not own.** A small adapter lets the unmodified
+  submitted callback trade on a canonical Uniswap V2 pair, and the full
+  cycle ran live on the third party WETH and NAPE pair on Base Sepolia.
+  Extension, security note and live run record:
+  [extensions/third-party-guard/](extensions/third-party-guard/)
+- **A second destination chain.** The same contracts ran a complete stop
+  loss loop with Unichain Sepolia as the destination chain, and the leg
+  was left live and Armed. Evidence:
+  [evidence-unichain-2026-12-01/](evidence-unichain-2026-12-01/)
+- **Self serve arming.** A fresh wallet deployed and armed its own
+  guardian through the demo site's five step flow, and that guardian
+  later fired and sold its protected position on a live price move.
+  Proof record:
+  [extensions/third-party-guard/self-serve-proof-2026-12-01/](extensions/third-party-guard/self-serve-proof-2026-12-01/)
+
+The test position has also moved on: the suite now runs 87 tests, with
+coverage of 100 percent of lines, statements, branches and functions
+across the src contracts. See the addendum dated 2 December 2026 in the
+[security report](security-analysis-2026-12-01/SECURITY_ANALYSIS_2026-12-01.md).
 
 ### Earlier run: the 64 loop set (superseded)
 
