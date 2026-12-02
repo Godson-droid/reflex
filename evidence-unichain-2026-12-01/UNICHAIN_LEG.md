@@ -1,11 +1,16 @@
-# Reflex Unichain leg — staged, not yet fired
+# Reflex Unichain leg — live run completed 1 December 2026
 
 Adds Unichain Sepolia (chain 1301) as a second Reflex destination chain beside
 Base Sepolia: the same ReflexPair, ReflexGuardian and ReflexCallback contracts,
 a guardian on Reactive Lasna watching a Unichain pair and delivering its
-callback on Unichain. Everything is testnet. The build is complete and staged;
-no transaction has been fired. The live run happens from a fresh wallet once
-the fuel below is allocated, and takes one command (`run.cjs`, this folder).
+callback on Unichain. Everything is testnet. The live run completed on
+1 December 2026, from a fresh wallet, with one command (`run.cjs`, this
+folder): one stop loss loop fired end to end, both contracts were rearmed,
+and the guardian was left Armed and watching the Unichain pair. The run is
+summarised below under "The live run", and the full machine readable record
+sits beside this file in `evidence.json`. The planning sections written
+before the run (funding table, faucet routes, run instructions) are kept
+unchanged, as history.
 
 ## Callback proxy for Unichain Sepolia — found and verified
 
@@ -67,6 +72,23 @@ From one fresh wallet (same key on both chains, supplied through the
 
 The script refuses to send anything unless its funding gate passes, and
 `node run.cjs check` runs the gate alone.
+
+## The live run, completed 1 December 2026
+
+Contracts: pair `0x83f3dAe3F2F689171bfc12cDFd7250bf8028bf99` on Unichain Sepolia, seeded at a price of
+exactly 3000; guardian `0x55fE691c94F137B1E98d3EfBE61a183C0D509383` on Reactive Lasna; callback
+`0x14e4dCeba829c63f7f0b8E79388d698697A838e2` on Unichain Sepolia, naming the callback proxy above.
+Owner wallet `0x71E94707D89114aF6F89d644C564CF78BAF6Aa18`.
+
+The loop: a trigger swap `0x22e4c11abea14beaa20b76b85bf5dea41347907e0de4aa349c11362386836a37` landed the pair price at
+2450.0000079, through the 2700 stop floor. The guardian fired on Lasna in
+reactive transaction `0x9ef93c91dac4afffac2af6af357cc1e968099d624b81021817cf06d81006ef8a`, and the callback executed on
+Unichain Sepolia in transaction `0x917049f3d04b054bf111b2013dfddb3dc5d6d44d2761cb9470c20807c0c61f25`: a stop loss
+sale of 10 WETH for 22,407.876 USDC. Both contracts were then rearmed
+(callback rearm `0xca2c8d3cc4bd57a05bd93efb5901d142d0c5c4e85ed269f7966d9e9e4e00a163`, guardian rearm
+`0x1cebb8ee67f13a450a2b387dc60f3daba4abdfcf2b82db2a26880249b5cbfeb9`), leaving the guardian at state 1 (Armed) with
+0.4684424 lREACT remaining and the callback at status 0 (Armed). The leg is
+left live and watching the Unichain pair.
 
 ## Funding table (fresh wallet, one loop)
 
@@ -154,14 +176,12 @@ written incrementally after every transaction, ending with the final
 armed state (guardian state 1, callback status 0) and both contracts'
 remaining funds.
 
-## What could still block the live run
+## Status after the run
 
-Nothing structural: the proxy exists and is verified, the contracts compile
-(`forge build` in stopguard passes with no source modified), and the script
-is staged and gate tested. The live run waits only on fuel allocation to a
-fresh wallet: at least 0.01 ETH on Unichain Sepolia and 1.0 lREACT on Lasna
-at the same address, per the table above. One operational note: the
-guardian deployment is the only step whose gas is estimated rather than
-measured on this exact chain pair — the script caps it at 1,600,000 gas
-against a 952,672 gas measurement for the identical bytecode on Lasna, so
-the cap holds roughly 68% headroom.
+Nothing blocked the live run. The pre run assessment stands as written at
+the time (proxy verified on chain, contracts compiling with no source
+modified, script staged and gate tested), the fuel was allocated to the
+fresh wallet, and the run completed on 1 December 2026 as recorded under
+"The live run" above and in `evidence.json`. Both contracts were rearmed
+afterwards, and the leg stays live: guardian state 1 (Armed), callback
+status 0 (Armed).
