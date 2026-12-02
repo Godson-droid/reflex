@@ -37,6 +37,7 @@
 
   /* ---------- top bar ---------- */
   .topbar{position:sticky;top:0;z-index:50;background:rgba(6,7,8,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  @media (max-width:768px){ .topbar{backdrop-filter:none;-webkit-backdrop-filter:none} }
   .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:13px;padding-bottom:13px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:11px}
   .glyph{width:34px;height:34px;border:1px solid var(--volt-dim);border-radius:8px;background:var(--inset);display:flex;align-items:center;justify-content:center;flex:none;color:var(--volt)}
@@ -1096,6 +1097,8 @@
   /* ---------- chaos strip ---------- */
   .chaos{position:relative;margin-top:64px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
   .chaos-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(251,113,133,.16) 1px, transparent 1.4px),radial-gradient(rgba(207,249,77,.10) 1px, transparent 1.4px);background-size:26px 26px,44px 44px;background-position:0 0,13px 21px;animation:chaosdrift 9s linear infinite;opacity:.7}
+  .chaos-dots.paused{animation-play-state:paused}
+  @media (max-width:768px){ .chaos-dots{animation:none} }
   @keyframes chaosdrift{from{background-position:0 0,13px 21px}to{background-position:26px 12px,57px 47px}}
   .chaos-in{position:relative;padding:34px 36px 30px}
   .chaos-k{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
@@ -1164,6 +1167,17 @@
   var mech = document.getElementById("mech");
   if(mech){ if(io){ var mio = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ mech.classList.add("in"); mio.disconnect(); } }); }, {threshold:.25}); mio.observe(mech); } else mech.classList.add("in"); }
 
+  /* ---------- chaos dots: pause the drift while the strip is offscreen ---------- */
+  var chaosSec = document.getElementById("chaos");
+  if(chaosSec && io){
+    var chaosDots = chaosSec.querySelector(".chaos-dots");
+    if(chaosDots){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ chaosDots.classList.toggle("paused", !e.isIntersecting); });
+      }, {threshold:.02}).observe(chaosSec);
+    }
+  }
+
   /* ---------- counters ---------- */
   function countUp(el){
     var target = parseFloat(el.getAttribute("data-count"));
@@ -1191,22 +1205,33 @@
     var hctx = heroCv.getContext("2d");
     var prices = LOOPS.map(function(l){ return l.price; });
     var pMin = Math.min.apply(null, prices) - 120, pMax = Math.max.apply(null, prices) + 120;
+    var heroStatic = document.createElement("canvas");
+    var heroKey = "";
     function heroDraw(t){
       var w = heroCv.clientWidth, h = heroCv.clientHeight;
       if(!w || !h) return;
-      var dpr = window.devicePixelRatio || 1;
-      if(heroCv.width !== Math.round(w * dpr)){ heroCv.width = Math.round(w * dpr); heroCv.height = Math.round(h * dpr); }
-      hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      hctx.clearRect(0, 0, w, h);
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var X = function(i){ return (i / (prices.length - 1)) * w; };
       var Y = function(p){ return h - ((p - pMin) / (pMax - pMin)) * h; };
-      hctx.beginPath();
-      prices.forEach(function(p, i){ if(i === 0) hctx.moveTo(X(i), Y(p)); else hctx.lineTo(X(i), Y(p)); });
-      hctx.strokeStyle = "rgba(207,249,77,.20)"; hctx.lineWidth = 1.6; hctx.stroke();
-      hctx.lineTo(w, h); hctx.lineTo(0, h); hctx.closePath();
-      var grad = hctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, "rgba(207,249,77,.07)"); grad.addColorStop(1, "rgba(207,249,77,0)");
-      hctx.fillStyle = grad; hctx.fill();
+      var key = w + "x" + h + "@" + dpr;
+      if(heroKey !== key){
+        heroKey = key;
+        heroCv.width = Math.round(w * dpr); heroCv.height = Math.round(h * dpr);
+        heroStatic.width = heroCv.width; heroStatic.height = heroCv.height;
+        var sctx = heroStatic.getContext("2d");
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sctx.beginPath();
+        prices.forEach(function(p, i){ if(i === 0) sctx.moveTo(X(i), Y(p)); else sctx.lineTo(X(i), Y(p)); });
+        sctx.strokeStyle = "rgba(207,249,77,.20)"; sctx.lineWidth = 1.6; sctx.stroke();
+        sctx.lineTo(w, h); sctx.lineTo(0, h); sctx.closePath();
+        var grad = sctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, "rgba(207,249,77,.07)"); grad.addColorStop(1, "rgba(207,249,77,0)");
+        sctx.fillStyle = grad; sctx.fill();
+      }
+      hctx.setTransform(1, 0, 0, 1, 0, 0);
+      hctx.clearRect(0, 0, heroCv.width, heroCv.height);
+      hctx.drawImage(heroStatic, 0, 0);
+      hctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       var pos = (t % 9000) / 9000, fx = pos * (prices.length - 1), i0 = Math.floor(fx), i1 = Math.min(prices.length - 1, i0 + 1), fr = fx - i0;
       var px = X(fx), py = Y(prices[i0] + (prices[i1] - prices[i0]) * fr);
       var pulse = (t % 1600) / 1600;
@@ -1260,7 +1285,7 @@
   function drawChart(){
     var w = cv.clientWidth, h = cv.clientHeight;
     if(!w || !h) return;
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     if(cv.width !== Math.round(w * dpr)){ cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
@@ -1392,7 +1417,13 @@
     i = Math.max(0, Math.min(LOOPS.length - 1, i));
     state.interacted = true; state.idx = i + 1; render();
   });
-  window.addEventListener("resize", drawChart);
+  window.addEventListener("resize", function(){
+    // skip the redraw when the canvas size did not actually change
+    // (mobile browsers fire resize when the URL bar shows or hides mid scroll)
+    var rdpr = Math.min(window.devicePixelRatio || 1, 2);
+    if(cv.width === Math.round(cv.clientWidth * rdpr) && cv.height === Math.round(cv.clientHeight * rdpr)) return;
+    drawChart();
+  });
 
   window.__setReplay = function(n){ state.idx = n; state.playing = false; stopTimer(); render(); };
 
@@ -1406,6 +1437,29 @@
     }, {threshold:.3});
     rio.observe(document.getElementById("replay"));
   }
+
+  /* ---------- replay: suspend stepping while offscreen or hidden ---------- */
+  state.suspended = false;
+  var replayVisible = true;
+  function replaySuspend(){
+    if(state.playing && !state.suspended){ state.suspended = true; stopTimer(); }
+  }
+  function replayResume(){
+    if(state.suspended && state.playing && !document.hidden && replayVisible){
+      state.suspended = false;
+      stopTimer(); state.timer = setTimeout(step, 60);
+    }
+  }
+  var replaySec = document.getElementById("replay");
+  if(replaySec && "IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        replayVisible = e.isIntersecting;
+        if(replayVisible) replayResume(); else replaySuspend();
+      });
+    }, {threshold:.05}).observe(replaySec);
+  }
+  document.addEventListener("visibilitychange", function(){ if(document.hidden) replaySuspend(); else replayResume(); });
 
   /* ---------- histogram ---------- */
   var histEl = document.getElementById("hist");
@@ -1963,7 +2017,7 @@
   function drawFleet(prog){
     var w = cv.clientWidth, h = cv.clientHeight;
     if(!w || !h) return;
-    var dpr = window.devicePixelRatio || 1;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
     if(cv.width !== Math.round(w * dpr)){ cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
     var ctx = cv.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2025,7 +2079,12 @@
     fio.observe(cv);
     drawFleet(0.02);
   } else { drawFleet(1); lightTiles(); }
-  window.addEventListener("resize", function(){ if(fleetDone) drawFleet(1); });
+  window.addEventListener("resize", function(){
+    if(!fleetDone) return;
+    var rdpr = Math.min(window.devicePixelRatio || 1, 2);
+    if(cv.width === Math.round(cv.clientWidth * rdpr) && cv.height === Math.round(cv.clientHeight * rdpr)) return;
+    drawFleet(1);
+  });
 })();
 </script>
 <script>
