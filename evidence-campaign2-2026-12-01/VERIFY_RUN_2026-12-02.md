@@ -36,3 +36,25 @@ Scope: all 1,200 loops of the second campaign, audited in six chunks of
 Total: **1,200 of 1,200 clean.** No loop failed any check; there were no
 exceptions to report. The second campaign's published record now carries
 the same receipt level verification as the first campaign's.
+
+## Addendum, 2 December 2026: strengthened audit rerun
+
+The audit script was strengthened later on 2 December 2026 with two
+assertions the run above did not carry, and then rerun in full.
+
+- Batch completeness. After selecting the records for a requested range,
+  the script asserts the selected count equals the expected count for
+  that range, capped by the evidence file's total loop count. On a
+  mismatch it fails loudly with a nonzero exit and a clear message,
+  rather than printing a clean summary over a short slice.
+- Callback kind match. Alongside the guardian Triggered kind check, the
+  script now decodes the callback contract's `Executed` event from the
+  callback receipt and asserts its indexed kind field matches the
+  record's kindCode.
+
+Rerun result, 2 December 2026, all 1,200 loops in six chunks of 200:
+**1,200 of 1,200 clean**, every chunk 200 of 200, no failures. The
+complete raw output of the rerun is preserved beside this record as
+`audit-run-2026-12-02.txt`, and the strengthened script is the `audit.py`
+in this folder. The script as it stood before strengthening is preserved
+in the project working tree as `audit-original-2026-12-02.py`.

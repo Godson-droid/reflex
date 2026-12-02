@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Independent receipt audit for Reflex loops (mirrors the 2026-11-16 QA method).
-Usage: audit.py <fromN> <toN> [evidencePath]"""
+Usage: audit.py <fromN> <toN> [evidencePath]
+Strengthened 2026-12-02: asserts the selected batch is complete for the
+requested range, and that the callback Executed event kind (indexed topic)
+matches each record's kindCode. Original preserved as
+audit-original-2026-12-02.py in this folder."""
 import json, sys, time
 import requests
 
@@ -36,6 +40,11 @@ def main():
     path = sys.argv[3] if len(sys.argv) > 3 else 'evidence.json'
     ev = json.load(open(path))
     loops = [l for l in ev['loops'] if lo <= l['n'] <= hi]
+    total = len(ev['loops'])
+    expected = max(0, min(hi, total) - lo + 1)
+    if len(loops) != expected:
+        print(f"AUDIT {lo}-{hi}: BATCH INCOMPLETE: selected {len(loops)} records, expected {expected} (requested {hi - lo + 1}, evidence total {total}); refusing to audit a short slice")
+        sys.exit(2)
     bad = []
     for l in loops:
         errs = []
@@ -61,6 +70,7 @@ def main():
             ex = [g for g in rc['logs'] if g['address'].lower() == CB and g['topics'][0] == EXEC]
             if not ex: errs.append('no Executed')
             else:
+                if len(ex[0]['topics']) < 2 or int(ex[0]['topics'][1], 16) != l['kindCode']: errs.append('executed kind')
                 w = words(ex[0]['data'])
                 if w[2] != 10 * 10**18: errs.append(f'amountIn {w[2]}')
                 if abs(w[3] / 1e18 - l['amountOutUSDC']) > 0.01: errs.append(f"amountOut chain {w[3]/1e18} vs record {l['amountOutUSDC']}")
