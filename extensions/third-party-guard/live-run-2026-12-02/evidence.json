@@ -1,0 +1,218 @@
+{
+  "funding": [
+    {
+      "label": "l1-send-unichain-to-demo",
+      "tx": "0x5b504db8eb8db4ba8dfd2c8c17df7b6cacee6843599d0bfd3cd57ded5b40450e",
+      "amountETH": "0.0021",
+      "block": 12254591,
+      "status": 1
+    },
+    {
+      "label": "l1-bridge-to-base-sepolia",
+      "tx": "0x4782f0da8018d34b0d1e49f49002e8e392b5d13393573152640fdec5b8e74a1d",
+      "amountETH": "0.013599999986589999",
+      "block": 12254592,
+      "status": 1,
+      "bridge": "0xfd0Bf71F60660E2f608ed56e1659C450eB113120"
+    },
+    {
+      "label": "base-topup-from-owner",
+      "tx": "0x9d05d1c9c29fde433010cb4fbc4460dde5109dc94a8e3290c2df3211cc4fc695",
+      "amountETH": "0.0032",
+      "block": 66320289,
+      "status": 1
+    },
+    {
+      "label": "base-topup-from-proof-wallet",
+      "tx": "0x75b4a970d1a1b4694f91f878a59f99b06f0d9658f1c6aa25a474bf0d60835214",
+      "amountETH": "0.0047",
+      "block": 66320295,
+      "status": 1
+    },
+    {
+      "label": "reactive-faucet-conversion",
+      "tx": "0xcd1cdf40af053f31fd92c5c1e7e6bf7230e43db68f5606617e0f37c927b99fd6",
+      "sepethSent": "0.0018",
+      "block": 12254619,
+      "status": 1
+    }
+  ],
+  "updated": "2026-12-02T04:35:35.794Z",
+  "demo": {
+    "guardian": "0x6488A13A52386F301c43A7a73A263F17e150448E",
+    "adapter": "0x207a9cE49f8911420a3939Ea4C55A0D1aa17b1f8",
+    "callback": "0x1C85a8235d2346B6E73cBa09cB93a090157eCDe4"
+  },
+  "transactions": [
+    {
+      "section": "acquisition",
+      "label": "router-buy-nape",
+      "tx": "0x5780a62246a548b03f2e371204eea9581e4f609889fd18163b3a22001e735df9",
+      "block": 66321234
+    },
+    {
+      "section": "deploy",
+      "label": "guardian-lasna",
+      "tx": "0xc9551599a331482e2449972c1ccb3712e2228cf976319b4a45a9d6bed028e34b",
+      "block": null
+    },
+    {
+      "section": "deploy",
+      "label": "adapter-base",
+      "tx": "0x175ae017d49ec40e8411ff5fa13d99a9f2158fddbdc07c946a11b649f525ad2e",
+      "block": null
+    },
+    {
+      "section": "deploy",
+      "label": "callback-base",
+      "tx": "0x72c1c82b379520daea9221a8e52e9c762c672dc7a572618fd2114fddab5a78f9",
+      "block": null
+    },
+    {
+      "section": "arm",
+      "label": "guardian-setCallback",
+      "tx": "0xa374838d17f78c219fd60323da09f09f77580588cdd6b26e4c097e852dc02941",
+      "block": null
+    },
+    {
+      "section": "arm",
+      "label": "guardian-configure",
+      "tx": "0xce45a886179194c4edb6c7eda7635abd7531585ea4c18538567955d7df51989c",
+      "block": null
+    },
+    {
+      "section": "arm",
+      "label": "nape-approve-callback",
+      "tx": "0x707f2d9cba30ed0c0883fcb38a6c22d8c3ebd62757f86cbc84cc1048549ab1c5",
+      "block": 66321294
+    },
+    {
+      "section": "trigger",
+      "label": "router-swap-past-ceiling",
+      "tx": "0x7ac98bf4892b2a818ec975cb409049234083a91504b44835d0e1df45f41f34f8",
+      "block": 66321303
+    },
+    {
+      "section": "reactive",
+      "label": "guardian-triggered-lasna",
+      "tx": "0x4f200c3a4ba16f8330f17863defe9ef7fd7d384771579dbdbcc67942c2f33684",
+      "block": 9748292
+    },
+    {
+      "section": "callback",
+      "label": "executed-on-base",
+      "tx": "0x8ee3bb2c0b143a0a68af39449e9a04fba49a04d108a79d6794e399ee18cba726",
+      "block": 66321309
+    }
+  ],
+  "plan": {
+    "reservesAfterAcquisition": {
+      "weth": "0.201",
+      "nape": "995039726.961098921874455838"
+    },
+    "spotAfterAcquisition": "202001984",
+    "stopLoss": "161601587",
+    "takeProfit": "242402380",
+    "positionNAPE": "4000000.0",
+    "triggerSwapETH": "0.019873845394964477",
+    "triggerExpectedNAPE": "89287454.194958655293963033",
+    "triggerTargetPrice": "243856793"
+  },
+  "balancesBefore": {
+    "nape": "4960273.038901078125544162",
+    "weth": "0.0",
+    "baseETH": "0.020331059266963366",
+    "lasnaLREACT": "0.033884096"
+  },
+  "execution": {
+    "reactiveTx": "0x4f200c3a4ba16f8330f17863defe9ef7fd7d384771579dbdbcc67942c2f33684",
+    "callbackTx": "0x8ee3bb2c0b143a0a68af39449e9a04fba49a04d108a79d6794e399ee18cba726",
+    "executedEvent": {
+      "kind": 2,
+      "observedPrice": "243856793",
+      "executedPrice": "243856793",
+      "amountIn": "4000000.0",
+      "amountOut": "0.000968237772696196",
+      "block": 66321309
+    }
+  },
+  "verification": {
+    "guardianStateAfter": 2,
+    "guardianStateMeaning": "2 = Triggered",
+    "callbackStatusAfter": 1,
+    "callbackStatusMeaning": "1 = Executed",
+    "lastExecution": {
+      "kind": 2,
+      "observedPrice": "243856793",
+      "executedPrice": "243856793",
+      "amountIn": "4000000.0",
+      "amountOut": "0.000968237772696196",
+      "timestamp": 1796186130
+    },
+    "balancesAfter": {
+      "nape": "90247727.233859733419507195",
+      "weth": "0.000968237772696196",
+      "baseETH": "0.000453171097115121",
+      "lasnaLREACT": "0.033884096"
+    },
+    "reservesFinal": {
+      "weth": "0.219905607622268281",
+      "nape": "909752272.766140266580492805"
+    }
+  },
+  "independentVerification": {
+    "at": "2026-12-02T04:36:06.941Z",
+    "guardian": {
+      "address": "0x6488A13A52386F301c43A7a73A263F17e150448E",
+      "state": 2,
+      "lasnaBalanceLREACT": "0.0024391",
+      "codeBytes": 4037
+    },
+    "callback": {
+      "address": "0x1C85a8235d2346B6E73cBa09cB93a090157eCDe4",
+      "status": 1,
+      "pairPointsTo": "0x207a9cE49f8911420a3939Ea4C55A0D1aa17b1f8",
+      "ownerIs": "0xFeBfC6A860840B58C0179Acace684c887c8D2fd3",
+      "sellToken0": false,
+      "amount": "4000000.0",
+      "stopLossPrice": "161601587",
+      "takeProfitPrice": "242402380",
+      "lastExecution": {
+        "kind": 2,
+        "observedPrice": "243856793",
+        "executedPrice": "243856793",
+        "amountIn": "4000000.0",
+        "amountOut": "0.000968237772696196"
+      },
+      "codeBytes": 5221
+    },
+    "adapter": {
+      "address": "0x207a9cE49f8911420a3939Ea4C55A0D1aa17b1f8",
+      "realPair": "0xB450E2eb164cBAEA5BE52Ec2fE8cdCe8280Efa89",
+      "codeBytes": 1757
+    },
+    "campaignCallbackCodeBytes": 5221,
+    "demoWallet": {
+      "address": "0xFeBfC6A860840B58C0179Acace684c887c8D2fd3",
+      "nape": "90247727.233859733419507195",
+      "weth": "0.000968237772696196",
+      "baseETH": "0.000453171097115121",
+      "lasnaLREACT": "0.033884096",
+      "allowanceLeft": "0.0"
+    },
+    "pairFinal": {
+      "weth": "0.219905607622268281",
+      "nape": "909752272.766140266580492805"
+    },
+    "callbackTxReceipt": {
+      "status": 1,
+      "block": 66321309,
+      "hasExecutedEvent": true
+    },
+    "unichainLeg": {
+      "guardianState": 1,
+      "walletL1ETH": "0.000299999980292525",
+      "walletL2ETH": "0.018270605726105661"
+    }
+  }
+}

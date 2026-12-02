@@ -1,0 +1,190 @@
+{
+  "generated": "2026-12-01T20:12:02.009Z",
+  "leg": "unichain-sepolia",
+  "network": {
+    "origin": "Unichain Sepolia 1301",
+    "destination": "Unichain Sepolia 1301",
+    "reactive": "Reactive Lasna 5318007"
+  },
+  "callbackProxy": "0x775c9B990ADe401060B78D0e98684eEf8d2466C1",
+  "band": {
+    "stopLoss": 2700,
+    "takeProfit": 3300,
+    "protectedAmountWETH": 10,
+    "seedPrice": 3000
+  },
+  "owner": "0x71E94707D89114aF6F89d644C564CF78BAF6Aa18",
+  "contracts": {
+    "mockWETH": "0x69bb0020bD38Ab3e4DE80916ED5c71e90275f49C",
+    "mockUSDC": "0xb64CabbDC9A4D2c6719217164C2283a333dF5556",
+    "pair": "0x83f3dAe3F2F689171bfc12cDFd7250bf8028bf99",
+    "pairToken0": "0x69bb0020bD38Ab3e4DE80916ED5c71e90275f49C",
+    "sellToken0": true,
+    "guardian": "0x55fE691c94F137B1E98d3EfBE61a183C0D509383",
+    "callback": "0x14e4dCeba829c63f7f0b8E79388d698697A838e2"
+  },
+  "transactions": [
+    {
+      "section": "deploy",
+      "label": "mockWETH",
+      "tx": "0x26600738c11cde7865db2924e4ff807b9b76e5f770b77110ac5a2df5ee02fb08",
+      "block": 69303497
+    },
+    {
+      "section": "deploy",
+      "label": "mockUSDC",
+      "tx": "0xa185c243803b8bf4371978e67d1404340e0c98eb85f033ee98990a8f404420a3",
+      "block": 69303502
+    },
+    {
+      "section": "deploy",
+      "label": "pair",
+      "tx": "0x6adca0fb53c40cccd68d89c60dba4fc9d51c24f207efb4b9ae7efa11ee9c18b1",
+      "block": 69303503
+    },
+    {
+      "section": "seed",
+      "label": "mintWETH",
+      "tx": "0x1c43cf2f4237158945d7f50dac319b03bed5b9fe6fa9d33c4bc39d388d194d3a",
+      "block": 69303507
+    },
+    {
+      "section": "seed",
+      "label": "mintUSDC",
+      "tx": "0x34f8aec01a21686200b6e453e2141594dfb922611bf73d36f8965753565c6533",
+      "block": 69303509
+    },
+    {
+      "section": "seed",
+      "label": "transferWETHToPair",
+      "tx": "0x1be25a93af3c2463cca1c247ce6ee15432bd011501c4bebac3572ea8ec9195f2",
+      "block": 69303514
+    },
+    {
+      "section": "seed",
+      "label": "transferUSDCToPair",
+      "tx": "0xb3e701c266134eede60929be7820590bdd733b252be080d7a9becb808ce7c470",
+      "block": 69303519
+    },
+    {
+      "section": "seed",
+      "label": "pairMint",
+      "tx": "0xd4f53c38783320787e3c0329c1b5b3b9f55f91c2e24e9a97bb394dd66b253856",
+      "block": 69303525
+    },
+    {
+      "section": "deploy",
+      "label": "guardianLasna",
+      "tx": "0x9fa632cb3cf9a5b892f23bd16d1fc9339b2382b47259c724db920166a27e1e7b",
+      "block": 9720565
+    },
+    {
+      "section": "deploy",
+      "label": "callbackUnichain",
+      "tx": "0x03c91d533c0408389cff152818c1794fc9a244b83354b6566591bfcd2b059848",
+      "block": 69303530
+    },
+    {
+      "section": "wire",
+      "label": "setCallback",
+      "tx": "0xf116a485b8008031549b38fbbe90806302d4f20b3aecae23a9ef9b4ea18d83ea",
+      "block": 9720569
+    },
+    {
+      "section": "wire",
+      "label": "configure",
+      "tx": "0xa4cd9afdb18c27bb2b5d13d66fff8ad13c3a89955ac7d769816f1739a4e8dd23",
+      "block": 9720571
+    },
+    {
+      "section": "wire",
+      "label": "approveWETH",
+      "tx": "0x32f8191434de7caab1239ddda2aef70391cb2ca5a50a5b09330036015e61f4b8",
+      "block": 69303537
+    },
+    {
+      "section": "loop",
+      "label": "triggerTransferIn",
+      "tx": "0xf94abe5bee1c897ce7e33737c068f23c1fae07a578b0e715ebe981edc8d08c33",
+      "block": 69303539
+    },
+    {
+      "section": "loop",
+      "label": "triggerSwap",
+      "tx": "0x22e4c11abea14beaa20b76b85bf5dea41347907e0de4aa349c11362386836a37",
+      "block": 69303540
+    },
+    {
+      "section": "loop",
+      "label": "reactiveTxLasna",
+      "tx": "0x9ef93c91dac4afffac2af6af357cc1e968099d624b81021817cf06d81006ef8a",
+      "block": 9720577
+    },
+    {
+      "section": "loop",
+      "label": "callbackTxUnichain",
+      "tx": "0x917049f3d04b054bf111b2013dfddb3dc5d6d44d2761cb9470c20807c0c61f25",
+      "block": 69303542
+    },
+    {
+      "section": "rearm",
+      "label": "callbackRearm",
+      "tx": "0xca2c8d3cc4bd57a05bd93efb5901d142d0c5c4e85ed269f7966d9e9e4e00a163",
+      "block": 69303546
+    },
+    {
+      "section": "rearm",
+      "label": "guardianRearm",
+      "tx": "0x1cebb8ee67f13a450a2b387dc60f3daba4abdfcf2b82db2a26880249b5cbfeb9",
+      "block": 9720583
+    }
+  ],
+  "loop": {
+    "kind": "stop-loss",
+    "kindCode": 1,
+    "triggerTargetPrice": 2450,
+    "triggerPriceAfterSwap": 2450.000007933038,
+    "observedPrice": 2450.000007933038,
+    "executedPrice": 2450.000007933038,
+    "amountInWETH": 10,
+    "amountOutUSDC": 22407.876058256345,
+    "originTx": "0x22e4c11abea14beaa20b76b85bf5dea41347907e0de4aa349c11362386836a37",
+    "originBlock": 69303540,
+    "reactiveTx": "0x9ef93c91dac4afffac2af6af357cc1e968099d624b81021817cf06d81006ef8a",
+    "reactiveBlock": 9720577,
+    "callbackTx": "0x917049f3d04b054bf111b2013dfddb3dc5d6d44d2761cb9470c20807c0c61f25",
+    "callbackBlock": 69303542,
+    "latencyBlocksUnichain": 2,
+    "balancesBefore": {
+      "weth": 900,
+      "usdc": 2700000,
+      "price": null,
+      "guardianState": 1,
+      "callbackStatus": 0
+    },
+    "balancesAfterExecution": {
+      "weth": 879.3273229710758,
+      "usdc": 2751259.8164594215
+    },
+    "reconciliation": {
+      "expectedUsdcDelta": 51259.81645942143,
+      "actualUsdcDelta": 51259.816459421534,
+      "expectedWethDelta": -20.672677028924227,
+      "actualWethDelta": -20.672677028924227,
+      "usdcDiff": 1.0186340659856796e-10,
+      "wethDiff": 0
+    },
+    "guardianStateAfterExecution": 2,
+    "callbackStatusAfterExecution": 1
+  },
+  "finalState": {
+    "guardianState": 1,
+    "callbackStatus": 0,
+    "guardianLREACT": 0.4684424,
+    "callbackETH": 0.0009994946248,
+    "ownerUnichainETH": 0.01827060572610566,
+    "ownerLasnaLREACT": 0.84773368,
+    "note": "guardian state 1 = Armed, callback status 0 = Armed: the leg is left live and watching the Unichain pair"
+  },
+  "updated": "2026-12-01T20:12:56.862Z"
+}

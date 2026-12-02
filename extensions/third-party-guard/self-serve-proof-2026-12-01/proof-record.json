@@ -1,0 +1,52 @@
+{
+  "startedAt": "2026-12-01T18:24:07.914Z",
+  "steps": {
+    "fundBaseSepoliaETH": {
+      "tx": "0xbc503d2b27cf385a36bd4b16d1a651dd34a6c6cf51b6ed5d5fc17dfbd0e7f354",
+      "amount": "0.005"
+    },
+    "fundLasnaLREACT": {
+      "tx": "0x814150664b93af7fe84c029c5f505bb54634bb2fe2819ade103110a2e8fdaf05",
+      "amount": "0.30"
+    },
+    "mintSellToken": {
+      "tx": "0x04b5f934f2c20af36054a62e75081c523393e81084719078854bc8bead2e797a",
+      "amount": "5 WETH (mock)"
+    },
+    "step1_deployGuardian": {
+      "tx": "0x89321b2cb183ff337fd312c355989c0b40d4e7d3e717ef280e218cd8f2168c10",
+      "guardian": "0x7F7aF9aDFCA6A0C0c8E92095Abc872B88D968404",
+      "valueLREACT": "0.05"
+    },
+    "step2_deployCallback": {
+      "tx": "0x3803bc85a7339f3f0fdd90463e7623a40ad0b71d3fc3cd2b82fa8c2eddc9118f",
+      "callback": "0x75a7F9607Bf03ac5De61542F3845380ED8bde38c",
+      "valueETH": "0.00005"
+    },
+    "step3_setCallback": {
+      "tx": "0x119ac312a043d50cee612d0b516060a9732b2facd2ffce4e79ceefc680497c63"
+    },
+    "step4_configure": {
+      "tx": "0x8a0a67ec9e4588b74e8617f0006d79de45bfa3411154f4d2afd7a374a39cf75c"
+    },
+    "step5_approve": {
+      "tx": "0x0a3d18b3f2651c754938515ab4f9cb194a4c122dcd22ee3f2dee4c4ec3dfd262"
+    }
+  },
+  "visitor": "0xA9Db5867e151816C7CEC934a247B1E2cB52c531A",
+  "pair": "0x1bC9aB7D74f12897A44717B9497478e2b01CE2D6",
+  "verified": {
+    "guardianState": 1,
+    "guardianCallback": "0x75a7F9607Bf03ac5De61542F3845380ED8bde38c",
+    "guardianSellToken0": true,
+    "guardianStopLoss": "2700000000000000000000",
+    "guardianTakeProfit": "3300000000000000000000",
+    "guardianBalanceLREACT": "0.05",
+    "callbackStatus": 0,
+    "callbackAmount": "1.0",
+    "callbackOwner": "0xA9Db5867e151816C7CEC934a247B1E2cB52c531A",
+    "allowance": "1.0",
+    "pairPrice": 3000.0000000000123,
+    "readAt": "2026-12-01T18:24:47.835Z"
+  }
+}
