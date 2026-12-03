@@ -5,7 +5,7 @@ Part A set 1, the WETH/cbvcvb pool. Deployed and armed on 3 December 2026 by the
 ## Pool and token
 
 - Pair: 0xc0aea756b9e6d8af1966d4a70f691cf0e1f6e9fb (community Uniswap V2, factory 0x7Ae58f10f7849cA6F5fB71b7f45CB416c9204b1e)
-- Token sold on a firing: cvbcvb (cbvcvb), 0xa39a33829857126240020740bac18f7d9e8f6972, 18 decimals
+- Token sold on a firing: cbvcvb, 0xa39a33829857126240020740bac18f7d9e8f6972, 18 decimals
 - WETH: 0x4200000000000000000000000000000000000006
 - Sell orientation: sellToken0 = false. The band is in PriceMath.spotPrice terms: the price of the sold token in WETH, scaled by 1e18.
 
