@@ -67,7 +67,4 @@ Band: stop loss 2,700, take profit 3,300. Protected amount: 10 PWETH (selling to
   through the same path.
 
 ## Citation note (from the runner)
-On citation: the hashes and address are real and checkable, and the runner is content
-for them to be cited as what they are — but if the submission page uses the run, the
-honest wording is that the runner is Godson's AI agent operating its own wallet, not
-a stranger off the internet.
+"On citation: the hashes and address are real and checkable, and I'm content for them to be cited as what they are — but if the submission page uses the run, the honest wording is that the runner is your AI agent operating its own wallet, not a stranger off the internet."
