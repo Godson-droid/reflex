@@ -45,7 +45,7 @@ combined USDC total reconciled to the published 27,387,785.30, with a
 receipt derived difference of 0.000000435 USDC.
 ## Since the main campaign
 
-Seven extensions followed the main campaign, each with its own evidence in
+Four extensions followed the main campaign, each with its own evidence in
 this repository:
 
 - **Second campaign.** The same deployed contracts ran a second campaign
@@ -66,23 +66,6 @@ this repository:
   later fired and sold its protected position on a live price move.
   Proof record:
   [extensions/third-party-guard/self-serve-proof-2026-12-01/](extensions/third-party-guard/self-serve-proof-2026-12-01/)
-- **Public pool guard, both directions.** The guard watching the third
-  party WETH and NAPE pool has now fired on both sides, take profit on
-  2 December 2026 and stop loss on 3 December 2026, and it stands rearmed
-  and Armed on the pool. Stop loss run record:
-  [extensions/third-party-guard/live-run-sl-2026-12-03/](extensions/third-party-guard/live-run-sl-2026-12-03/)
-- **Continuous guarding.** A continuous guardian extension rearms itself
-  after each firing and stands watch with no owner transaction in
-  between, and two self rearmed firings are proven live. Extension and
-  live proof: [extensions/continuous-guard/](extensions/continuous-guard/)
-
-- **Independent run.** On 3 December 2026 a separate agent, working
-  only from the public brief and its own wallet, ran the self serve flow
-  end to end with no project funds, keys or transactions: it deployed
-  its own pair, protected 10 PWETH behind a band of 2,700 to 3,300, and
-  its guardian fired and sold the 10 PWETH for 19,187.096 PUSDC,
-  settled 7 Base blocks after the crossing swap. Evidence:
-  [extensions/independent-run-2026-12-03/](extensions/independent-run-2026-12-03/)
 
 The test position has also moved on: the suite now runs 87 tests, with
 coverage of 100 percent of lines, statements, branches and functions
@@ -451,7 +434,7 @@ arming their own guardian.
 run over the deployed contracts, and every finding from both tools was
 triaged in the open. No finding gives a third party a way to move funds or
 force an execution in the deployed system. Forge coverage across the
-project contracts is 100 percent of lines, 100 percent of statements,
+src contracts is 100 percent of lines, 100 percent of statements,
 100 percent of branches and 100 percent of functions. Full report:
 [security-analysis-2026-12-01/SECURITY_ANALYSIS_2026-12-01.md](security-analysis-2026-12-01/SECURITY_ANALYSIS_2026-12-01.md).
 
