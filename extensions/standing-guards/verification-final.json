@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-03T17:00:25.471Z",
+  "verifiedAt": "2026-12-03T17:15:50.746Z",
   "sets": [
     {
       "id": "B-nape-tight",
@@ -60,7 +60,7 @@
       "callback": "0x92b4C60bD490aB80417dD6f810410ce4Ca5c733f",
       "adapter": "0x8F128463942c291F689824095E666eD5AE7B40d4",
       "guardianState": 1,
-      "guardianLReact": "0.55",
+      "guardianLReact": "0.5358277",
       "guardianCallback": "0x92b4C60bD490aB80417dD6f810410ce4Ca5c733f",
       "guardianPair": "0xc0AeA756b9E6D8af1966D4a70F691cf0e1F6e9FB",
       "guardianSellToken0": false,
@@ -76,14 +76,14 @@
       "allowance": "941750024578455393476974",
       "demoTokenBalance": "941750024578455393476974",
       "reservesNow": {
-        "reserve0": "10.375",
-        "reserve1": "489058249.975421544606523026"
+        "reserve0": "10.385",
+        "reserve1": "488588733.862013903294152646"
       },
       "reservesPreArm": {
         "reserve0": "10.375",
         "reserve1": "489058249.975421544606523026"
       },
-      "reservesUnchangedSinceArming": true,
+      "reservesUnchangedSinceArming": false,
       "band": {
         "spot": "21214241862",
         "stopLoss": "16971393489",
