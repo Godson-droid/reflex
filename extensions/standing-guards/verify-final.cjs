@@ -1,13 +1,13 @@
 /* Final independent verification of the standing guards package.
  * Fresh process, fresh reads; Base reads alternate between two RPCs. */
 const fs = require('fs');
-const { ethers } = require('/home/hatch/workspace/reactive-omni/reflex/web/node_modules/ethers');
-const ENV = fs.readFileSync('/home/hatch/workspace/reactive-omni/stopguard/.env', 'utf8');
-const get = (k) => (ENV.match(new RegExp('^' + k + '=(.+)$', 'm')) || [])[1].trim();
+const { ethers } = require('ethers');
+const path = require('path');
+const DIR = __dirname;
+const get = (k) => process.env[k];
 const f = (v) => ethers.formatEther(v);
-const demo = JSON.parse(fs.readFileSync('/home/hatch/workspace/reactive-omni/third-party-demo/wallet.json', 'utf8'));
-const DEMO = demo.address;
-const OWNER = new ethers.Wallet(get('PRIVATE_KEY')).address;
+const DEMO = '0xFeBfC6A860840B58C0179Acace684c887c8D2fd3';
+const OWNER = '0xfe332e01162D5408211DAAC305254E2456e5e437';
 const baseA = new ethers.JsonRpcProvider('https://base-sepolia-rpc.publicnode.com');
 const baseB = new ethers.JsonRpcProvider('https://sepolia.base.org');
 const las = new ethers.JsonRpcProvider(get('LASNA_RPC') || 'https://lasna-rpc.rnk.dev/');
@@ -16,7 +16,7 @@ const IDS = ['B-nape-tight', 'A1-cbvcvb', 'A2-bby1', 'A3-xxx', 'A4-bado'];
 const out = { verifiedAt: new Date().toISOString(), sets: [] };
 (async () => {
   for (const id of IDS) {
-    const ev = JSON.parse(fs.readFileSync('/home/hatch/workspace/reactive-omni/standing-guards/evidence-' + id + '.json', 'utf8'));
+    const ev = JSON.parse(fs.readFileSync(path.join(DIR, 'evidence-' + id + '.json'), 'utf8'));
     const bp = id.length % 2 ? baseA : baseB;
     const G = ev.guardian, C = ev.callback, A = ev.adapter, P = ev.pair, T = ev.token;
     const g = new ethers.Contract(G, ['function state() view returns (uint8)', 'function callbackContract() view returns (address)', 'function pair() view returns (address)', 'function sellToken0() view returns (bool)', 'function stopLossPrice() view returns (uint256)', 'function takeProfitPrice() view returns (uint256)'], las);
@@ -71,6 +71,6 @@ const out = { verifiedAt: new Date().toISOString(), sets: [] };
     owner: { baseETH: f(await baseA.getBalance(OWNER)), lasnaLREACT: f(await las.getBalance(OWNER)), l1ETH: f(await l1.getBalance(OWNER)) },
   };
   console.log('balances final:', JSON.stringify(out.balancesFinal, null, 1));
-  fs.writeFileSync('/home/hatch/workspace/reactive-omni/standing-guards/verification-final.json', JSON.stringify(out, null, 2));
+  fs.writeFileSync(path.join(DIR, 'verification-final.json'), JSON.stringify(out, null, 2));
   console.log('WROTE verification-final.json; all sets pass:', out.sets.every(s => s.allChecksPass));
 })().catch(e => { console.error('ERR', e.message.slice(0, 400)); process.exit(1); });
