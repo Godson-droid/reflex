@@ -45,7 +45,7 @@ combined USDC total reconciled to the published 27,387,785.30, with a
 receipt derived difference of 0.000000435 USDC.
 ## Since the main campaign
 
-Seven extensions followed the main campaign, each with its own evidence in
+Eight extensions followed the main campaign, each with its own evidence in
 this repository:
 
 - **Second campaign.** The same deployed contracts ran a second campaign
@@ -83,6 +83,19 @@ this repository:
   its guardian fired and sold the 10 PWETH for 19,187.096 PUSDC,
   settled 7 Base blocks after the crossing swap. Evidence:
   [extensions/independent-run-2026-12-03/](extensions/independent-run-2026-12-03/)
+
+- **Standing guards.** On 3 December 2026 five further guard sets were
+  deployed on community Uniswap V2 pools the project does not own, found
+  by scanning all 11,216 pairs on the factory, and left standing armed:
+  four on other WETH pairs (cbvcvb, bby1, xxx and BADO), each protecting
+  a router acquired position behind a band of 80 to 120 percent of spot,
+  and a fifth on the WETH and NAPE pool behind a tight band of 97 to
+  103 percent, placed so that any firing from it is the market's own
+  move. A separate agent then stood its own guard in the cbvcvb pool
+  from its own wallet, under a public invitation, and it stands armed
+  beside the project's set in the same pool. Records, the invitation
+  and the final verification:
+  [extensions/standing-guards/](extensions/standing-guards/)
 
 The test position has also moved on: the suite now runs 87 tests, with
 coverage of 100 percent of lines, statements, branches and functions
