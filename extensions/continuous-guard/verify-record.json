@@ -1,0 +1,49 @@
+{
+  "verifiedAt": "2026-12-03T09:26:41.011Z",
+  "guardian": {
+    "state": 1,
+    "fireCount": 2,
+    "autoRearmCount": 2,
+    "lastPrice": 2999.999999994358,
+    "lastTriggerKind": 1,
+    "callbackContract": "0xaB134E3755b8df3f98b8fDD12B15F59DC336f56b",
+    "balanceLREACT": "0.058565"
+  },
+  "callback": {
+    "status": 0,
+    "executionCount": 2,
+    "balanceETH": "0.0000164250704"
+  },
+  "vault": {
+    "weth": "10.0",
+    "standingAllowance": "10.0"
+  },
+  "pairPrice": 2999.9999999943575,
+  "ownerLasnaNonceNow": 2312,
+  "lasnaTxSenders": {
+    "firing1Reactive": {
+      "hash": "0xdc29c4f7d6e574ee8b36deb0c67a0d5cf35d51ee879acc4c4fd223b80d532e68",
+      "from": "0x038E06667e42782E571EaB20432b9237F9bD6B82",
+      "to": "0x8888888888888888888888888888888888888888",
+      "fromIsOwner": false
+    },
+    "rearm1": {
+      "hash": "0xc377b67d454ae0585c9cd9374514575b16683506fd23e01f7fb6ac8049680e86",
+      "from": "0x038E06667e42782E571EaB20432b9237F9bD6B82",
+      "to": "0x8888888888888888888888888888888888888888",
+      "fromIsOwner": false
+    },
+    "firing2Reactive": {
+      "hash": "0x3a774b8e3dfd6e46d9b039323a0b3ffed52f68a913f9073e74ea46b33873ed25",
+      "from": "0x038E06667e42782E571EaB20432b9237F9bD6B82",
+      "to": "0x8888888888888888888888888888888888888888",
+      "fromIsOwner": false
+    },
+    "rearm2": {
+      "hash": "0xd66fe8e9c1f8dcd5b9bba2f2da2a301b228ef7a728e6f608beeaed8a3844d8c2",
+      "from": "0x038E06667e42782E571EaB20432b9237F9bD6B82",
+      "to": "0x8888888888888888888888888888888888888888",
+      "fromIsOwner": false
+    }
+  }
+}
