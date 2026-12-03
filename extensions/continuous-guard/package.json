@@ -1,0 +1,1 @@
+{"dependencies":{"ethers":"^6.0.0"},"description":"Tooling dependencies for the continuous guard extension scripts (verify.cjs). The deployment and proof scripts are retained run records and are not expected to run from a clone.","name":"reflex-continuous-guard","private":true}
