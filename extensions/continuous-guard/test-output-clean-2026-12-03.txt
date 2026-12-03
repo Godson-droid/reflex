@@ -1,0 +1,67 @@
+cd extensions/continuous-guard && git submodule update --init && forge test
+
+Compiling 38 files with Solc 0.8.29
+Solc 0.8.29 finished in 3.33s
+Compiler run successful with warnings:
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/Continuous.t.sol:256:5:
+    |
+256 |     function guardianRef() internal view override returns (ReflexGuardianContinuous) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/Continuous.t.sol:366:5:
+    |
+366 |     function guardianRef() internal view override returns (ReflexGuardianContinuous) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 9 tests for test/Continuous.t.sol:ReflexPositionVaultTest
+[PASS] test_admin_onlyOwner() (gas: 82796)
+[PASS] test_deposit_andBalance() (gas: 126573)
+[PASS] test_refreshAllowance_restoresAfterDrawdown() (gas: 405525)
+[PASS] test_setCallback_revokesPrevious() (gas: 216734)
+[PASS] test_setTranche_resetsAllowanceExactly() (gas: 234107)
+[PASS] test_standingApproval_grantedAtTranche() (gas: 151254)
+[PASS] test_trancheAccounting_acrossDrawdowns() (gas: 571108)
+[PASS] test_withdraw_byOwner() (gas: 179572)
+[PASS] test_withdraw_onlyOwner() (gas: 141190)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 5.85ms (1.70ms CPU time)
+
+Ran 1 test for test/Continuous.t.sol:ContinuousEndToEndTest
+[PASS] test_fullContinuousCycle_twoFiringsNoOwnerTouch() (gas: 1528308)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 7.22ms (1.12ms CPU time)
+
+Ran 9 tests for test/Continuous.t.sol:ReflexCallbackContinuousTest
+[PASS] test_abort_whenPriceBackInsideBand() (gas: 105140)
+[PASS] test_abort_whenTriggerKindChanged() (gas: 171769)
+[PASS] test_execute_secondFiring_noOwnerTransactionBetween() (gas: 798789)
+[PASS] test_execute_stopLoss_swapsResetsAndRestoresAllowance() (gas: 466176)
+[PASS] test_execute_takeProfit() (gas: 429692)
+[PASS] test_notThroughProxy_reverts() (gas: 138604)
+[PASS] test_pullReverts_whenVaultUnderfunded() (gas: 385487)
+[PASS] test_skipsWhenDisarmed() (gas: 216041)
+[PASS] test_wrongGuardian_reverts() (gas: 138612)
+Suite result: ok. 9 passed; 0 failed; 0 skipped; finished in 9.05ms (2.57ms CPU time)
+
+Ran 17 tests for test/Continuous.t.sol:ReflexGuardianContinuousTest
+[PASS] test_autoRearm_onReentry() (gas: 418159)
+[PASS] test_configure_onlyOwner() (gas: 32429)
+[PASS] test_configure_validatesBand() (gas: 53832)
+[PASS] test_constructor_subscribesToPairSync() (gas: 32236)
+[PASS] test_disarm_stopsWatching() (gas: 75306)
+[PASS] test_fireOnBandExit_stopLoss() (gas: 398799)
+[PASS] test_fireOnBandExit_takeProfit() (gas: 359417)
+[PASS] test_inBandWhileWatching_noAutoRearm() (gas: 119703)
+[PASS] test_insideBand_noFire() (gas: 95098)
+[PASS] test_manualRearm_overrideStillWorks() (gas: 451327)
+[PASS] test_noFire_whenExcursionCrossesToOtherSide() (gas: 380260)
+[PASS] test_noSecondFire_whilePriceRemainsOutside() (gas: 429087)
+[PASS] test_react_ignoresForeignContract() (gas: 53758)
+[PASS] test_react_onlySystem() (gas: 40009)
+[PASS] test_rearm_revertsWhenNotFired() (gas: 31658)
+[PASS] test_secondFire_onNextExit_afterAutoRearm() (gas: 527782)
+[PASS] test_startsWatching_afterConfigure() (gas: 7777)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 9.07ms (2.23ms CPU time)
+
+Ran 4 test suites in 15.95ms (31.19ms CPU time): 36 tests passed, 0 failed, 0 skipped (36 total tests)
