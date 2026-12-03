@@ -1,0 +1,273 @@
+{
+  "verifiedAt": "2026-12-03T16:38:55.825Z",
+  "sets": [
+    {
+      "id": "B-nape-tight",
+      "pair": "0xB450E2eb164cBAEA5BE52Ec2fE8cdCe8280Efa89",
+      "token": "0x611770F3758ebd14D9dD29d9652e390d9EB9Ba50",
+      "symbol": "NAPE",
+      "guardian": "0xe967F642e192D8Cb325686B23e5148F7bE33369A",
+      "callback": "0x02fE3867e72122b8e722098B3251F75CA7FE9F36",
+      "adapter": "0xfb5Cc8580c948Aa9ecfb9a4b7A1759F01A26a100",
+      "guardianState": 1,
+      "guardianLReact": "0.55",
+      "guardianCallback": "0x02fE3867e72122b8e722098B3251F75CA7FE9F36",
+      "guardianPair": "0xB450E2eb164cBAEA5BE52Ec2fE8cdCe8280Efa89",
+      "guardianSellToken0": false,
+      "guardianSL": "208543762",
+      "guardianTP": "221443377",
+      "callbackStatus": 0,
+      "callbackCodeBytes": 5221,
+      "callbackAmount": "23759405735975958816811306",
+      "callbackSL": "208543762",
+      "callbackTP": "221443377",
+      "callbackSellToken0": false,
+      "adapterRealPair": "0xB450E2eb164cBAEA5BE52Ec2fE8cdCe8280Efa89",
+      "allowance": "23759405735975958816811306",
+      "demoTokenBalance": "35107729072695058657358608",
+      "reservesNow": {
+        "reserve0": "0.207445634542510435",
+        "reserve1": "964892270.927304941342641392"
+      },
+      "reservesPreArm": {
+        "reserve0": "0.207445634542510435",
+        "reserve1": "964892270.927304941342641392"
+      },
+      "reservesUnchangedSinceArming": true,
+      "band": {
+        "spot": "214993570",
+        "stopLoss": "208543762",
+        "takeProfit": "221443377",
+        "floorPct": 97,
+        "ceilPct": 103,
+        "position": "23759405735975958816811306",
+        "positionFmt": "23759405.735975958816811306"
+      },
+      "position": {
+        "ethIn": "0.005",
+        "tokenReceived": "23759405735975958816811306",
+        "tokenReceivedFmt": "23759405.735975958816811306",
+        "block": 66966187
+      },
+      "allChecksPass": true
+    },
+    {
+      "id": "A1-cbvcvb",
+      "pair": "0xc0aea756b9e6d8af1966d4a70f691cf0e1f6e9fb",
+      "token": "0xa39a33829857126240020740bac18f7d9e8f6972",
+      "symbol": "cbvcvb",
+      "guardian": "0x5Fa13877BD26D4df297540cf3050D360BFCca56E",
+      "callback": "0x92b4C60bD490aB80417dD6f810410ce4Ca5c733f",
+      "adapter": "0x8F128463942c291F689824095E666eD5AE7B40d4",
+      "guardianState": 1,
+      "guardianLReact": "0.55",
+      "guardianCallback": "0x92b4C60bD490aB80417dD6f810410ce4Ca5c733f",
+      "guardianPair": "0xc0AeA756b9E6D8af1966D4a70F691cf0e1F6e9FB",
+      "guardianSellToken0": false,
+      "guardianSL": "16971393489",
+      "guardianTP": "25457090234",
+      "callbackStatus": 0,
+      "callbackCodeBytes": 5221,
+      "callbackAmount": "941750024578455393476974",
+      "callbackSL": "16971393489",
+      "callbackTP": "25457090234",
+      "callbackSellToken0": false,
+      "adapterRealPair": "0xc0AeA756b9E6D8af1966D4a70F691cf0e1F6e9FB",
+      "allowance": "941750024578455393476974",
+      "demoTokenBalance": "941750024578455393476974",
+      "reservesNow": {
+        "reserve0": "10.375",
+        "reserve1": "489058249.975421544606523026"
+      },
+      "reservesPreArm": {
+        "reserve0": "10.375",
+        "reserve1": "489058249.975421544606523026"
+      },
+      "reservesUnchangedSinceArming": true,
+      "band": {
+        "spot": "21214241862",
+        "stopLoss": "16971393489",
+        "takeProfit": "25457090234",
+        "floorPct": 80,
+        "ceilPct": 120,
+        "position": "941750024578455393476974",
+        "positionFmt": "941750.024578455393476974"
+      },
+      "position": {
+        "ethIn": "0.02",
+        "tokenReceived": "941750024578455393476974",
+        "tokenReceivedFmt": "941750.024578455393476974",
+        "block": 66966384
+      },
+      "allChecksPass": true
+    },
+    {
+      "id": "A2-bby1",
+      "pair": "0x044f95a83549a51ca164c5d689d34bc1b6dc8d3d",
+      "token": "0xc1f7231a64134dcc02ecb65527199fa4b24ff71e",
+      "symbol": "bby1",
+      "guardian": "0xa4937Fb05eF6a0A52828294197E08096A18579A8",
+      "callback": "0xED3549524fFDA9970195eDF754e5652a8b4568e0",
+      "adapter": "0x0Af2508b69cb4E8147aE923a502B418BDc185C4e",
+      "guardianState": 1,
+      "guardianLReact": "0.55",
+      "guardianCallback": "0xED3549524fFDA9970195eDF754e5652a8b4568e0",
+      "guardianPair": "0x044F95a83549A51CA164C5D689D34BC1b6dc8D3d",
+      "guardianSellToken0": false,
+      "guardianSL": "15575480781",
+      "guardianTP": "23363221172",
+      "callbackStatus": 0,
+      "callbackCodeBytes": 5221,
+      "callbackAmount": "1026329997878137887423660",
+      "callbackSL": "15575480781",
+      "callbackTP": "23363221172",
+      "callbackSellToken0": false,
+      "adapterRealPair": "0x044F95a83549A51CA164C5D689D34BC1b6dc8D3d",
+      "allowance": "1026329997878137887423660",
+      "demoTokenBalance": "1026329997878137887423660",
+      "reservesNow": {
+        "reserve0": "9.52",
+        "reserve1": "488973670.00212186211257634"
+      },
+      "reservesPreArm": {
+        "reserve0": "9.52",
+        "reserve1": "488973670.00212186211257634"
+      },
+      "reservesUnchangedSinceArming": true,
+      "band": {
+        "spot": "19469350977",
+        "stopLoss": "15575480781",
+        "takeProfit": "23363221172",
+        "floorPct": 80,
+        "ceilPct": 120,
+        "position": "1026329997878137887423660",
+        "positionFmt": "1026329.99787813788742366"
+      },
+      "position": {
+        "ethIn": "0.02",
+        "tokenReceived": "1026329997878137887423660",
+        "tokenReceivedFmt": "1026329.99787813788742366",
+        "block": 66966610
+      },
+      "allChecksPass": true
+    },
+    {
+      "id": "A3-xxx",
+      "pair": "0xae685c6667c948c2db55bfe106c1f4dfb1c86ee9",
+      "token": "0xa4ddf772630900f5952053b79ab91148e82e9b2c",
+      "symbol": "xxx",
+      "guardian": "0xD04464Fd425121fa990aE10c5CF4B0816E66eBB0",
+      "callback": "0x94A4651C2dEFBBa30935997e79700d84c05Dba41",
+      "adapter": "0xb583A7200E956d65A5915a2737c87De8577f149a",
+      "guardianState": 1,
+      "guardianLReact": "0.55",
+      "guardianCallback": "0x94A4651C2dEFBBa30935997e79700d84c05Dba41",
+      "guardianPair": "0xae685c6667C948C2Db55bFe106C1F4dfB1C86EE9",
+      "guardianSellToken0": false,
+      "guardianSL": "15575480781",
+      "guardianTP": "23363221172",
+      "callbackStatus": 0,
+      "callbackCodeBytes": 5221,
+      "callbackAmount": "1026329997878137887423660",
+      "callbackSL": "15575480781",
+      "callbackTP": "23363221172",
+      "callbackSellToken0": false,
+      "adapterRealPair": "0xae685c6667C948C2Db55bFe106C1F4dfB1C86EE9",
+      "allowance": "1026329997878137887423660",
+      "demoTokenBalance": "1026329997878137887423660",
+      "reservesNow": {
+        "reserve0": "9.52",
+        "reserve1": "488973670.00212186211257634"
+      },
+      "reservesPreArm": {
+        "reserve0": "9.52",
+        "reserve1": "488973670.00212186211257634"
+      },
+      "reservesUnchangedSinceArming": true,
+      "band": {
+        "spot": "19469350977",
+        "stopLoss": "15575480781",
+        "takeProfit": "23363221172",
+        "floorPct": 80,
+        "ceilPct": 120,
+        "position": "1026329997878137887423660",
+        "positionFmt": "1026329.99787813788742366"
+      },
+      "position": {
+        "ethIn": "0.02",
+        "tokenReceived": "1026329997878137887423660",
+        "tokenReceivedFmt": "1026329.99787813788742366",
+        "block": 66966846
+      },
+      "allChecksPass": true
+    },
+    {
+      "id": "A4-bado",
+      "pair": "0x5f235fd13052921f4c8f814888452f734c0f38ca",
+      "token": "0xf1fcf16005ca5b002c399f1c2415c28e0247b75f",
+      "symbol": "BADO",
+      "guardian": "0x7E85cBc58c2A24D9c4B7C243491Aef41F17f85bE",
+      "callback": "0x0612F02f8CEe9070181890Ba4DD26C733C836BB2",
+      "adapter": "0x550f8e4d7743a5EF2DE65f266dB6cB40d1dCc12c",
+      "guardianState": 1,
+      "guardianLReact": "0.55",
+      "guardianCallback": "0x0612F02f8CEe9070181890Ba4DD26C733C836BB2",
+      "guardianPair": "0x5f235fd13052921F4c8f814888452F734C0F38ca",
+      "guardianSellToken0": false,
+      "guardianSL": "112907102906695",
+      "guardianTP": "169360654360042",
+      "callbackStatus": 0,
+      "callbackCodeBytes": 5221,
+      "callbackAmount": "142047990021325337506",
+      "callbackSL": "112907102906695",
+      "callbackTP": "169360654360042",
+      "callbackSellToken0": false,
+      "adapterRealPair": "0x5f235fd13052921F4c8f814888452F734C0F38ca",
+      "allowance": "142047990021325337506",
+      "demoTokenBalance": "142047990021325337506",
+      "reservesNow": {
+        "reserve0": "3.7200000000005",
+        "reserve1": "26357.952009978674662494"
+      },
+      "reservesPreArm": {
+        "reserve0": "3.7200000000005",
+        "reserve1": "26357.952009978674662494"
+      },
+      "reservesUnchangedSinceArming": true,
+      "band": {
+        "spot": "141133878633369",
+        "stopLoss": "112907102906695",
+        "takeProfit": "169360654360042",
+        "floorPct": 80,
+        "ceilPct": 120,
+        "position": "142047990021325337506",
+        "positionFmt": "142.047990021325337506"
+      },
+      "position": {
+        "ethIn": "0.02",
+        "tokenReceived": "142047990021325337506",
+        "tokenReceivedFmt": "142.047990021325337506",
+        "block": 66969522
+      },
+      "allChecksPass": true
+    }
+  ],
+  "existingNapeSets": {
+    "run1Guardian": "0x6488A13A52386F301c43A7a73A263F17e150448E",
+    "run1State": 2,
+    "run2Guardian": "0x3ba4da9Da51758C63E9A5CCBAADd26E713937a65",
+    "run2State": 1
+  },
+  "balancesFinal": {
+    "demo": {
+      "baseETH": "0.016484497075014511",
+      "lasnaLREACT": "1.197763952",
+      "l1ETH": "0.000499999998754028"
+    },
+    "owner": {
+      "baseETH": "0.000525143238911676",
+      "lasnaLREACT": "38.475025491998752164",
+      "l1ETH": "0.000299999982435896"
+    }
+  }
+}
