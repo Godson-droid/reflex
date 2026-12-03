@@ -45,7 +45,7 @@ combined USDC total reconciled to the published 27,387,785.30, with a
 receipt derived difference of 0.000000435 USDC.
 ## Since the main campaign
 
-Four extensions followed the main campaign, each with its own evidence in
+Six extensions followed the main campaign, each with its own evidence in
 this repository:
 
 - **Second campaign.** The same deployed contracts ran a second campaign
