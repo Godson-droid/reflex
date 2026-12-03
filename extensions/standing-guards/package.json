@@ -1,0 +1,9 @@
+{
+  "name": "reflex-standing-guards-verification",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Final verification for the standing guards extension. Run npm install, then node verify-final.cjs.",
+  "dependencies": {
+    "ethers": "^6.0.0"
+  }
+}
