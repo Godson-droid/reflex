@@ -1,7 +1,7 @@
 # Reflex Continuous Guard — design
 
 An extension of Reflex, built 2026-12-03. The submitted contracts
-(`stopguard/src/ReflexGuardian.sol`, `ReflexCallback.sol`) are one-shot by
+(`contracts/src/ReflexGuardian.sol`, `contracts/src/ReflexCallback.sol`) are one-shot by
 design: the guardian fires once and waits for the owner to re-arm it; the
 callback executes once and latches until the owner re-arms it. That is the
 right semantics for a single protective exit, but it reads as a demonstration
@@ -11,8 +11,8 @@ after every firing is only ever one firing deep.
 This extension makes the guard **continuous**: it fires once per band exit,
 re-arms itself when the price re-enters the band, and fires again on the next
 exit — with no owner transaction to either contract in between. It is an
-extension, not a replacement: nothing under `stopguard/src/` or
-`reflex/contracts/` is modified, and the continuous contracts are deployed as
+extension, not a replacement: nothing under `contracts/` is modified,
+and the continuous contracts are deployed as
 a separate, additional system. Live proof: `LIVE_PROOF_2026-12-03.md` and
 `evidence.json` in this folder.
 
@@ -28,6 +28,13 @@ Shared code is reused unchanged (local copies, byte-identical to the
 submitted tree): `PriceMath.sol`, `ReflexPair.sol`, `MockERC20.sol`,
 `interfaces/`. Pricing, band evaluation and swap math are therefore exactly
 the submitted system's — a trigger means the same thing on both sides.
+
+One compatibility limit travels with that reuse. `PriceMath` prices from
+raw reserve ratios and its swap math hardcodes the 0.3% Uniswap V2 fee
+(the 997/1000 formula); it does not normalise token decimals and does not
+adapt to other fee tiers. The pairs demonstrated here and in the submitted
+system fit those assumptions; a pair that does not would need the math
+adjusted first.
 
 ## ReflexGuardianContinuous — differences from ReflexGuardian
 
@@ -85,6 +92,35 @@ longer matches the re-derived price, the execution aborts with an
    recovery and band changes; the continuous flow never calls them. The admin
    key is the vault's owner (the human position owner).
 
+## Idempotency — an assumption, not a mechanism
+
+The callback payload is `executeGuard(address,uint256,uint8)`: it carries
+no unique firing identifier, and the callback keeps no record of processed
+requests (`lastExecution` describes the most recent execution; it is not a
+replay registry). The design therefore assumes Reactive Network's callback
+delivery is at most once per reactive transaction — one guardian reaction
+produces one callback delivery.
+
+Every delivery is checked: the caller must be the callback proxy
+(`onlyServiceProvider`), the network-injected sender must be the
+configured guardian (`onlyCallbackSender`), the callback's status must be
+`Armed`, and the price re-derived from the pair's reserves must still sit
+outside the band with the same trigger kind. Those checks reject a stale
+delivery whose moment has passed. They do not reject a duplicate of a
+delivery that already succeeded: if a succeeded callback were delivered
+again after the callback has reset itself to `Armed`, and the price still
+satisfied the trigger, a further tranche would execute.
+
+The guardian side cannot double-fire on its own: it marks itself `Fired`
+before requesting the callback and stays there until the price re-enters
+the band, so one excursion produces exactly one reaction. The assumption
+is entirely about delivery between the two chains.
+
+Precondition, stated plainly: before this extension guards real funds,
+either the at-most-once delivery guarantee must be established from the
+protocol, or firing identifiers must be added to the payload and rejected
+on replay. Neither is in place here.
+
 ## ReflexPositionVault — why it exists
 
 A continuous guard cannot ask the owner for a fresh ERC-20 approval after
@@ -99,15 +135,29 @@ the middle point:
   tranche whenever it has been drawn down. It can never raise the allowance
   above the tranche, and it can only ever benefit the one configured
   callback, so letting anyone call it is safe.
-- Each firing therefore moves at most one tranche out of the vault, however
-  many times the guard fires; the total exposure at any instant is one
-  tranche plus whatever the pair does with it.
+- Each firing therefore moves at most one tranche out of the vault: the
+  callback's pull per execution is capped at one tranche. The cap is per
+  execution, not lifetime — across successive band excursions the guard
+  can sell the entire remaining vault position, one tranche per excursion.
 - Proceeds of every protective swap land back in the vault, next to the
   unsold remainder of the position. The owner can withdraw any token at any
   time (`withdraw`); standing watch never locks the owner out.
 - If the vault's balance falls below one tranche, the callback's pull
   reverts and the delivery fails loudly — the submitted design's failure
   philosophy (never a silent partial protection), preserved.
+
+**Operating rule.** While the guard is armed, keep at least one full
+tranche of the sell token in the vault. `withdraw` is unrestricted, so
+disarm the guardian before withdrawing below one tranche; a firing that
+arrives while the vault is underfunded reverts at the pull and that
+excursion goes unprotected. Recovery needs no contract repair: the
+reverted delivery rolls back whole, so the callback is still Armed with
+its records unchanged, and the guardian is simply left Fired for that
+excursion. Refund the vault to at least one tranche (`deposit`, or a
+plain transfer), then either wait for the price to re-enter the band —
+the guardian re-arms itself — or call the guardian's `rearm()` once the
+vault is whole again; a manual re-arm while the price is still outside
+the band fires again on the next `Sync`.
 
 ## The continuous loop, end to end
 
