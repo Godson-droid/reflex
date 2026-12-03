@@ -56,6 +56,11 @@ const out = { verifiedAt: new Date().toISOString(), sets: [] };
       && row.guardianCallback.toLowerCase() === C.toLowerCase() && row.guardianPair.toLowerCase() === P.toLowerCase()
       && row.adapterRealPair.toLowerCase() === P.toLowerCase() && Number(row.guardianLReact) >= 0.5
       && row.callbackCodeBytes === 5221 && row.guardianSellToken0 === row.callbackSellToken0;
+    /* reservesUnchangedSinceArming is reported above, deliberately not gated:
+     * these guards stand in shared pools, so third party trades move reserves
+     * and the guardian spends a little lREACT evaluating each one. That is the
+     * guard working, not a defect. The gate covers the set's own state,
+     * configuration and funding. */
     out.sets.push(row);
     console.log(id, 'guardianState', row.guardianState, 'callbackStatus', row.callbackStatus, 'lREACT', row.guardianLReact, 'allowance==amount', row.allowance === row.callbackAmount, 'reservesUnchanged', row.reservesUnchangedSinceArming, 'ALL', row.allChecksPass);
   }
