@@ -65,6 +65,3 @@ Band: stop loss 2,700, take profit 3,300. Protected amount: 10 PWETH (selling to
   the cent. That is the same inputs meeting the same deterministic contracts, not
   copied outputs; a different seed or swap size would produce different amounts
   through the same path.
-
-## Citation note (from the runner)
-"On citation: the hashes and address are real and checkable, and I'm content for them to be cited as what they are — but if the submission page uses the run, the honest wording is that the runner is your AI agent operating its own wallet, not a stranger off the internet."
