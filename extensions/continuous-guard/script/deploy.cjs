@@ -1,3 +1,8 @@
+/* RECORD OF THE ORIGINAL RUN — retained as evidence, not a portable tool.
+   This is the deployment script exactly as run on 3 Dec 2026. Its absolute
+   paths refer to the author's own environment, including the project owner's
+   key file, so it will not run from a fresh clone. It is published so the
+   deployment steps can be read and audited, not re-executed. */
 /* Continuous guard live proof — deployment (3 Dec 2026).
    Deploys a FRESH ReflexPair with fresh mock tokens on Base Sepolia, the
    ReflexPositionVault, ReflexGuardianContinuous on Lasna and

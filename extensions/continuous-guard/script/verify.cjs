@@ -1,10 +1,16 @@
+/* Portability note (added 3 Dec 2026): this copy runs from a clone of the
+   repository with ethers installed (npm install ethers). It reads
+   run-state.json and the forge build output (out/) from the extension root.
+   The only changes from the original run script are the two path resolutions
+   below (require('ethers') and DIR from this file's location); the logic is
+   unchanged. */
 /* Independent verification reads for the continuous guard proof: fresh
    contract reads on both chains plus the sender of every Lasna reactive
    transaction (each must be the Reactive network, never the owner). */
 const fs = require('fs');
 const path = require('path');
-const { ethers } = require('/home/hatch/workspace/reactive-omni/reflex/web/node_modules/ethers');
-const DIR = '/home/hatch/workspace/reactive-omni/continuous-guard';
+const { ethers } = require('ethers');
+const DIR = path.join(__dirname, '..');
 const rec = JSON.parse(fs.readFileSync(path.join(DIR, 'run-state.json'), 'utf8'));
 const baseP = new ethers.JsonRpcProvider('https://sepolia.base.org');
 const lasnaP = new ethers.JsonRpcProvider('https://lasna-rpc.rnk.dev/');

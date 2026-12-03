@@ -1,3 +1,8 @@
+/* RECORD OF THE ORIGINAL RUN — retained as evidence, not a portable tool.
+   This is the proof script exactly as run on 3 Dec 2026. Its absolute paths
+   refer to the author's own environment, including the project owner's key
+   file, so it will not run from a fresh clone. It is published so the proof
+   steps can be read and audited, not re-executed. */
 /* Continuous guard live proof — the firings (3 Dec 2026).
    Drives the fresh pair with ordinary owner swaps only:
      Phase A: price 3,000 -> ~2,450 (below the 2,700 floor)  => firing 1
