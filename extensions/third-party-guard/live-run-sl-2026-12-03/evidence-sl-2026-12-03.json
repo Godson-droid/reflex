@@ -1,0 +1,248 @@
+{
+  "funding": [
+    {
+      "label": "l1-send-owner-to-demo",
+      "tx": "0xf14edd2b0ddc61fe596ea31baf1d9ccbd7a1e07d436847b6598fb3e1f47e7b44",
+      "amountETH": "0.0022",
+      "block": 12262188,
+      "status": 1
+    },
+    {
+      "label": "reactive-faucet-conversion",
+      "tx": "0x33e9d8d84dede689b0899098b62bdfad17da976df72d25f03c97b6913ea57639",
+      "sepethSent": "0.002",
+      "block": 12262189,
+      "status": 1
+    },
+    {
+      "label": "openfaucet-pow-claim-base-sepolia",
+      "tx": "0xe0c0e781bc75acb560f09dbe84350340fd37c56124b11b352f15429561ba8734",
+      "amountETH": "0.016",
+      "nonces": 8,
+      "note": "OpenFaucet proof-of-work claim to the demo wallet on Base Sepolia; proofs computed with the site Argon2d parameters (version 13, hex decoded password, pair-wise sscanf-style salt decoding) after the standard mapping was rejected by the server."
+    }
+  ],
+  "transactions": [
+    {
+      "section": "acquisition",
+      "label": "router-buy-nape",
+      "tx": "0x5d7fe799bc0e0bc684889b5ea93d6315c6a4663db34c7a63dc1d13913fc16d54",
+      "block": 66843954
+    },
+    {
+      "section": "deploy",
+      "label": "guardian-lasna",
+      "tx": "0xb37e37739f395d66823da557757559e892ade16e838f881eec2cc28d3f24c737",
+      "block": null
+    },
+    {
+      "section": "deploy",
+      "label": "adapter-base",
+      "tx": "0x4c369a6e13b8c92669eaa6d5f5a91198c5bfc3f831d7ed3d7b2750dd8aec3372",
+      "block": null
+    },
+    {
+      "section": "deploy",
+      "label": "callback-base",
+      "tx": "0x0aea0c271d9f81453960872d351e6f396b6abda65f5a4e2adbcd8996d7edfdd5",
+      "block": null
+    },
+    {
+      "section": "arm",
+      "label": "guardian-setCallback",
+      "tx": "0x4b07a6edb7088caae44c3d77ea6921db452f529eb3fb5873176d90f2dd123a1e",
+      "block": null
+    },
+    {
+      "section": "arm",
+      "label": "guardian-configure",
+      "tx": "0x51d07f7fd50162fbe541ed73bc0c827d2bb1ef4e3403e3a4daa5e87f366cbed6",
+      "block": null
+    },
+    {
+      "section": "arm",
+      "label": "nape-approve-callback",
+      "tx": "0x7b9b61a9eeb6a904ed974236ae859b00ba7037d58462a16185520d2b69ac2c9b",
+      "block": 66844062
+    },
+    {
+      "section": "trigger",
+      "label": "nape-approve-router",
+      "tx": "0x99d6a4e42517dac9a014204bab4cbc76e85d039890a39baceb27348b83df57dc",
+      "block": 66844070
+    },
+    {
+      "section": "trigger",
+      "label": "router-sell-past-floor",
+      "tx": "0x10bc7d826df42e26b47105f7977580bc5be4a22988375536e148e38cd86353a4",
+      "block": 66844094
+    },
+    {
+      "section": "reactive",
+      "label": "guardian-triggered-lasna",
+      "tx": "0xb5345dc62fd3cc741c09fe8b8ff89aa1bb78693d220d0201d93b974c940329c8",
+      "block": 9844647
+    },
+    {
+      "section": "callback",
+      "label": "executed-on-base",
+      "tx": "0x476d2111429424ce1cf2714817c36191cef67d94b88594c597d77d9e0d9ad210",
+      "block": 66844097
+    },
+    {
+      "section": "rearm",
+      "label": "nape-approve-callback-again",
+      "tx": "0x6701b944b38d8e66d01b26cc26f68861a65beff11e9ab72d5c0e1545d69a88f1",
+      "block": 66844134
+    },
+    {
+      "section": "rearm",
+      "label": "callback-rearm",
+      "tx": "0x374662efcb9fd08a20061fb2fb501ecd80aa8c20a211cd538a50a4a641b98a00",
+      "block": 66844158
+    },
+    {
+      "section": "rearm",
+      "label": "guardian-rearm",
+      "tx": "0xb802a2087ad89753e7a351c39bde78e432f2fadea79d939057f8e33c0da196ee",
+      "block": null
+    },
+    {
+      "section": "rearm",
+      "label": "guardian-lreact-topup",
+      "tx": "0x8a576e39b29091b0fd7f35fd714904b1c61e4fa1e6204e5941af46065fd8f2dc",
+      "block": null
+    }
+  ],
+  "updated": "2026-12-03T09:40:10.843Z",
+  "demo": {
+    "guardian": "0x3ba4da9Da51758C63E9A5CCBAADd26E713937a65",
+    "adapter": "0x9ec88F3c9e345545942caef82c59b514A4ED297c",
+    "callback": "0x9BbAB2E14d94D85c79a02DC1f5E5Ce7E51F66509",
+    "callbackCodeBytes": 5221
+  },
+  "reservesAtStart": {
+    "weth": "0.219905607622268281",
+    "nape": "909752272.766140266580492805",
+    "spot": "241720316"
+  },
+  "plan": {
+    "reservesAfterAcquisition": {
+      "weth": "0.227905607622268281",
+      "nape": "877910369.405468739026130701"
+    },
+    "spotAfterAcquisition": "259600086",
+    "stopLoss": "207680068",
+    "takeProfit": "311520103",
+    "positionNAPE": "4000000.0",
+    "triggerSellNAPE": "106741307.257812161133321997",
+    "triggerExpectedWETH": "0.024640035217780671",
+    "triggerTargetPrice": "206433988"
+  },
+  "balancesBefore": {
+    "nape": "122089630.594531260973869299",
+    "weth": "0.000968237772696196",
+    "baseETH": "0.008392120543071273",
+    "lasnaLREACT": "0.088768192"
+  },
+  "trigger": {
+    "block": 66844094,
+    "landedPrice": "204769424",
+    "reservesAfter": {
+      "weth": "0.202445634542510435",
+      "nape": "988651676.663280900159452698"
+    },
+    "reservesImmediatelyAfter": {
+      "weth": "0.20326557240448761",
+      "nape": "984651676.663280900159452698",
+      "spot": "206433988",
+      "readAtBlockTag": 66844094,
+      "note": "Block-tagged getReserves read taken during independent verification. The run script reservesAfter figure (0.202445634542510435 / 988651676.663280900159452698) was read after the callback had already executed and equals the final reserves; the immediate post trigger spot 206433988 matches the callback Executed event observedPrice exactly."
+    }
+  },
+  "execution": {
+    "reactiveTx": "0xb5345dc62fd3cc741c09fe8b8ff89aa1bb78693d220d0201d93b974c940329c8",
+    "reactiveBlock": 9844647,
+    "callbackTx": "0x476d2111429424ce1cf2714817c36191cef67d94b88594c597d77d9e0d9ad210",
+    "latencyBlocks": 3,
+    "executedEvent": {
+      "kind": 1,
+      "observedPrice": "206433988",
+      "executedPrice": "206433988",
+      "amountIn": "4000000.0",
+      "amountOut": "0.000819937861977175",
+      "block": 66844097
+    }
+  },
+  "verification": {
+    "guardianStateAfter": 2,
+    "guardianStateMeaning": "2 = Triggered",
+    "callbackStatusAfter": 1,
+    "callbackStatusMeaning": "1 = Executed",
+    "lastExecution": {
+      "kind": 1,
+      "observedPrice": "206433988",
+      "executedPrice": "206433988",
+      "amountIn": "4000000.0",
+      "amountOut": "0.000819937861977175",
+      "timestamp": 1796290688
+    },
+    "balancesAfter": {
+      "nape": "11348323.336719099840547302",
+      "weth": "0.026428210852454042",
+      "baseETH": "0.008391253345068819",
+      "lasnaLREACT": "0.088768192"
+    },
+    "reservesFinal": {
+      "weth": "0.202445634542510435",
+      "nape": "988651676.663280900159452698"
+    }
+  },
+  "rearm": {
+    "guardianStateFinal": 1,
+    "guardianStateFinalMeaning": "1 = Armed",
+    "callbackStatusFinal": 0,
+    "callbackStatusFinalMeaning": "0 = Armed",
+    "allowanceFinal": "4000000.0",
+    "guardianLasnaBalance": "0.0324414",
+    "balancesFinal": {
+      "nape": "11348323.336719099840547302",
+      "weth": "0.026428210852454042",
+      "baseETH": "0.008390788447066701",
+      "lasnaLREACT": "0.053356912"
+    },
+    "reservesFinal": {
+      "weth": "0.202445634542510435",
+      "nape": "988651676.663280900159452698"
+    }
+  },
+  "independentVerification": {
+    "verifiedAt": "2026-12-03T09:40:10.843Z",
+    "guardianState": 1,
+    "guardianPair": "0xB450E2eb164cBAEA5BE52Ec2fE8cdCe8280Efa89",
+    "guardianLreact": "0.0324414",
+    "callbackStatus": 0,
+    "callbackCodeBytes": 5221,
+    "lastExecution": {
+      "kind": 1,
+      "observedPrice": "206433988",
+      "executedPrice": "206433988",
+      "amountIn": "4000000.0",
+      "amountOut": "0.000819937861977175"
+    },
+    "adapterRealPair": "0xB450E2eb164cBAEA5BE52Ec2fE8cdCe8280Efa89",
+    "allowanceDemoToCallback": "4000000.0",
+    "demoBalances": {
+      "nape": "11348323.336719099840547302",
+      "baseETH": "0.008390788447066701",
+      "lasnaLREACT": "0.053356912"
+    },
+    "pairReservesNow": {
+      "weth": "0.202445634542510435",
+      "nape": "988651676.663280900159452698",
+      "spot": "204769424"
+    },
+    "callbackTxLogs": "Pair Swap and Sync events present in the callback transaction receipt; Sync reserves match the final reserves exactly.",
+    "reservesCrossChecked": "sepolia.base.org and base-sepolia-rpc.publicnode.com agree; block-tagged reads at 66844094 and 66844097 reconcile to the wei with the trigger and callback amounts."
+  }
+}
