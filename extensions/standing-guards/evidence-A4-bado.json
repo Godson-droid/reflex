@@ -1,0 +1,126 @@
+{
+  "transactions": [
+    {
+      "section": "acquisition",
+      "label": "router-buy-token",
+      "tx": "0x384f1f4e76d27dbc9257d9c39d193172846aa0fc48025f953396e8793184d5f5",
+      "block": 66969522
+    },
+    {
+      "section": "sanity",
+      "label": "token-self-approve",
+      "tx": "0x44222e68d7c0a9afc60a7b261542b433dba9c175d295583e5da8e1462de6d667",
+      "block": 66969528
+    },
+    {
+      "section": "sanity",
+      "label": "token-self-transferFrom",
+      "tx": "0xabdec908e0b5ebce0d8dd0e63cf52c428fc4c5fa41dba8916f76c92541b22b4e",
+      "block": 66969553
+    },
+    {
+      "section": "sanity",
+      "label": "token-self-approve-reset",
+      "tx": "0x5bc87efd6fc643544ec23741b01bd99b067aadbeb75f0e8b1704e6359c4931b8",
+      "block": 66969578
+    },
+    {
+      "section": "deploy",
+      "label": "guardian-lasna",
+      "tx": "0xd6ee1284915330d2288d0cd2521be0517b202a23c4bd7b9b9d0d4d6c65cb3698",
+      "block": null
+    },
+    {
+      "section": "deploy",
+      "label": "adapter-base",
+      "tx": "0x5ae1259a45a1b92f7d402da8db6c3088c3674a48c38706e701291683dc500add",
+      "block": null
+    },
+    {
+      "section": "deploy",
+      "label": "callback-base",
+      "tx": "0x895911f2f3f5a34dd87d77500ee2aea04a887a858ec4959a297209b0f2e2266a",
+      "block": null
+    },
+    {
+      "section": "arm",
+      "label": "guardian-setCallback",
+      "tx": "0x09c3dee16c706c64e63fbe97e4f42261625ebcd18f19d4d8d1ab17cd794e0cce",
+      "block": null
+    },
+    {
+      "section": "arm",
+      "label": "guardian-configure",
+      "tx": "0x32eb87f73ca68009cd3d2cc95bba4bc275bd091546f1c55a07a220b3e573f7fd",
+      "block": null
+    },
+    {
+      "section": "arm",
+      "label": "token-approve-callback",
+      "tx": "0x7bc16b0a6928ef20d5a9538879627f43ee5c14c7c5ed1ac8edceff84b32f49f1",
+      "block": 66969687
+    }
+  ],
+  "id": "A4-bado",
+  "pair": "0x5f235fd13052921f4c8f814888452f734c0f38ca",
+  "token": "0xf1fcf16005ca5b002c399f1c2415c28e0247b75f",
+  "lasnaGasPriceGwei": 112,
+  "tokenMeta": {
+    "name": "bad omen2",
+    "symbol": "BADO",
+    "decimals": 18
+  },
+  "sellToken0": false,
+  "reservesAtStart": {
+    "reserve0": "3.7000000000005",
+    "reserve1": "26500.0",
+    "spot": "139622641509452"
+  },
+  "updated": "2026-12-03T16:36:47.833Z",
+  "acquisition": {
+    "ethIn": "0.02",
+    "tokenReceived": "142047990021325337506",
+    "tokenReceivedFmt": "142.047990021325337506",
+    "block": 66969522
+  },
+  "reservesPreArm": {
+    "reserve0": "3.7200000000005",
+    "reserve1": "26357.952009978674662494"
+  },
+  "band": {
+    "spot": "141133878633369",
+    "stopLoss": "112907102906695",
+    "takeProfit": "169360654360042",
+    "floorPct": 80,
+    "ceilPct": 120,
+    "position": "142047990021325337506",
+    "positionFmt": "142.047990021325337506"
+  },
+  "guardian": "0x7E85cBc58c2A24D9c4B7C243491Aef41F17f85bE",
+  "adapter": "0x550f8e4d7743a5EF2DE65f266dB6cB40d1dCc12c",
+  "callback": "0x0612F02f8CEe9070181890Ba4DD26C733C836BB2",
+  "callbackCodeBytes": 5221,
+  "verification": {
+    "guardianState": 1,
+    "guardianCallback": "0x0612F02f8CEe9070181890Ba4DD26C733C836BB2",
+    "guardianPair": "0x5f235fd13052921F4c8f814888452F734C0F38ca",
+    "guardianLReact": "0.55",
+    "callbackStatus": 0,
+    "callbackAmount": "142047990021325337506",
+    "callbackSL": "112907102906695",
+    "callbackTP": "169360654360042",
+    "adapterRealPair": "0x5f235fd13052921F4c8f814888452F734C0F38ca",
+    "allowance": "142047990021325337506",
+    "reservesAfterArm": {
+      "reserve0": "3.7200000000005",
+      "reserve1": "26357.952009978674662494"
+    },
+    "reservesUnchangedByArming": true,
+    "balancesAfter": {
+      "baseETH": "0.016484497075014511",
+      "lasnaLREACT": "1.197763952",
+      "token": "142.047990021325337506",
+      "weth": "0.0"
+    }
+  }
+}
