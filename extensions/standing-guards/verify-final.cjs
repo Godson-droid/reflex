@@ -52,6 +52,7 @@ const out = { verifiedAt: new Date().toISOString(), sets: [] };
     };
     row.allChecksPass = row.guardianState === 1 && row.callbackStatus === 0
       && row.allowance === row.callbackAmount && row.callbackAmount === ev.band.position
+      && BigInt(row.demoTokenBalance) >= BigInt(row.callbackAmount)
       && row.guardianSL === row.callbackSL && row.guardianTP === row.callbackTP
       && row.guardianCallback.toLowerCase() === C.toLowerCase() && row.guardianPair.toLowerCase() === P.toLowerCase()
       && row.adapterRealPair.toLowerCase() === P.toLowerCase() && Number(row.guardianLReact) >= 0.5
