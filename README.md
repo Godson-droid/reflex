@@ -76,7 +76,7 @@ this repository:
   between, and two self rearmed firings are proven live. Extension and
   live proof: [extensions/continuous-guard/](extensions/continuous-guard/)
 
-- **Independent run.** On 3 December 2026 a separate AI agent, working
+- **Independent run.** On 3 December 2026 a separate agent, working
   only from the public brief and its own wallet, ran the self serve flow
   end to end with no project funds, keys or transactions: it deployed
   its own pair, protected 10 PWETH behind a band of 2,700 to 3,300, and
