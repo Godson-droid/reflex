@@ -1,0 +1,126 @@
+{
+  "transactions": [
+    {
+      "section": "acquisition",
+      "label": "router-buy-token",
+      "tx": "0x4f96fe3d0b2a23d6702623da5d98e598b0cf5796d24484ac63cb7c27f1076b63",
+      "block": 66966384
+    },
+    {
+      "section": "sanity",
+      "label": "token-self-approve",
+      "tx": "0x9daa8629c4768a9b9d418e80aa6acd5e85f0c5a1f12eb105aaefba88978e13da",
+      "block": 66966390
+    },
+    {
+      "section": "sanity",
+      "label": "token-self-transferFrom",
+      "tx": "0xfff72dbf5098caf857134d9f2641f7ab277fd9b013055d203a7017eb2bf78c94",
+      "block": 66966416
+    },
+    {
+      "section": "sanity",
+      "label": "token-self-approve-reset",
+      "tx": "0x768508cefff31b757d0b82af66a10b38aa6461182d7cce05c25cc62b2082cebd",
+      "block": 66966442
+    },
+    {
+      "section": "deploy",
+      "label": "guardian-lasna",
+      "tx": "0x3b6ca6201b9d4df42b5c2e50345ba16e5e36ca0958a45358d610540ccd87fa75",
+      "block": null
+    },
+    {
+      "section": "deploy",
+      "label": "adapter-base",
+      "tx": "0x12b3836d975ac5de5660461dffa2b550ab188b34a65573d38b6655897eb282f5",
+      "block": null
+    },
+    {
+      "section": "deploy",
+      "label": "callback-base",
+      "tx": "0xfc0abf723b3fbcfff6871df041177e0104790b0129fb5e7be1de329db7a71baf",
+      "block": null
+    },
+    {
+      "section": "arm",
+      "label": "guardian-setCallback",
+      "tx": "0xd5d146f9e07b40f3c7a9870d4107a1ca769ddb6e0fc012efc0e0a4ea6a52d730",
+      "block": null
+    },
+    {
+      "section": "arm",
+      "label": "guardian-configure",
+      "tx": "0x50ccf2b9e59024eb23c1bebd76a70d1455e5af64b7e1004e810f617e212baf95",
+      "block": null
+    },
+    {
+      "section": "arm",
+      "label": "token-approve-callback",
+      "tx": "0x745cad524aa8bd172aa58741509784b3922d2e4a4088b491b2d900d6836bc7ac",
+      "block": 66966558
+    }
+  ],
+  "id": "A1-cbvcvb",
+  "pair": "0xc0aea756b9e6d8af1966d4a70f691cf0e1f6e9fb",
+  "token": "0xa39a33829857126240020740bac18f7d9e8f6972",
+  "lasnaGasPriceGwei": 112,
+  "tokenMeta": {
+    "name": "cvbcvb",
+    "symbol": "cbvcvb",
+    "decimals": 18
+  },
+  "sellToken0": false,
+  "reservesAtStart": {
+    "reserve0": "10.355",
+    "reserve1": "490000000.0",
+    "spot": "21132653061"
+  },
+  "updated": "2026-12-03T16:26:22.443Z",
+  "acquisition": {
+    "ethIn": "0.02",
+    "tokenReceived": "941750024578455393476974",
+    "tokenReceivedFmt": "941750.024578455393476974",
+    "block": 66966384
+  },
+  "reservesPreArm": {
+    "reserve0": "10.375",
+    "reserve1": "489058249.975421544606523026"
+  },
+  "band": {
+    "spot": "21214241862",
+    "stopLoss": "16971393489",
+    "takeProfit": "25457090234",
+    "floorPct": 80,
+    "ceilPct": 120,
+    "position": "941750024578455393476974",
+    "positionFmt": "941750.024578455393476974"
+  },
+  "guardian": "0x5Fa13877BD26D4df297540cf3050D360BFCca56E",
+  "adapter": "0x8F128463942c291F689824095E666eD5AE7B40d4",
+  "callback": "0x92b4C60bD490aB80417dD6f810410ce4Ca5c733f",
+  "callbackCodeBytes": 5221,
+  "verification": {
+    "guardianState": 1,
+    "guardianCallback": "0x92b4C60bD490aB80417dD6f810410ce4Ca5c733f",
+    "guardianPair": "0xc0AeA756b9E6D8af1966D4a70F691cf0e1F6e9FB",
+    "guardianLReact": "0.55",
+    "callbackStatus": 0,
+    "callbackAmount": "941750024578455393476974",
+    "callbackSL": "16971393489",
+    "callbackTP": "25457090234",
+    "adapterRealPair": "0xc0AeA756b9E6D8af1966D4a70F691cf0e1F6e9FB",
+    "allowance": "941750024578455393476974",
+    "reservesAfterArm": {
+      "reserve0": "10.375",
+      "reserve1": "489058249.975421544606523026"
+    },
+    "reservesUnchangedByArming": true,
+    "balancesAfter": {
+      "baseETH": "0.059474260929120119",
+      "lasnaLREACT": "3.211122416",
+      "token": "941750.024578455393476974",
+      "weth": "0.0"
+    }
+  }
+}
