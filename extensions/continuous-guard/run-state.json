@@ -1,0 +1,285 @@
+{
+  "startedAt": "2026-12-03T09:24:20.507Z",
+  "owner": "0xfe332e01162D5408211DAAC305254E2456e5e437",
+  "steps": {
+    "tokens": {
+      "weth": "0x0cB8c01bb22bE632DafA4e5b30D31833A820d4e7",
+      "wethDeployTx": "0x348843e5b9c89b8f33e908f604f52b6684a35b2b2325ce3c155e12d5ce51b188",
+      "usdc": "0xF88B65417a7d7ECfb343C41B9765e3637A440F36",
+      "usdcDeployTx": "0x7f0f4ded309139a432dab92b81452a3ca6611f771174f8e957bb647be11b5b63"
+    },
+    "mints": {
+      "wethTx": "0x897073fde6c3c1036ca8400a8a198b545cc78f055337f54996356b10760ce83e",
+      "usdcTx": "0x2ef1f62154b86ff208982a5ebb414220a23c9e160317747900d02baa8d30b57a"
+    },
+    "pair": {
+      "pair": "0xBf3Aec7B13cdc86bFBf9C758f098DCBFFbe90C18",
+      "deployTx": "0x815ac420ce84655b3217d1edb734ec3ae691e8a6177eea29e412e23813b13205",
+      "token0": "0x0cB8c01bb22bE632DafA4e5b30D31833A820d4e7",
+      "sellToken0": true,
+      "seedWethTx": "0x4a15b6158defecc64f8bf1698c4b19cb783cbb96d15a594a34d0c6b25a41bb8b",
+      "seedUsdcTx": "0x0c44e0b22ce009f4a6235060ac7149dc37beb2174964788450d77bb4897b9824",
+      "seedMintTx": "0xeed8e3f24f37940c547cb9eafb34afef1aa1b9fd90a3739de1648fe990c01683",
+      "seedMintBlock": 66840064,
+      "reserves": [
+        100,
+        300000
+      ],
+      "startPrice": 3000
+    },
+    "vault": {
+      "vault": "0xbE5B47cAfB9D05Ae33912649b49F2DfF8ED956Fa",
+      "deployTx": "0x9f26cb1adef352a11a9a7da09a57bb18bf706303884402c82c95e22dc33a8f56"
+    },
+    "guardian": {
+      "guardian": "0xEc3dC4d882C58ACfEec23E515AE00Dff323c021C",
+      "deployTx": "0x2a686639d69c7ead56e1465fd981605657b4da68ce87909f1c5fad8497011ed1",
+      "fundedLREACT": "0.15"
+    },
+    "callback": {
+      "callback": "0xaB134E3755b8df3f98b8fDD12B15F59DC336f56b",
+      "deployTx": "0xefbc93113e89ce2f67c210758c5ba1885c00a6d0fce58951fefba5bc20bedf2a",
+      "fundedETH": "0.00002"
+    },
+    "setCallbackTx": "0xab2f0ec7ca3e483330c39d5a2f0681ebf5418617ed2ced17efdb4f9ef7560aeb",
+    "configureTx": "0xca4460768c65cd7df3605c3853e8985f32878cc648d443319c3c169ed74cdcf1",
+    "setTrancheTx": "0xff6c0fd08db1e75016a8f8a0915574ba576d3d2c1d3c94aaa4d12b1e63599663",
+    "vaultSetCallbackTx": "0x77b54de6755979d225e3d3488b85dc03a84859604100e5cc5f2bdebc55503820",
+    "approveVaultTx": "0x15f3a912c33267b967f700a1dcb8a2e7e18607eb0cbfb36a423fbfdc36769d2f",
+    "depositTx": "0x7f71e29c00a68c6c93cafdbea91d41b424775584283c6156c6722586e30afbc2"
+  },
+  "armed": {
+    "guardianState": 1,
+    "guardianCallback": "0xaB134E3755b8df3f98b8fDD12B15F59DC336f56b",
+    "guardianFireCount": 0,
+    "guardianAutoRearmCount": 0,
+    "guardianBalanceLREACT": "0.15",
+    "callbackStatus": 0,
+    "callbackExecutionCount": 0,
+    "callbackBalanceETH": "0.00002",
+    "vaultBalanceWETH": "30.0",
+    "vaultStandingAllowance": "10.0",
+    "band": {
+      "sellToken0": true,
+      "stopLoss": "2700",
+      "takeProfit": "3300",
+      "trancheWETH": "10",
+      "positionWETH": "30"
+    },
+    "readAt": "2026-12-03T09:25:10.993Z"
+  },
+  "proof": {
+    "startedAt": "2026-12-03T09:25:18.218Z",
+    "before": {
+      "label": "before",
+      "guardianState": 1,
+      "fireCount": 0,
+      "autoRearmCount": 0,
+      "guardianLastPrice": 0,
+      "guardianBalanceLREACT": "0.15",
+      "callbackStatus": 0,
+      "executionCount": 0,
+      "vaultWETH": "30.0",
+      "vaultUSDC": "0.0",
+      "vaultStandingAllowance": "10.0",
+      "pairReserves": [
+        100,
+        300000
+      ],
+      "price": 3000,
+      "ownerBaseNonce": 6792,
+      "ownerLasnaNonce": 2312,
+      "at": "2026-12-03T09:25:23.192Z"
+    },
+    "firing1": {
+      "triggerSwap": {
+        "mode": "sell",
+        "target": 2450,
+        "priceBefore": 3000,
+        "priceAfterSolved": 2450.000007933038,
+        "priceAfter": 2061.2800649227133,
+        "amountIn": 10.672677028924227,
+        "amountOut": 28851.940401165088,
+        "transferTx": "0x96e7e5feca00b5052bcb9dfcea7362c2d49eb6fb53a2a3e2d0b3a064ff6b7ce4",
+        "originTx": "0xf07a52f55237c0c7acbd81d51edc10ef1ac36f6576b755ce892449d1c698fc8e",
+        "originBlock": 66840289
+      },
+      "reactiveTx": "0xdc29c4f7d6e574ee8b36deb0c67a0d5cf35d51ee879acc4c4fd223b80d532e68",
+      "reactiveBlockLasna": 9843944,
+      "triggeredEvent": {
+        "kind": 1,
+        "price": 2450.000007933038,
+        "originTxHashMatches": true
+      },
+      "callbackTx": "0x5a57c5c5f5afec097c1c2f8426ccbce63b0c13959b0155087ffd530d308a31f2",
+      "callbackBlock": 66840294,
+      "latencyBlocksBase": 5,
+      "executedEvent": {
+        "kind": 1,
+        "observedPrice": 2450.000007933038,
+        "executedPrice": 2450.000007933038,
+        "amountIn": 10,
+        "amountOut": 22407.876058256345
+      }
+    },
+    "afterFiring1": {
+      "label": "afterFiring1",
+      "guardianState": 2,
+      "fireCount": 1,
+      "autoRearmCount": 0,
+      "guardianLastPrice": 2061.2800649227133,
+      "guardianBalanceLREACT": "0.1149704",
+      "callbackStatus": 0,
+      "executionCount": 1,
+      "vaultWETH": "20.0",
+      "vaultUSDC": "22407.876058256346296314",
+      "vaultStandingAllowance": "10.0",
+      "pairReserves": [
+        120.67267702892423,
+        248740.18354057855
+      ],
+      "price": 2061.2800649227133,
+      "ownerBaseNonce": 6794,
+      "ownerLasnaNonce": 2312,
+      "at": "2026-12-03T09:25:35.430Z"
+    },
+    "rearm1": {
+      "recoverySwap": {
+        "mode": "buy",
+        "target": 3000,
+        "priceBefore": 2061.2800649227133,
+        "priceAfterSolved": 3000.0000000009427,
+        "priceAfter": 3000.000000000943,
+        "amountIn": 51417.661168868195,
+        "amountOut": 20.62006212580675,
+        "transferTx": "0xcd9275663173d4f036106c0a10b46787d125590cc27d0eaf411bf8e3e92a9113",
+        "originTx": "0xccd7378ab7563622f4371cc70bd8a245c4ad7720d533c89589b28c46fc196e4a",
+        "originBlock": 66840352
+      },
+      "autoRearmTx": "0xc377b67d454ae0585c9cd9374514575b16683506fd23e01f7fb6ac8049680e86",
+      "autoRearmBlockLasna": 9843956,
+      "autoRearmedEventPrice": 3000.0000000009427,
+      "ownerNoncesBeforeRecovery": {
+        "base": 6794,
+        "lasna": 2312
+      },
+      "ownerNoncesAfterRearmObserved": {
+        "base": 6796,
+        "lasna": 2312
+      },
+      "ownerBaseTxsBetween": 2,
+      "ownerLasnaTxsBetween": 0
+    },
+    "afterRearm1": {
+      "label": "afterRearm1",
+      "guardianState": 1,
+      "fireCount": 1,
+      "autoRearmCount": 1,
+      "guardianLastPrice": 3000.0000000009427,
+      "guardianBalanceLREACT": "0.0998675",
+      "callbackStatus": 0,
+      "executionCount": 1,
+      "vaultWETH": "20.0",
+      "vaultUSDC": "22407.876058256346296314",
+      "vaultStandingAllowance": "10.0",
+      "pairReserves": [
+        100.05261490311747,
+        300157.84470944677
+      ],
+      "price": 3000.000000000943,
+      "ownerBaseNonce": 6796,
+      "ownerLasnaNonce": 2312,
+      "at": "2026-12-03T09:25:53.827Z"
+    },
+    "firing2": {
+      "triggerSwap": {
+        "mode": "sell",
+        "target": 2450,
+        "priceBefore": 3000.000000000943,
+        "priceAfterSolved": 2450.000007933808,
+        "priceAfter": 2061.459484040701,
+        "amountIn": 10.678292447603036,
+        "amountOut": 28867.120821663746,
+        "transferTx": "0xe44fe88b63f5aa9efd728f9f76a2ccf68525f3f7168ccc4cdf81516d07343418",
+        "originTx": "0xc2e6110a3cb5a3d92dc24ba3236b8037c3e8e8732413b53fd20a2e1b95cc3cd1",
+        "originBlock": 66840463
+      },
+      "reactiveTx": "0x3a774b8e3dfd6e46d9b039323a0b3ffed52f68a913f9073e74ea46b33873ed25",
+      "reactiveBlockLasna": 9843976,
+      "triggeredEvent": {
+        "kind": 1,
+        "price": 2450.000007933808,
+        "originTxHashMatches": true
+      },
+      "callbackTx": "0x542437d9ea393aa8288ab927cb0cc11b7468e3e77469b5f650bb7ea0a7655c42",
+      "callbackBlock": 66840468,
+      "latencyBlocksBase": 5,
+      "executedEvent": {
+        "kind": 1,
+        "observedPrice": 2450.000007933808,
+        "executedPrice": 2450.000007933808,
+        "amountIn": 10,
+        "amountOut": 22408.849912801015
+      }
+    },
+    "afterFiring2": {
+      "label": "afterFiring2",
+      "guardianState": 2,
+      "fireCount": 2,
+      "autoRearmCount": 1,
+      "guardianLastPrice": 2061.459484040701,
+      "guardianBalanceLREACT": "0.0719579",
+      "callbackStatus": 0,
+      "executionCount": 2,
+      "vaultWETH": "10.0",
+      "vaultUSDC": "44816.725971057360683923",
+      "vaultStandingAllowance": "10.0",
+      "pairReserves": [
+        120.73090735072051,
+        248881.873974982
+      ],
+      "price": 2061.459484040701,
+      "ownerBaseNonce": 6798,
+      "ownerLasnaNonce": 2312,
+      "at": "2026-12-03T09:26:09.692Z"
+    },
+    "rearm2": {
+      "restoreSwap": {
+        "mode": "buy",
+        "target": 3000,
+        "priceBefore": 2061.459484040701,
+        "priceAfterSolved": 2999.999999994358,
+        "priceAfter": 2999.9999999943575,
+        "amountIn": 51433.8642089582,
+        "amountOut": 20.625661289218844,
+        "transferTx": "0x173e3f932956981530fcbd6ee2dbf364d3999aecdb48fcee431919fa93d4387b",
+        "originTx": "0x070b703b3ec5e64818ad7f2800d69aaca38f9c142b218fe683c74f5905db90bd",
+        "originBlock": 66840519
+      },
+      "autoRearmTx": "0xd66fe8e9c1f8dcd5b9bba2f2da2a301b228ef7a728e6f608beeaed8a3844d8c2",
+      "autoRearmBlockLasna": 9843987
+    },
+    "final": {
+      "label": "final",
+      "guardianState": 1,
+      "fireCount": 2,
+      "autoRearmCount": 2,
+      "guardianLastPrice": 2999.999999994358,
+      "guardianBalanceLREACT": "0.058565",
+      "callbackStatus": 0,
+      "executionCount": 2,
+      "vaultWETH": "10.0",
+      "vaultUSDC": "44816.725971057360683923",
+      "vaultStandingAllowance": "10.0",
+      "pairReserves": [
+        100.10524606150167,
+        300315.7381839402
+      ],
+      "price": 2999.9999999943575,
+      "ownerBaseNonce": 6800,
+      "ownerLasnaNonce": 2312,
+      "at": "2026-12-03T09:26:20.292Z"
+    },
+    "completedAt": "2026-12-03T09:26:20.292Z"
+  }
+}
