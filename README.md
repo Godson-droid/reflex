@@ -66,6 +66,15 @@ this repository:
   later fired and sold its protected position on a live price move.
   Proof record:
   [extensions/third-party-guard/self-serve-proof-2026-12-01/](extensions/third-party-guard/self-serve-proof-2026-12-01/)
+- **Public pool guard, both directions.** The guard watching the third
+  party WETH and NAPE pool has now fired on both sides, take profit on
+  2 December 2026 and stop loss on 3 December 2026, and it stands rearmed
+  and Armed on the pool. Stop loss run record:
+  [extensions/third-party-guard/live-run-sl-2026-12-03/](extensions/third-party-guard/live-run-sl-2026-12-03/)
+- **Continuous guarding.** A continuous guardian extension rearms itself
+  after each firing and stands watch with no owner transaction in
+  between, and two self rearmed firings are proven live. Extension and
+  live proof: [extensions/continuous-guard/](extensions/continuous-guard/)
 
 The test position has also moved on: the suite now runs 87 tests, with
 coverage of 100 percent of lines, statements, branches and functions
