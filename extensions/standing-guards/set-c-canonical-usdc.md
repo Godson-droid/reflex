@@ -52,4 +52,4 @@ What makes this set different from the others: the pair is the factory's WETH/US
 - Pair reserves unchanged by the arming and unchanged at the independent pass: reserve0 160.931287 USDC (raw 160931287), reserve1 0.045016474343163943 WETH (in pair token order).
 - All checks pass: true.
 
-Machine readable evidence: evidence-set-c.json in this folder; the independent pass is verification-set-c.json.
+Machine readable evidence: evidence-set-c.json in this folder; the independent pass is verification-set-c.json, produced by verify-set-c.cjs. Correction, 4 December 2026: the USDC reserve figures in the two JSON files were first published formatted as if USDC had 18 decimals instead of 6, printing 241.091464 USDC as 0.000000000241091464; the raw chain values were always correct (the verification file carries them as reserve0Raw), and the formatted values have been corrected in place.
