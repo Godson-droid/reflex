@@ -72,7 +72,7 @@
   },
   "sellToken0": true,
   "reservesAtStart": {
-    "reserve0": "0.000000000241091464",
+    "reserve0": "241.091464",
     "reserve1": "0.030016474343163943",
     "spot": "124502435072375449178076250"
   },
@@ -84,7 +84,7 @@
     "block": 67260447
   },
   "reservesPreArm": {
-    "reserve0": "0.000000000160931287",
+    "reserve0": "160.931287",
     "reserve1": "0.045016474343163943"
   },
   "band": {
@@ -112,7 +112,7 @@
     "adapterRealPair": "0x0B9Ab53880be6fF805ebF8FBce515E5715ccE1bE",
     "allowance": "60112373",
     "reservesAfterArm": {
-      "reserve0": "0.000000000160931287",
+      "reserve0": "160.931287",
       "reserve1": "0.045016474343163943"
     },
     "reservesUnchangedByArming": true,
