@@ -2104,17 +2104,20 @@
   "use strict";
   /* ================= Live deployment panel =================
      Reads the deployed contracts straight from chain in the visitor's
-     browser: guardian state and balance on Reactive Lasna, pair reserves
-     and callback status on Base Sepolia. Plain fetch JSON-RPC, no
-     libraries. A failed read clears its own values rather than leaving
-     stale numbers standing as if they were live. */
+     browser: guardian state, balance and configured band on Reactive
+     Lasna, pair reserves and callback status on Base Sepolia. The pair
+     price is computed from the live reserves and compared with the band
+     read from the guardian itself. Plain fetch JSON-RPC, no libraries.
+     A failed read clears its own values rather than leaving stale
+     numbers standing as if they were live. */
   var GUARDIAN = "0x057A04Ad09c9A1fD83088F9863E81b181f8a4D9A";   // Reactive Lasna 5318007
   var PAIR     = "0x1bC9aB7D74f12897A44717B9497478e2b01CE2D6";   // Base Sepolia 84532
   var CALLBACK = "0x7858F9f40dBdB2Edfd32c781a98c69294cd009d0";   // Base Sepolia 84532
   var LASNA_RPC = "https://lasna-rpc.rnk.dev/";
   var BASE_RPC  = "https://sepolia.base.org";
-  var SEL = { reserves: "0x0902f1ac", state: "0xc19d93fb", status: "0x200d2ed2" };
-  var FLOOR = 2700, CEILING = 3300;
+  var SEL = { reserves: "0x0902f1ac", state: "0xc19d93fb", status: "0x200d2ed2",
+              sl: "0xe0efb1fd", tp: "0x0cb479d8" };
+  var livePrice = null, liveFloor = null, liveCeiling = null;
   var STATE_TEXT = { 0: "Unconfigured", 1: "Armed", 2: "Triggered" };
 
   var dotEl = document.getElementById("liveDot"),
@@ -2148,6 +2151,18 @@
     el.innerHTML = dot + text;
   }
 
+  function renderVerdict(){
+    if(livePrice === null || liveFloor === null || liveCeiling === null){
+      verdictEl.textContent = "";
+      verdictEl.className = "live-verdict";
+      return;
+    }
+    var inside = livePrice >= liveFloor && livePrice <= liveCeiling;
+    verdictEl.textContent = (inside ? "Inside the band" : "Outside the band") +
+      " · floor " + fmtUsd(liveFloor, 0) + " · ceiling " + fmtUsd(liveCeiling, 0);
+    verdictEl.className = "live-verdict " + (inside ? "in" : "out");
+  }
+
   var reading = false;
   function read(){
     if(reading) return;
@@ -2155,20 +2170,29 @@
     btnEl.disabled = true;
     dotEl.className = "dot";
     statusEl.textContent = "Reading from chain…";
+    livePrice = null; liveFloor = null; liveCeiling = null;
+    renderVerdict();
     var failed = [];
 
     var lasna = Promise.all([
       ethCall(LASNA_RPC, GUARDIAN, SEL.state),
-      rpc(LASNA_RPC, "eth_getBalance", [GUARDIAN, "latest"])
+      rpc(LASNA_RPC, "eth_getBalance", [GUARDIAN, "latest"]),
+      ethCall(LASNA_RPC, GUARDIAN, SEL.sl),
+      ethCall(LASNA_RPC, GUARDIAN, SEL.tp)
     ]).then(function(res){
       var s = Number(wordAt(res[0], 0));
       pill(gStateEl, STATE_TEXT[s] || ("State " + s), s === 1 ? "on" : s === 2 ? "rose" : "");
       var bal = Number(BigInt(res[1])) / 1e18;
       gBalEl.innerHTML = bal.toLocaleString("en-US",{minimumFractionDigits:4,maximumFractionDigits:4}) + " <small>lREACT</small>";
+      liveFloor = Number(wordAt(res[2], 0)) / 1e18;
+      liveCeiling = Number(wordAt(res[3], 0)) / 1e18;
+      renderVerdict();
     }).catch(function(){
       failed.push("Lasna");
       gStateEl.textContent = "—";
       gBalEl.textContent = "—";
+      liveFloor = null; liveCeiling = null;
+      renderVerdict();
     });
 
     var base = Promise.all([
@@ -2180,17 +2204,15 @@
       if(!(r0 > 0) || !(r1 > 0)) throw new Error("empty reserves");
       var price = r1 / r0;
       priceEl.textContent = fmtUsd(price);
-      var inside = price >= FLOOR && price <= CEILING;
-      verdictEl.textContent = (inside ? "Inside the band" : "Outside the band") +
-        " · floor " + fmtUsd(FLOOR, 0) + " · ceiling " + fmtUsd(CEILING, 0);
-      verdictEl.className = "live-verdict " + (inside ? "in" : "out");
+      livePrice = price;
+      renderVerdict();
       var cs = Number(wordAt(res[1], 0));
       pill(cStatusEl, cs === 0 ? "Armed" : ("Status " + cs), cs === 0 ? "on" : "");
     }).catch(function(){
       failed.push("Base Sepolia");
       priceEl.textContent = "—";
-      verdictEl.textContent = "";
-      verdictEl.className = "live-verdict";
+      livePrice = null;
+      renderVerdict();
       cStatusEl.textContent = "—";
     });
 
