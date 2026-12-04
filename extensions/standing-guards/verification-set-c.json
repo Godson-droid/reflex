@@ -1,0 +1,66 @@
+{
+  "verifiedAt": "2026-12-04T08:47:16.512Z",
+  "set": {
+    "id": "C-canonical-usdc",
+    "pair": "0x0b9ab53880be6ff805ebf8fbce515e5715cce1be",
+    "token": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "symbol": "USDC",
+    "guardian": "0xfB8081E5Cedc33c1ED0302C7226Af8d2a2d25d02",
+    "callback": "0x76E67D38b022F166e679a0b9774fBb3F6e2FD6Fd",
+    "adapter": "0x08304cE4EB722fC9dB27Da2EfF8c7632f629C5E0",
+    "guardianState": 1,
+    "guardianLReact": "0.55",
+    "guardianCallback": "0x76E67D38b022F166e679a0b9774fBb3F6e2FD6Fd",
+    "guardianPair": "0x0B9Ab53880be6fF805ebF8FBce515E5715ccE1bE",
+    "guardianSellToken0": true,
+    "guardianSL": "223779851300954017723104395",
+    "guardianTP": "335669776951431026584656592",
+    "callbackStatus": 0,
+    "callbackCodeBytes": 5221,
+    "callbackAmount": "60112373",
+    "callbackSL": "223779851300954017723104395",
+    "callbackTP": "335669776951431026584656592",
+    "callbackSellToken0": true,
+    "adapterRealPair": "0x0B9Ab53880be6fF805ebF8FBce515E5715ccE1bE",
+    "allowance": "60112373",
+    "demoTokenBalance": "60112373",
+    "reservesNow": {
+      "reserve0": "160.931287",
+      "reserve1": "0.045016474343163943",
+      "reserve0Raw": "160931287",
+      "reserve1Raw": "45016474343163943"
+    },
+    "reservesPreArm": {
+      "reserve0": "160.931287",
+      "reserve1": "0.045016474343163943"
+    },
+    "band": {
+      "spot": "279724814126192522153880494",
+      "stopLoss": "223779851300954017723104395",
+      "takeProfit": "335669776951431026584656592",
+      "floorPct": 80,
+      "ceilPct": 120,
+      "position": "60112373",
+      "positionFmt": "60.112373"
+    },
+    "position": {
+      "ethIn": "0.01",
+      "tokenReceived": "60112373",
+      "tokenReceivedFmt": "60.112373",
+      "block": 67260447
+    },
+    "reservesUnchangedSinceArming": true,
+    "allChecksPass": true
+  },
+  "balancesFinal": {
+    "demo": {
+      "baseETH": "0.00642233047525341",
+      "lasnaLREACT": "0.526312944",
+      "usdc": "60.112373",
+      "weth": "0.005454513824997767"
+    },
+    "owner": {
+      "lasnaLREACT": "38.475025491998752164"
+    }
+  }
+}
