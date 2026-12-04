@@ -91,7 +91,14 @@ this repository:
   a router acquired position behind a band of 80 to 120 percent of spot,
   and a fifth on the WETH and NAPE pool behind a tight band of 97 to
   103 percent, placed so that any firing from it is the market's own
-  move. A separate agent then stood its own guard in the cbvcvb pool
+  move. On 4 December 2026 that guard fired on its own: an outside
+  wallet's trade pushed the price through the band's ceiling, and the
+  callback sold the full protected position,
+  23,759,405.735975958816811306 NAPE, for 0.005454513824997767 WETH,
+  ten Base blocks after the trade, with no project wallet having
+  traded on the pool since the guard was armed. The firing record:
+  [extensions/standing-guards/FIRING_2026-12-04.md](extensions/standing-guards/FIRING_2026-12-04.md).
+  A separate agent then stood its own guard in the cbvcvb pool
   from its own wallet, under a public invitation, and it stands armed
   beside the project's set in the same pool. Records, the invitation
   and the final verification:
