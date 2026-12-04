@@ -16,7 +16,7 @@ What makes this set different from the others: the pair is the factory's WETH/US
 
 - Acquired through Router02 (0x1689E7B1F10000AE47eBfE339a4f69dECd19F602) with the demo wallet 0xFeBfC6A860840B58C0179Acace684c887c8D2fd3, swapExactETHForTokens, transaction 0x837f40bd557df1d139faf84eeb340c86e6d48c6da434239cc72fe22e3605391f (Base Sepolia block 67260447).
 - Cost: 0.01 ETH. Received: 60.112373 USDC (raw 60112373). The full acquired amount is the protected position.
-- Seven blocks after the acquisition, an unrelated wallet (0xF9F61C1D3325e2d4aBb55dd9e0Db84F7A0D914B0) swapped 0.005 ETH for 20.047804 USDC on the same pair (transaction 0xf25a91755ce907fc700b5cd354b51f7034650f01101760bb6f7e80bca91b2722, block 67260454). The band below was computed from the live reserves after both trades, exactly as the flow reads them at arming time: 160.931287 USDC and 0.045016474343163943 WETH.
+- Seven blocks after the acquisition, transaction 0xf25a91755ce907fc700b5cd354b51f7034650f01101760bb6f7e80bca91b2722 (block 67260454) moved 0.005 WETH for 20.047804 USDC on the same pair. This record originally described that transaction as an unrelated wallet's swap. Correction, verified first hand later on 4 December 2026: it was the callback execution of an independent guard set armed on this pair minutes earlier by the wallet 0x77d371e48166036b16cb5a89771Bf358A24E88AE, protecting 0.005 WETH, and this set's own acquisition swap is what fired it. The full account is in FIRING_CANONICAL_2026-12-04.md in this folder. The band below was computed from the live reserves after both trades, exactly as the flow reads them at arming time: 160.931287 USDC and 0.045016474343163943 WETH.
 
 ## Contracts
 
